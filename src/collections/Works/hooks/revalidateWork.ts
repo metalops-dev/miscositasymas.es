@@ -1,9 +1,13 @@
-import { revalidatePath, revalidateTag } from 'next/cache'
+import { revalidatePath, revalidateTag } from 'next/cache.js'
 import type { CollectionAfterChangeHook, CollectionAfterDeleteHook } from 'payload'
 
 import type { Work } from '../../../payload-types'
 
-export const revalidateWork: CollectionAfterChangeHook<Work> = ({ doc, previousDoc, req: { context } }) => {
+export const revalidateWork: CollectionAfterChangeHook<Work> = ({
+  doc,
+  previousDoc,
+  req: { context },
+}) => {
   if (!context.disableRevalidate) {
     revalidatePath('/')
     revalidatePath('/obras')
@@ -14,7 +18,10 @@ export const revalidateWork: CollectionAfterChangeHook<Work> = ({ doc, previousD
   return doc
 }
 
-export const revalidateWorkDelete: CollectionAfterDeleteHook<Work> = ({ doc, req: { context } }) => {
+export const revalidateWorkDelete: CollectionAfterDeleteHook<Work> = ({
+  doc,
+  req: { context },
+}) => {
   if (!context.disableRevalidate && doc?.slug) {
     revalidatePath('/')
     revalidatePath('/obras')

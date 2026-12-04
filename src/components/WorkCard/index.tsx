@@ -4,27 +4,52 @@ import React from 'react'
 import { Media } from '@/components/Media'
 import type { Work } from '@/payload-types'
 
-export type WorkCardData = Pick<Work, 'id' | 'title' | 'slug' | 'heroImage' | 'publishedAt' | 'categories'>
+export type WorkCardData = Pick<
+  Work,
+  'id' | 'title' | 'slug' | 'heroImage' | 'publishedAt' | 'categories'
+>
 
-export function WorkCard({ work }: { work: WorkCardData }) {
+export function WorkCard({
+  work,
+  size = '(min-width: 960px) 25vw, 50vw',
+}: {
+  work: WorkCardData
+  size?: string
+}) {
   const hero = typeof work.heroImage === 'object' ? work.heroImage : null
-  const category = Array.isArray(work.categories) && typeof work.categories[0] === 'object' ? work.categories[0] : null
+  const category =
+    Array.isArray(work.categories) && typeof work.categories[0] === 'object'
+      ? work.categories[0]
+      : null
 
   return (
     <article className="work-card">
       <Link href={`/${work.slug}`}>
         <div className="work-card__image">
-          <span className="work-card__stitch" aria-hidden="true">✦</span>
+          <span className="work-card__stitch" aria-hidden="true">
+            ✦
+          </span>
           {hero ? (
-            <Media resource={hero} imgClassName="work-card__photo" size="(min-width: 960px) 25vw, 50vw" />
+            <Media resource={hero} imgClassName="work-card__photo" size={size} />
           ) : (
-            <span aria-hidden="true" className="work-card__empty">{work.title.slice(0, 1)}</span>
+            <span aria-hidden="true" className="work-card__empty">
+              {work.title.slice(0, 1)}
+            </span>
           )}
         </div>
         <div className="work-card__body">
-          <p><span className="work-card__dot" aria-hidden="true" />{category?.title ?? 'Manualidades'}</p>
+          <p>
+            <span className="work-card__dot" aria-hidden="true" />
+            {category?.title ?? 'Manualidades'}
+          </p>
           <h2>{work.title}</h2>
-          {work.publishedAt && <time dateTime={work.publishedAt}>{new Intl.DateTimeFormat('es-ES', { year: 'numeric' }).format(new Date(work.publishedAt))}</time>}
+          {work.publishedAt && (
+            <time dateTime={work.publishedAt}>
+              {new Intl.DateTimeFormat('es-ES', { year: 'numeric' }).format(
+                new Date(work.publishedAt),
+              )}
+            </time>
+          )}
         </div>
       </Link>
     </article>

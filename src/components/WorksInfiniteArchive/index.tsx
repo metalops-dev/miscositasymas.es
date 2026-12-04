@@ -11,7 +11,12 @@ type Props = {
   initialNextPage: number | null
 }
 
-export function WorksInfiniteArchive({ category = '', initialDocs, initialHasNextPage, initialNextPage }: Props) {
+export function WorksInfiniteArchive({
+  category = '',
+  initialDocs,
+  initialHasNextPage,
+  initialNextPage,
+}: Props) {
   const [docs, setDocs] = useState(initialDocs)
   const [nextPage, setNextPage] = useState(initialNextPage)
   const [hasNextPage, setHasNextPage] = useState(initialHasNextPage)
@@ -48,10 +53,13 @@ export function WorksInfiniteArchive({ category = '', initialDocs, initialHasNex
 
   useEffect(() => {
     const target = sentinel.current
-    if (!target) return
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) void loadNext()
-    }, { rootMargin: '600px 0px' })
+    if (!target || error) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) void loadNext()
+      },
+      { rootMargin: '600px 0px' },
+    )
     observer.observe(target)
     return () => observer.disconnect()
   })
@@ -59,12 +67,29 @@ export function WorksInfiniteArchive({ category = '', initialDocs, initialHasNex
   return (
     <>
       <div className="work-grid">
-        {docs.map((work) => <WorkCard key={work.id} work={work} />)}
+        {docs.map((work) => (
+          <WorkCard key={work.id} work={work} />
+        ))}
       </div>
       <div ref={sentinel} className="archive-loader" aria-live="polite">
-        {loading && <span className="yarn-loader"><span aria-hidden="true">🧶</span> Enhebrando más historias…</span>}
-        {error && <button type="button" onClick={() => void loadNext()}>Reintentar</button>}
-        {!loading && !error && hasNextPage && <button type="button" onClick={() => void loadNext()}>Cargar más obras</button>}
+        {loading && (
+          <span className="yarn-loader">
+            <span aria-hidden="true">🧶</span> Enhebrando más historias…
+          </span>
+        )}
+        {error && (
+          <div>
+            <p>No se pudieron cargar más obras.</p>
+            <button type="button" onClick={() => void loadNext()}>
+              Reintentar
+            </button>
+          </div>
+        )}
+        {!loading && !error && hasNextPage && (
+          <button type="button" onClick={() => void loadNext()}>
+            Cargar más obras
+          </button>
+        )}
         {!hasNextPage && <span>Has llegado al principio del ovillo ♡</span>}
       </div>
     </>

@@ -7,11 +7,17 @@ backup/**
 ### NextJS ###
 # dependencies
 /node_modules
+/.pnpm-store/
 /.pnp
 .pnp.js
 
 # testing
 /coverage
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/.playwright-mcp/
 
 # next.js
 /.next/
@@ -19,6 +25,10 @@ backup/**
 
 # production
 /build
+
+# local agent files
+/.pi/
+/.impeccable/live/roots.json
 
 # misc
 .DS_Store
@@ -31,7 +41,12 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # local env files
+.env
 .env*.local
+
+# generated sitemap
+/public/robots.txt
+/public/sitemap*.xml
 
 # vercel
 .vercel

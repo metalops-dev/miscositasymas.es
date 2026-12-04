@@ -123,25 +123,48 @@ async function main() {
     parentIsLocalized: false,
   })
 
-  const existingCategories = await payload.find({ collection: 'categories', limit: 1000, pagination: false, depth: 0 })
-  const existingTags = await payload.find({ collection: 'tags', limit: 1000, pagination: false, depth: 0 })
-  const existingMedia = await payload.find({ collection: 'media', limit: 1000, pagination: false, depth: 0 })
+  const existingCategories = await payload.find({
+    collection: 'categories',
+    limit: 1000,
+    pagination: false,
+    depth: 0,
+  })
+  const existingTags = await payload.find({
+    collection: 'tags',
+    limit: 1000,
+    pagination: false,
+    depth: 0,
+  })
+  const existingMedia = await payload.find({
+    collection: 'media',
+    limit: 1000,
+    pagination: false,
+    depth: 0,
+  })
   const categoryIDs = new Map(existingCategories.docs.map((term) => [term.slug, term.id]))
   const tagIDs = new Map(existingTags.docs.map((term) => [term.slug, term.id]))
   const mediaIDs = new Map(
-    existingMedia.docs.flatMap((media) => (media.sourcePath ? [[media.sourcePath, media.id] as const] : [])),
+    existingMedia.docs.flatMap((media) =>
+      media.sourcePath ? [[media.sourcePath, media.id] as const] : [],
+    ),
   )
 
   for (const term of categories) {
     if (categoryIDs.has(term.slug)) continue
     if (DRY_RUN) continue
-    const created = await payload.create({ collection: 'categories', data: { title: term.name, slug: term.slug } })
+    const created = await payload.create({
+      collection: 'categories',
+      data: { title: term.name, slug: term.slug },
+    })
     categoryIDs.set(term.slug, created.id)
   }
   for (const term of tags) {
     if (tagIDs.has(term.slug)) continue
     if (DRY_RUN) continue
-    const created = await payload.create({ collection: 'tags', data: { title: term.name, slug: term.slug } })
+    const created = await payload.create({
+      collection: 'tags',
+      data: { title: term.name, slug: term.slug },
+    })
     tagIDs.set(term.slug, created.id)
   }
 
@@ -178,7 +201,9 @@ async function main() {
       continue
     }
 
-    const imagePaths = [...new Set([...imagePathsFromHTML(work.content), ...(attachments.get(work.wp_id) ?? [])])]
+    const imagePaths = [
+      ...new Set([...imagePathsFromHTML(work.content), ...(attachments.get(work.wp_id) ?? [])]),
+    ]
     const imageIDs = new Map<string, number>()
     for (const sourcePath of imagePaths) {
       const id = await upload(sourcePath, work.title)
@@ -197,6 +222,7 @@ async function main() {
       await payload.create({
         collection: 'works',
         draft: false,
+        context: { disableRevalidate: true },
         data: {
           title: work.title,
           slug,

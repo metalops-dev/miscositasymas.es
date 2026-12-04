@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T07:52:54.993667+00:00",
+  "title": "Design System: Mis Cositas y Más",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Blush paper",
+        "tonalRamp": [
+          "oklch(15% 0.005 8)",
+          "oklch(25% 0.008 8)",
+          "oklch(35% 0.011 8)",
+          "oklch(45% 0.014 8)",
+          "oklch(55% 0.014 8)",
+          "oklch(68% 0.011 8)",
+          "oklch(82% 0.007 8)",
+          "oklch(95% 0.002 8)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Dark plum ink",
+        "tonalRamp": [
+          "oklch(15% 0.017 348)",
+          "oklch(25% 0.029 348)",
+          "oklch(35% 0.038 348)",
+          "oklch(45% 0.048 348)",
+          "oklch(55% 0.048 348)",
+          "oklch(68% 0.038 348)",
+          "oklch(82% 0.024 348)",
+          "oklch(95% 0.007 348)"
+        ]
+      },
+      "muted-ink": {
+        "role": "neutral",
+        "displayName": "Muted ink",
+        "tonalRamp": [
+          "oklch(15% 0.016 348)",
+          "oklch(25% 0.027 348)",
+          "oklch(35% 0.036 348)",
+          "oklch(45% 0.045 348)",
+          "oklch(55% 0.045 348)",
+          "oklch(68% 0.036 348)",
+          "oklch(82% 0.022 348)",
+          "oklch(95% 0.007 348)"
+        ]
+      },
+      "peach": {
+        "role": "secondary",
+        "displayName": "Soft peach",
+        "tonalRamp": [
+          "oklch(15% 0.030 18)",
+          "oklch(25% 0.051 18)",
+          "oklch(35% 0.068 18)",
+          "oklch(45% 0.085 18)",
+          "oklch(55% 0.085 18)",
+          "oklch(68% 0.068 18)",
+          "oklch(82% 0.043 18)",
+          "oklch(95% 0.013 18)"
+        ]
+      },
+      "lilac": {
+        "role": "secondary",
+        "displayName": "Lilac yarn",
+        "tonalRamp": [
+          "oklch(15% 0.025 338)",
+          "oklch(25% 0.042 338)",
+          "oklch(35% 0.056 338)",
+          "oklch(45% 0.070 338)",
+          "oklch(55% 0.070 338)",
+          "oklch(68% 0.056 338)",
+          "oklch(82% 0.035 338)",
+          "oklch(95% 0.011 338)"
+        ]
+      },
+      "mint": {
+        "role": "secondary",
+        "displayName": "Soft pink",
+        "tonalRamp": [
+          "oklch(15% 0.016 350)",
+          "oklch(25% 0.027 350)",
+          "oklch(35% 0.036 350)",
+          "oklch(45% 0.045 350)",
+          "oklch(55% 0.045 350)",
+          "oklch(68% 0.036 350)",
+          "oklch(82% 0.022 350)",
+          "oklch(95% 0.007 350)"
+        ]
+      },
+      "butter": {
+        "role": "secondary",
+        "displayName": "Warm paper",
+        "tonalRamp": [
+          "oklch(15% 0.009 15)",
+          "oklch(25% 0.016 15)",
+          "oklch(35% 0.021 15)",
+          "oklch(45% 0.026 15)",
+          "oklch(55% 0.026 15)",
+          "oklch(68% 0.021 15)",
+          "oklch(82% 0.013 15)",
+          "oklch(95% 0.004 15)"
+        ]
+      },
+      "berry": {
+        "role": "primary",
+        "displayName": "Berry ink",
+        "tonalRamp": [
+          "oklch(15% 0.063 8)",
+          "oklch(25% 0.108 8)",
+          "oklch(35% 0.144 8)",
+          "oklch(45% 0.180 8)",
+          "oklch(55% 0.180 8)",
+          "oklch(68% 0.144 8)",
+          "oklch(82% 0.090 8)",
+          "oklch(95% 0.027 8)"
+        ]
+      },
+      "thread": {
+        "role": "primary",
+        "displayName": "Rose thread",
+        "tonalRamp": [
+          "oklch(15% 0.052 350)",
+          "oklch(25% 0.090 350)",
+          "oklch(35% 0.120 350)",
+          "oklch(45% 0.150 350)",
+          "oklch(55% 0.150 350)",
+          "oklch(68% 0.120 350)",
+          "oklch(82% 0.075 350)",
+          "oklch(95% 0.022 350)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Stitch line",
+        "tonalRamp": [
+          "oklch(15% 0.017 12)",
+          "oklch(25% 0.029 12)",
+          "oklch(35% 0.038 12)",
+          "oklch(45% 0.048 12)",
+          "oklch(55% 0.048 12)",
+          "oklch(68% 0.038 12)",
+          "oklch(82% 0.024 12)",
+          "oklch(95% 0.007 12)"
+        ]
+      }
+    },
+    "shadows": [
+      {
+        "name": "button-offset",
+        "value": "4px 4px 0 var(--berry)",
+        "purpose": "Tactile primary link accent"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "30rem"
+      },
+      {
+        "name": "md",
+        "value": "48rem"
+      },
+      {
+        "name": "lg",
+        "value": "64rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary link",
+      "kind": "button",
+      "description": "Primary call to action",
+      "html": "<a class=\"ds-button\" href=\"#\">Entrar al costurero</a>",
+      "css": ".ds-button { display:inline-flex; min-height:2.8rem; align-items:center; border:1px solid var(--ink); border-radius:1.25rem .5rem; background:var(--peach); padding-inline:1.2rem; color:var(--ink); font-weight:700; text-decoration:none; box-shadow:4px 4px 0 var(--berry); transition:transform 140ms ease-out,box-shadow 140ms ease-out } .ds-button:hover { box-shadow:2px 2px 0 var(--berry); transform:translate(2px,2px) } .ds-button:focus-visible { outline:2px solid var(--ink); outline-offset:4px }",
+      "refersTo": "button-primary"
+    },
+    {
+      "name": "Random work button",
+      "kind": "button",
+      "description": "Secondary action",
+      "html": "<button class=\"ds-random\">Una obra al azar</button>",
+      "css": ".ds-random { border:2px solid var(--ink); border-radius:1.2rem .4rem; background:var(--butter); padding:.7rem 1rem; color:var(--ink); font:inherit; font-weight:700; box-shadow:3px 3px 0 var(--berry); cursor:pointer } .ds-random:hover { transform:translate(2px,2px) rotate(-1deg); box-shadow:1px 1px 0 var(--berry) } .ds-random:focus-visible { outline:2px solid var(--ink); outline-offset:4px } .ds-random:disabled { opacity:.7; cursor:wait }"
+    },
+    {
+      "name": "Category filter",
+      "kind": "chip",
+      "description": "Archive category filter",
+      "html": "<a class=\"ds-chip\" href=\"#\">Crochet</a>",
+      "css": ".ds-chip { display:inline-block; border:1px dashed var(--thread); border-radius:999px; padding:.55rem .85rem; color:var(--ink); font-size:.86rem; text-decoration:none; transition:transform 160ms ease-out } .ds-chip:hover { transform:translateY(-2px) rotate(-1deg) } .ds-chip:focus-visible { outline:2px solid var(--ink); outline-offset:4px }"
+    },
+    {
+      "name": "Site navigation",
+      "kind": "nav",
+      "description": "Wrapping navigation links",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Obras</a><a href=\"#\">Blog</a><a href=\"#\">Sobre mí</a></nav>",
+      "css": ".ds-nav { display:flex; flex-wrap:wrap; gap:.9rem 1.25rem; color:var(--ink) } .ds-nav a { color:inherit; font-size:.9rem; font-weight:600; text-underline-offset:.3rem } .ds-nav a:focus-visible { outline:2px solid var(--ink); outline-offset:4px }"
+    },
+    {
+      "name": "Work card",
+      "kind": "card",
+      "description": "Archive work card with image placeholder",
+      "html": "<article class=\"ds-card\"><a href=\"#\"><div class=\"ds-image\">✳</div><div class=\"ds-body\"><p>AMIGURUMI</p><h2>Una pequeña creación</h2></div></a></article>",
+      "css": ".ds-card a { display:block; color:var(--ink); text-decoration:none } .ds-image { display:grid; aspect-ratio:1; place-items:center; background:var(--lilac); border:2px solid color-mix(in oklch,var(--ink) 16%,transparent); border-radius:2.5rem .5rem; box-shadow:4px 4px 0 color-mix(in oklch,var(--thread) 20%,transparent); font-size:5rem } .ds-body { padding:.9rem .35rem 1.4rem } .ds-body p { margin:0; color:var(--muted-ink); font-size:.72rem; font-weight:700; letter-spacing:.08em } .ds-body h2 { margin:.3rem 0 .45rem; font-size:1.35rem; letter-spacing:-.045em } .ds-card a:focus-visible { outline:2px solid var(--ink); outline-offset:4px }"
+    },
+    {
+      "name": "Text input",
+      "kind": "input",
+      "description": "Shared UI library input",
+      "html": "<input class=\"ds-input\" placeholder=\"Buscar\" aria-label=\"Buscar\">",
+      "css": ".ds-input { height:2.25rem; width:100%; border:1px solid var(--input); border-radius:calc(var(--radius) - 2px); background:transparent; padding:.25rem .75rem; color:var(--foreground); font:inherit } .ds-input:focus-visible { outline:1px solid var(--ring); box-shadow:0 0 0 4px color-mix(in oklch,var(--ring) 10%,transparent) } .ds-input:disabled { cursor:not-allowed; opacity:.5 }"
+    },
+    {
+      "name": "Empty archive state",
+      "kind": "custom",
+      "description": "Homepage placeholder when no recent works are available.",
+      "html": "<div class=\"ds-empty\"><span aria-hidden=\"true\">◡̈</span><p>El costurero se está preparando.</p><small>Muy pronto aparecerán aquí todas las creaciones.</small></div>",
+      "css": ".ds-empty { min-height:15rem; padding:3rem; border:2px dashed var(--line); border-radius:2rem 1rem; background:var(--butter); color:var(--ink); text-align:center } .ds-empty span { display:block; color:var(--berry); font-size:3rem; font-weight:700 } .ds-empty p { margin:.5rem 0 .25rem; font-size:1.2rem; font-weight:700 } .ds-empty small { color:var(--muted-ink) }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Handmade Notebook",
+    "overview": "A warm, playful craft notebook with the charm of a personal sewing basket. The nearly white blush canvas and tiny dots keep the page airy; deep plum lettering gives it a confident, contemporary voice. Berry-colored stitches, hearts and an illustrated crochet companion add a human, handmade touch.\n\nThe feeling is cheerful rather than precious: generously sized headings and open space make the content easy to scan, while irregular corners and small, hard offset shadows give controls a tactile, cut-paper quality.",
+    "keyCharacteristics": [
+      "Blush paper, berry ink and rose thread.",
+      "Bold, tightly spaced headings and understated uppercase labels.",
+      "Dashed stitching, asymmetric corners and offset shadows.",
+      "Artwork and photography remain central to the archive."
+    ],
+    "rules": [],
+    "dos": [
+      "Do use the existing paper, ink and thread tokens when extending the public interface.",
+      "Do preserve visible keyboard focus and reduced-motion behavior.",
+      "Do let photographs of the work remain prominent in cards and galleries."
+    ],
+    "donts": [
+      "Don't substitute generic diffuse elevation for the existing hard offset shadows.",
+      "Don't treat the token named `mint` as green: its implemented value is a pale pink."
+    ]
+  }
+}

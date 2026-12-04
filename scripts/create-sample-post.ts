@@ -2,6 +2,7 @@ import 'dotenv/config'
 
 import config from '@payload-config'
 import { getPayload } from 'payload'
+import type { Post } from '../src/payload-types'
 
 const payload = await getPayload({ config })
 const posts = [
@@ -43,20 +44,49 @@ const posts = [
   },
 ]
 
-function contentFor(paragraphs: string[]) {
+function contentFor(paragraphs: string[]): Post['content'] {
   return {
     root: {
       type: 'root',
-      children: paragraphs.map((text, index) => index === 0
-        ? { type: 'heading', tag: 'h2', children: [{ type: 'text', detail: 0, format: 0, mode: 'normal', style: '', text, version: 1 }], direction: 'ltr', format: '', indent: 0, version: 1 }
-        : { type: 'paragraph', children: [{ type: 'text', detail: 0, format: 0, mode: 'normal', style: '', text, version: 1 }], direction: 'ltr', format: '', indent: 0, textFormat: 0, version: 1 }),
-      direction: 'ltr', format: '', indent: 0, version: 1,
+      children: paragraphs.map((text, index) =>
+        index === 0
+          ? {
+              type: 'heading',
+              tag: 'h2',
+              children: [
+                { type: 'text', detail: 0, format: 0, mode: 'normal', style: '', text, version: 1 },
+              ],
+              direction: 'ltr',
+              format: '',
+              indent: 0,
+              version: 1,
+            }
+          : {
+              type: 'paragraph',
+              children: [
+                { type: 'text', detail: 0, format: 0, mode: 'normal', style: '', text, version: 1 },
+              ],
+              direction: 'ltr',
+              format: '',
+              indent: 0,
+              textFormat: 0,
+              version: 1,
+            },
+      ),
+      direction: 'ltr',
+      format: '',
+      indent: 0,
+      version: 1,
     },
   }
 }
 
 for (const post of posts) {
-  const existing = await payload.find({ collection: 'posts', limit: 1, where: { slug: { equals: post.slug } } })
+  const existing = await payload.find({
+    collection: 'posts',
+    limit: 1,
+    where: { slug: { equals: post.slug } },
+  })
   if (existing.docs[0]) continue
 
   await payload.create({
