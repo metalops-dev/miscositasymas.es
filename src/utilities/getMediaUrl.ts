@@ -11,6 +11,8 @@
 export const getMediaUrl = (url: string | null | undefined, cacheTag?: string | null): string => {
   if (!url) return ''
 
+  url = url.replace(/^(\/api\/media\/file\/[^?#]+)\/(?=[?#]|$)/, '$1')
+
   if (cacheTag && cacheTag !== '') {
     cacheTag = encodeURIComponent(cacheTag)
   }
