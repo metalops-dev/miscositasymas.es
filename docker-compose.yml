@@ -25,8 +25,9 @@ services:
       POSTGRES_PASSWORD: password
       POSTGRES_DB: miscositasymas
     volumes:
-      - /mnt/miscositasymas/db_data:/var/lib/postgresql
+      - postgres_data:/var/lib/postgresql
 
 volumes:
   node_modules:
   next_cache:
+  postgres_data:
