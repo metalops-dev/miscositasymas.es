@@ -1,0 +1,11 @@
+.git
+.github
+.pi
+.impeccable
+node_modules/**
+.env
+.env.*
+backup
+public/media
+playwright-report
+test-results
