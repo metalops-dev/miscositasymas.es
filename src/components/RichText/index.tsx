@@ -59,10 +59,17 @@ type Props = {
   data: DefaultTypedEditorState
   enableGutter?: boolean
   enableProse?: boolean
+  invertInDarkMode?: boolean
 } & React.HTMLAttributes<HTMLDivElement>
 
 export default function RichText(props: Props) {
-  const { className, enableProse = true, enableGutter = true, ...rest } = props
+  const {
+    className,
+    enableProse = true,
+    enableGutter = true,
+    invertInDarkMode = true,
+    ...rest
+  } = props
   return (
     <ConvertRichText
       converters={jsxConverters}
@@ -71,7 +78,8 @@ export default function RichText(props: Props) {
         {
           container: enableGutter,
           'max-w-none': !enableGutter,
-          'mx-auto prose md:prose-md dark:prose-invert': enableProse,
+          'mx-auto prose md:prose-md': enableProse,
+          'dark:prose-invert': enableProse && invertInDarkMode,
         },
         className,
       )}

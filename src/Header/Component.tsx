@@ -6,12 +6,16 @@ export async function Header() {
     <header className="site-header">
       <div className="site-shell site-header__inner">
         <Link className="site-wordmark" href="/">
-          <span className="site-wordmark__mark" aria-hidden="true">✿</span>
-          <span>Mis Cositas <em>y Más</em></span>
+          <span className="site-wordmark__mark" aria-hidden="true">
+            ✿
+          </span>
+          <span>
+            Mis Cositas <em>y Más</em>
+          </span>
         </Link>
         <nav aria-label="Principal" className="site-nav">
-           <Link href="/obras">Obras</Link>
-           <Link href="/blog">Blog</Link>
+          <Link href="/portfolio">Portfolio</Link>
+          <Link href="/blog">Blog</Link>
           <Link href="/sobre-mi">Sobre mí</Link>
           <Link href="/contacto">Contacto</Link>
         </nav>

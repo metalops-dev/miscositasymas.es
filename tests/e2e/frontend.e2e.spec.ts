@@ -7,3 +7,12 @@ test('can load the homepage', async ({ page }) => {
     'Una madeja de pequeñas historias.',
   )
 })
+
+test('redirects the old archive URL to the portfolio and preserves filters', async ({ page }) => {
+  await page.goto('http://localhost:3000/obras?categoria=tejido')
+  await expect(page).toHaveURL(/\/portfolio\/?\?categoria=tejido$/)
+  await expect(page.getByRole('link', { name: 'Portfolio', exact: true })).toHaveAttribute(
+    'href',
+    '/portfolio',
+  )
+})

@@ -37,7 +37,7 @@ export default async function HomePage() {
           </p>
           <h1 id="home-title">Una madeja de pequeñas historias.</h1>
           <p>Creaciones tejidas punto a punto, para mirar despacio, inspirarse y volver a hacer.</p>
-          <Link className="button-link" href="/obras">
+          <Link className="button-link" href="/portfolio">
             Entrar al costurero
           </Link>
         </div>
@@ -74,7 +74,7 @@ export default async function HomePage() {
           </p>
           <div className="section-heading">
             <h2 id="latest-works">Recién salido del ovillo</h2>
-            <Link className="text-link" href="/obras">
+            <Link className="text-link" href="/portfolio">
               Ver archivo completo
             </Link>
           </div>
@@ -99,7 +99,7 @@ export default async function HomePage() {
             .map((category) => (
               <Link
                 key={category.id}
-                href={`/obras?categoria=${encodeURIComponent(category.slug)}`}
+                href={`/portfolio?categoria=${encodeURIComponent(category.slug)}`}
               >
                 {category.title}
               </Link>
