@@ -20,6 +20,7 @@ const nextConfig: NextConfig = {
     loadPaths: ['./node_modules/@payloadcms/ui/dist/scss/'],
   },
   images: {
+    minimumCacheTTL: 86400,
     localPatterns: [
       {
         pathname: '/api/media/file/**',
