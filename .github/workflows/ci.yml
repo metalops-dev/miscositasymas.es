@@ -46,6 +46,10 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Check generated Payload types
+        run: |
+          pnpm generate:types
+          git diff --exit-code -- src/payload-types.ts
       - name: Typecheck
         run: pnpm exec tsc --noEmit
       - name: Lint
@@ -56,7 +60,7 @@ jobs:
       - name: Build application
         run: pnpm build
       - name: Install Playwright browser
-        run: pnpm exec playwright install --with-deps chromium
+        run: pnpm exec playwright install --with-deps chromium firefox
       - name: Run end-to-end tests
         run: pnpm test:e2e
       - name: Upload Playwright report
