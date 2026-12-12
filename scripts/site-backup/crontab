@@ -1,0 +1,1 @@
+0 3 * * * flock -n /tmp/miscositasymas-backup.lock /usr/local/bin/miscositasymas-backup >> /proc/1/fd/1 2>&1
