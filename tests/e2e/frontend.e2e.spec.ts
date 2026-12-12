@@ -11,6 +11,35 @@ test('can load the homepage', async ({ page }) => {
   )
 })
 
+test('keeps navigation and the portfolio usable on narrow screens', async ({ page }) => {
+  for (const width of [320, 375, 481]) {
+    await page.setViewportSize({ width, height: 740 })
+    await page.goto('http://localhost:3000/portfolio/')
+
+    const header = page.locator('.site-header')
+    const headerBox = await header.boundingBox()
+    expect(headerBox).not.toBeNull()
+    for (const link of await page.locator('.site-nav a').all()) {
+      const box = await link.boundingBox()
+      expect(box).not.toBeNull()
+      expect(box!.height).toBeGreaterThanOrEqual(44)
+      expect(box!.y + box!.height).toBeLessThanOrEqual(headerBox!.y + headerBox!.height)
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      width,
+    )
+
+    if (width === 320) {
+      const columns = await page
+        .locator('.work-grid')
+        .evaluate((grid) => getComputedStyle(grid).gridTemplateColumns.split(' ').length)
+      expect(columns).toBe(1)
+      const button = await page.locator('.random-work-button').boundingBox()
+      expect(button!.height).toBeLessThan(80)
+    }
+  }
+})
+
 test('redirects the old archive URL to the portfolio and preserves filters', async ({ page }) => {
   await page.goto('http://localhost:3000/obras?categoria=tejido')
   await expect(page).toHaveURL(/\/portfolio\/?\?categoria=tejido$/)
