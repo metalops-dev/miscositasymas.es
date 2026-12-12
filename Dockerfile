@@ -1,14 +1,16 @@
-# CI builds Next.js before Docker assembles the standalone runtime.
+FROM node:24-bookworm-slim AS build
+WORKDIR /app
+RUN npm install -g pnpm@12.0.0
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
+COPY . .
+RUN NEXT_TELEMETRY_DISABLED=1 PAYLOAD_SECRET=build-only-placeholder pnpm build
+
 FROM node:24-bookworm-slim AS dependencies
 WORKDIR /app
+RUN npm install -g pnpm@12.0.0
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-RUN npm install -g pnpm@12.0.0 && pnpm install --frozen-lockfile --prod
-
-FROM node:24-bookworm-slim AS artifacts
-WORKDIR /app
-COPY .next/standalone ./
-COPY .next/static ./.next/static
-COPY public ./public
+RUN pnpm install --frozen-lockfile --prod
 
 FROM node:24-bookworm-slim
 WORKDIR /app
@@ -16,7 +18,9 @@ ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
-COPY --from=artifacts --chown=1000:1000 /app ./
+COPY --from=build --chown=1000:1000 /app/.next/standalone ./
+COPY --from=build --chown=1000:1000 /app/.next/static ./.next/static
+COPY --from=build --chown=1000:1000 /app/public ./public
 COPY --from=dependencies /app/node_modules ./node_modules
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY src ./src

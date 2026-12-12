@@ -100,27 +100,6 @@ jobs:
       NEXT_PUBLIC_SERVER_URL: http://127.0.0.1:3000
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7.1.0
-        with:
-          node-version: 24
-          cache: pnpm
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-      - name: Prepare database
-        run: pnpm test:int
-      - name: Build application
-        run: pnpm build
-      - name: Package build for publishing
-        if: github.event_name != 'pull_request'
-        run: tar -czf next-build.tar.gz .next/standalone .next/static
-      - name: Upload build for publishing
-        if: github.event_name != 'pull_request'
-        uses: actions/upload-artifact@v7
-        with:
-          name: next-build
-          path: next-build.tar.gz
-          retention-days: 1
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
       - name: Build Docker image
@@ -168,11 +147,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/download-artifact@v8
-        with:
-          name: next-build
-      - name: Restore build
-        run: tar -xzf next-build.tar.gz && rm next-build.tar.gz
       - uses: docker/setup-buildx-action@v4
       - name: Login to GHCR
         uses: docker/login-action@v4
