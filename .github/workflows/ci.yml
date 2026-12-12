@@ -62,10 +62,20 @@ jobs:
         run: node --test tests/ci/build-and-install-browsers.test.cjs
       - name: Build application and install Playwright browsers
         if: github.event_name == 'pull_request'
+        env:
+          NEXT_PUBLIC_SERVER_URL: ${{ vars.SITE_URL || 'https://miscositasymas.es' }}
         run: bash scripts/ci/build-and-install-browsers.sh
       - name: Build application
         if: github.event_name != 'pull_request'
+        env:
+          NEXT_PUBLIC_SERVER_URL: ${{ vars.SITE_URL || 'https://miscositasymas.es' }}
         run: pnpm build
+      - name: Check generated sitemap URLs
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://miscositasymas.es' }}
+        run: |
+          grep -Fx "Sitemap: ${SITE_URL%/}/pages-sitemap.xml" public/robots.txt
+          grep -Fx "Sitemap: ${SITE_URL%/}/posts-sitemap.xml" public/robots.txt
       - name: Install Playwright browser
         if: github.event_name != 'pull_request'
         run: pnpm exec playwright install --with-deps chromium firefox
@@ -115,11 +125,9 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Publish Docker image
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        uses: docker/build-push-action@v7
-        with:
-          context: .
-          push: true
-          tags: |
-            ghcr.io/${{ github.repository }}:latest
-            ghcr.io/${{ github.repository }}:${{ github.sha }}
-          cache-from: type=gha
+        run: |
+          image=ghcr.io/${{ github.repository }}
+          docker tag "$image:ci-${{ github.sha }}" "$image:latest"
+          docker tag "$image:ci-${{ github.sha }}" "$image:${{ github.sha }}"
+          docker push "$image:${{ github.sha }}"
+          docker push "$image:latest"

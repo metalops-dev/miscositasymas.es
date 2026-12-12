@@ -194,6 +194,8 @@ If your database is pointed to production you will want to set `push: false` oth
 
 #### Migrations
 
+CI initializes a disposable database through the integration tests before smoke-testing the image; it does not test production migrations. No migrations are currently checked in. Before the first production deployment, create and test a migration and establish a backup and migration procedure for the deployment environment. The standalone runtime image does not contain the Payload CLI used by the commands below.
+
 [Migrations](https://payloadcms.com/docs/database/migrations) are essentially SQL code versions that keeps track of your schema. When deploy with Postgres you will need to make sure you create and then run your migrations.
 
 Locally create a migration
@@ -213,6 +215,8 @@ pnpm payload migrate
 This command will check for any migrations that have not yet been run and try to run them and it will keep a record of migrations that have been run in the database.
 
 ### Docker
+
+CI builds the image with the `SITE_URL` GitHub Actions variable as its public URL, defaulting to `https://miscositasymas.es`. Set it to the deployment's canonical HTTPS origin without a trailing slash before deploying.
 
 Alternatively, you can use [Docker](https://www.docker.com) to spin up this template locally. To do so, follow these steps:
 
