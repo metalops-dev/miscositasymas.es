@@ -57,9 +57,17 @@ jobs:
       # Payload creates the schema in this disposable CI database in test mode.
       - name: Run integration tests
         run: pnpm test:int
+      - name: Test parallel CI steps
+        if: github.event_name == 'pull_request'
+        run: node --test tests/ci/build-and-install-browsers.test.cjs
+      - name: Build application and install Playwright browsers
+        if: github.event_name == 'pull_request'
+        run: bash scripts/ci/build-and-install-browsers.sh
       - name: Build application
+        if: github.event_name != 'pull_request'
         run: pnpm build
       - name: Install Playwright browser
+        if: github.event_name != 'pull_request'
         run: pnpm exec playwright install --with-deps chromium firefox
       - name: Run end-to-end tests
         run: pnpm test:e2e
