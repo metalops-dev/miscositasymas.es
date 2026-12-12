@@ -196,6 +196,16 @@ If your database is pointed to production you will want to set `push: false` oth
 
 [Migrations](https://payloadcms.com/docs/database/migrations) are essentially SQL code versions that keeps track of your schema. When deploy with Postgres you will need to make sure you create and then run your migrations.
 
+> **Existing databases:** The first migration is a full schema baseline for an empty database.
+> Do not run it against a restored development database. First restore a verified backup into
+> an isolated database, compare its schema with a separately migrated empty database, and
+> review and rehearse baseline reconciliation. A migration status check alone does not prove
+> the schemas match. Keep the source database and media unchanged until restore and rollback
+> have been tested.
+>
+> The production image includes the Payload CLI and migration files. Run migrations as a
+> separate, serialized release step before starting an application version that requires them.
+
 Locally create a migration
 
 ```bash
