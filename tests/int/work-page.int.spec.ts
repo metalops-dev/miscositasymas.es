@@ -1,6 +1,6 @@
 import React from 'react'
-import { render, screen } from '@testing-library/react'
-import { expect, test, vi } from 'vitest'
+import { cleanup, render, screen } from '@testing-library/react'
+import { afterEach, expect, test, vi } from 'vitest'
 
 const find = vi.fn()
 vi.mock('next/font/google', () => ({ Nunito: () => ({ className: 'nunito' }) }))
@@ -16,6 +16,8 @@ vi.mock('@/components/RichText', () => ({
 vi.mock('@/components/RSSBanner', () => ({ RSSBanner: () => null }))
 
 import { WorkPage } from '@/components/WorkPage'
+
+afterEach(cleanup)
 
 test('shows the cover once when it also appears in the gallery', async () => {
   find.mockResolvedValue({
