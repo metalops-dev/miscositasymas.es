@@ -3,6 +3,7 @@
 .pi
 .impeccable
 node_modules/**
+.next
 .env
 .env.*
 backup
