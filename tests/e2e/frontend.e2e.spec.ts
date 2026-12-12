@@ -13,6 +13,6 @@ test('redirects the old archive URL to the portfolio and preserves filters', asy
   await expect(page).toHaveURL(/\/portfolio\/?\?categoria=tejido$/)
   await expect(page.getByRole('link', { name: 'Portfolio', exact: true })).toHaveAttribute(
     'href',
-    '/portfolio',
+    '/portfolio/',
   )
 })
