@@ -47,7 +47,7 @@ export default async function WorksArchive({
     <main className="archive site-shell">
       <header className="archive__header">
         <p className="home-notebook-note">Archivo completo ♡</p>
-        <h1>{category ? category.title : 'Todas las obras'}</h1>
+        <h1>{category ? category.title : 'Portfolio'}</h1>
         <p>{works.totalDocs} creaciones ordenadas de la más reciente a la primera.</p>
       </header>
       <div className="archive__filters">
@@ -55,14 +55,14 @@ export default async function WorksArchive({
           Un poquito de cada técnica ✿
         </p>
         <nav aria-label="Filtrar por categoría" className="category-list">
-          <Link aria-current={!category ? 'page' : undefined} href="/obras">
+          <Link aria-current={!category ? 'page' : undefined} href="/portfolio">
             Todo
           </Link>
           {visibleCategories.map((item) => (
             <Link
               aria-current={item.id === category?.id ? 'page' : undefined}
               key={item.id}
-              href={`/obras?categoria=${encodeURIComponent(item.slug)}`}
+              href={`/portfolio?categoria=${encodeURIComponent(item.slug)}`}
             >
               {item.title}
             </Link>

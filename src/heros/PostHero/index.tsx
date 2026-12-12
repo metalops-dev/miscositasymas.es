@@ -1,64 +1,32 @@
-import { formatDateTime } from 'src/utilities/formatDateTime'
+import Link from 'next/link'
 import React from 'react'
 
 import type { Post } from '@/payload-types'
-
 import { formatAuthors } from '@/utilities/formatAuthors'
+import { formatDateTime } from '@/utilities/formatDateTime'
 
-export const PostHero: React.FC<{
-  post: Post
-}> = ({ post }) => {
+export const PostHero: React.FC<{ post: Post }> = ({ post }) => {
   const { categories, populatedAuthors, publishedAt, title } = post
-
-  const hasAuthors =
-    populatedAuthors && populatedAuthors.length > 0 && formatAuthors(populatedAuthors) !== ''
+  const authors = populatedAuthors ? formatAuthors(populatedAuthors) : ''
+  const categoryNames = categories
+    ?.filter((category) => typeof category === 'object' && category !== null)
+    .map((category) => category.title)
+    .filter(Boolean)
+    .join(', ')
 
   return (
     <header className="post-hero-notebook">
-      <div className="site-shell">
-          <div className="eyebrow">
-            {categories?.map((category, index) => {
-              if (typeof category === 'object' && category !== null) {
-                const { title: categoryTitle } = category
-
-                const titleToUse = categoryTitle || 'Untitled category'
-
-                const isLast = index === categories.length - 1
-
-                return (
-                  <React.Fragment key={index}>
-                    {titleToUse}
-                    {!isLast && <React.Fragment>, &nbsp;</React.Fragment>}
-                  </React.Fragment>
-                )
-              }
-              return null
-            })}
-          </div>
-
-          <div>
-            <h1>{title}</h1>
-          </div>
-
-          <div className="flex flex-col md:flex-row gap-4 md:gap-16">
-            {hasAuthors && (
-              <div className="flex flex-col gap-4">
-                <div className="flex flex-col gap-1">
-                  <p className="text-sm">Author</p>
-
-                  <p>{formatAuthors(populatedAuthors)}</p>
-                </div>
-              </div>
-            )}
-            {publishedAt && (
-              <div className="flex flex-col gap-1">
-                <p className="text-sm">Date Published</p>
-
-                <time dateTime={publishedAt}>{formatDateTime(publishedAt)}</time>
-              </div>
-            )}
-          </div>
+      <Link className="post-hero-notebook__back" href="/blog">
+        ← Volver al blog
+      </Link>
+      <h1>{title}</h1>
+      {(publishedAt || authors || categoryNames) && (
+        <div className="post-hero-notebook__meta">
+          {publishedAt && <time dateTime={publishedAt}>{formatDateTime(publishedAt)}</time>}
+          {authors && <span>Por {authors}</span>}
+          {categoryNames && <span>{categoryNames}</span>}
         </div>
+      )}
     </header>
   )
 }

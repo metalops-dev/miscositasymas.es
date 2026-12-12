@@ -10,7 +10,7 @@ export const revalidateWork: CollectionAfterChangeHook<Work> = ({
 }) => {
   if (!context.disableRevalidate) {
     revalidatePath('/')
-    revalidatePath('/obras')
+    revalidatePath('/portfolio')
     revalidatePath(`/${doc.slug}`)
     if (previousDoc?.slug && previousDoc.slug !== doc.slug) revalidatePath(`/${previousDoc.slug}`)
     revalidateTag('works', 'max')
@@ -24,7 +24,7 @@ export const revalidateWorkDelete: CollectionAfterDeleteHook<Work> = ({
 }) => {
   if (!context.disableRevalidate && doc?.slug) {
     revalidatePath('/')
-    revalidatePath('/obras')
+    revalidatePath('/portfolio')
     revalidatePath(`/${doc.slug}`)
     revalidateTag('works', 'max')
   }
