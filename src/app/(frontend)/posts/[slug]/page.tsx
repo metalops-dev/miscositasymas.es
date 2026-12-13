@@ -13,6 +13,7 @@ import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { RSSBanner } from '@/components/RSSBanner'
+import { ShareButton } from '@/components/ShareButton'
 
 export function generateStaticParams() {
   return []
@@ -33,6 +34,8 @@ export default async function Post({ params: paramsPromise }: Args) {
   const post = await queryPostBySlug({ slug: decodedSlug })
 
   if (!post) return <PayloadRedirects url={url} />
+  const image = typeof post.heroImage === 'object' ? post.heroImage?.url : null
+  const metaImage = typeof post.meta?.image === 'object' ? post.meta.image?.url : null
 
   return (
     <article className="post-page site-shell">
@@ -46,6 +49,9 @@ export default async function Post({ params: paramsPromise }: Args) {
       <PostHero post={post} />
 
       <RichText className="post-page__content" data={post.content} enableGutter={false} />
+      <div className="post-page__share">
+        <ShareButton title={post.title} image={image || metaImage} />
+      </div>
       {post.relatedPosts && post.relatedPosts.length > 0 && (
         <section className="post-page__related" aria-labelledby="related-posts-title">
           <h2 id="related-posts-title">Más historias para leer</h2>

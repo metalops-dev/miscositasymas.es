@@ -609,6 +609,10 @@ button:focus-visible {
 .post-page__content { max-width: 48rem; color: var(--ink); line-height: 1.8; overflow-wrap: anywhere; }
 .post-page__content img { border-radius: 1rem; }
 .post-page__content a { color: var(--berry); text-underline-offset: .2rem; }
+.post-page__share { max-width: 48rem; margin: 2.5rem auto 0; padding-top: 1.5rem; border-top: 1px dashed var(--line); }
+.share-control { display: flex; align-items: center; flex-wrap: wrap; gap: .1rem; margin-top: 1.5rem; color: var(--muted-ink); }
+.share-control a { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; color: var(--ink); }
+.share-control a:hover { color: var(--berry); }
 .post-page__related { max-width: 52rem; margin: 4rem auto 0; }
 .post-page__related h2 { margin-bottom: 1.5rem; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; letter-spacing: -.03em; }
 .random-work-button { display: block; margin: 1rem auto 0; border: 2px solid var(--ink); border-radius: 1.2rem .4rem 1.2rem .4rem; background: var(--butter); padding: .7rem 1rem; color: var(--ink); font: inherit; font-weight: 700; box-shadow: 3px 3px 0 var(--berry); cursor: pointer; transition: transform 160ms ease-out, box-shadow 160ms ease-out; }
@@ -629,7 +633,14 @@ button:focus-visible {
 .work-page__header { display: grid; align-items: center; gap: clamp(2rem, 5vw, 5rem); margin-bottom: 3rem; padding-bottom: 3rem; border-bottom: 2px dashed var(--line); }
 .work-page__intro { min-width: 0; }
 .work-page__intro h1 { font-size: clamp(2.3rem, 5vw, 4.5rem); line-height: 1.08; letter-spacing: -.04em; overflow-wrap: anywhere; text-wrap: balance; }
-.work-page__meta { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin-top: 1.25rem; color: var(--muted-ink); font-size: .9rem; }
+.work-page__meta { margin-top: 1.75rem; color: var(--muted-ink); font-size: .9rem; }
+.work-page__details { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; }
+.work-page__categories { padding: .3rem .7rem; border: 1px dashed var(--thread); border-radius: 999px; background: color-mix(in oklch, var(--peach) 30%, var(--paper)); color: var(--ink); }
+.work-page__actions { display: flex; align-items: center; flex-wrap: wrap; margin-top: .25rem; }
+.work-page__heart { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; color: var(--line); }
+.work-page__meta .share-control { gap: 0; margin-top: 0; }
+.work-page__meta .share-control a { color: var(--muted-ink); }
+.work-page__meta .share-control a:hover, .work-page__meta .share-control a:focus-visible { color: var(--berry); }
 .work-page__hero-image { display: block; width: 100%; max-height: 36rem; border-radius: 1rem; object-fit: contain; }
 @media (min-width: 48rem) { .work-page__header--with-image { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .work-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
@@ -653,6 +664,11 @@ button:focus-visible {
 .empty-studio small { color: var(--muted-ink); }
 .site-footer { margin-top: auto; border-top: 1px solid var(--line); }
 .site-footer p { margin: 0; color: var(--muted-ink); font-size: .9rem; }
+.site-footer__inner { flex-wrap: wrap; padding-block: 1rem; }
+.site-footer__social { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem; }
+.site-footer__social span { margin-right: .5rem; color: var(--muted-ink); font-size: .9rem; font-weight: 600; }
+.site-footer__social a { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; color: var(--ink); }
+.site-footer__social a:hover { color: var(--berry); }
 .back-to-top { position: fixed; z-index: 30; right: 1.25rem; bottom: 1.25rem; display: grid; width: 3.5rem; height: 3.5rem; place-items: center; border: 2px solid var(--ink); border-radius: 50% 48% 52% 45%; background: var(--peach); color: var(--ink); font-size: 1.5rem; font-weight: 700; box-shadow: 4px 4px 0 var(--berry); cursor: pointer; transform: rotate(-8deg); }
 .back-to-top i { position: absolute; right: -.45rem; bottom: -.25rem; width: .8rem; height: .8rem; border-right: 2px solid var(--berry); border-bottom: 2px solid var(--berry); border-radius: 0 0 80% 0; transform: rotate(-15deg); }
 .back-to-top:hover { animation: tiny-bounce 500ms ease-out; }

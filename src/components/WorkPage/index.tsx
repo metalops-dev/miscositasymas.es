@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Nunito } from 'next/font/google'
+import { Heart } from 'lucide-react'
 import React, { cache } from 'react'
 
 import { FlowerSprig } from '@/components/FlowerSprig'
 import { Media } from '@/components/Media'
 import { RSSBanner } from '@/components/RSSBanner'
+import { ShareButton } from '@/components/ShareButton'
 import RichText from '@/components/RichText'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
@@ -35,16 +37,28 @@ export async function WorkPage({ slug }: { slug: string }) {
         <div className="work-page__intro">
           <h1 className={nunito.className}>{work.title}</h1>
           <div className="work-page__meta">
-            {work.publishedAt && (
-              <time dateTime={work.publishedAt}>
-                {new Intl.DateTimeFormat('es-ES', { dateStyle: 'long' }).format(
-                  new Date(work.publishedAt),
+            {(categories.length > 0 || work.publishedAt) && (
+              <div className="work-page__details">
+                {categories.length > 0 && (
+                  <span className="work-page__categories">
+                    {categories.map((category) => category.title).join(' · ')}
+                  </span>
                 )}
-              </time>
+                {work.publishedAt && (
+                  <time dateTime={work.publishedAt}>
+                    {new Intl.DateTimeFormat('es-ES', { dateStyle: 'long' }).format(
+                      new Date(work.publishedAt),
+                    )}
+                  </time>
+                )}
+              </div>
             )}
-            {categories.length > 0 && (
-              <span>{categories.map((category) => category.title).join(' · ')}</span>
-            )}
+            <div className="work-page__actions">
+              <span className="work-page__heart" aria-hidden="true">
+                <Heart size={19} />
+              </span>
+              <ShareButton title={work.title} image={heroImage?.url} />
+            </div>
           </div>
         </div>
         {heroImage && (
