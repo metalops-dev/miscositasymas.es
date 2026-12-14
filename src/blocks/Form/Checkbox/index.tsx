@@ -25,6 +25,9 @@ export const Checkbox: React.FC<
         <CheckboxUi
           defaultChecked={defaultValue}
           id={name}
+          aria-required={required || undefined}
+          aria-invalid={!!errors[name]}
+          aria-describedby={errors[name] ? `${name}-error` : undefined}
           {...props}
           onCheckedChange={(checked) => {
             setValue(props.name, checked)
@@ -33,7 +36,7 @@ export const Checkbox: React.FC<
         <Label htmlFor={name}>
           {required && (
             <span className="required">
-              * <span className="sr-only">(required)</span>
+              * <span className="sr-only">(obligatorio)</span>
             </span>
           )}
           {label}

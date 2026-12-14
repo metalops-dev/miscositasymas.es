@@ -9,6 +9,7 @@ import {
 
 import { authenticated } from '../access/authenticated'
 import { authenticatedOrPublished } from '../access/authenticatedOrPublished'
+import { generatePreviewPath } from '../utilities/generatePreviewPath'
 import { revalidateWork, revalidateWorkDelete } from './Works/hooks/revalidateWork'
 
 export const Works: CollectionConfig = {
@@ -21,6 +22,20 @@ export const Works: CollectionConfig = {
   },
   admin: {
     defaultColumns: ['title', 'publishedAt', 'updatedAt'],
+    livePreview: {
+      url: ({ data, req }) =>
+        generatePreviewPath({
+          slug: data?.slug,
+          collection: 'works',
+          req,
+        }),
+    },
+    preview: (data, { req }) =>
+      generatePreviewPath({
+        slug: data?.slug as string,
+        collection: 'works',
+        req,
+      }),
     useAsTitle: 'title',
   },
   fields: [
