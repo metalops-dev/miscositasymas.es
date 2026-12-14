@@ -11,10 +11,13 @@ import { ShareButton } from '@/components/ShareButton'
 import RichText from '@/components/RichText'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
+import { draftMode } from 'next/headers'
+import { LivePreviewListener } from '@/components/LivePreviewListener'
 
 const nunito = Nunito({ subsets: ['latin'], display: 'swap' })
 
 export async function WorkPage({ slug }: { slug: string }) {
+  const { isEnabled: draft } = await draftMode()
   const work = await getWork(slug)
   if (!work) return null
 
@@ -29,100 +32,114 @@ export async function WorkPage({ slug }: { slug: string }) {
     ) ?? []
 
   return (
-    <article className="work-page site-shell">
-      <Link className="work-page__back" href="/portfolio">
-        ← Volver al portfolio
-      </Link>
-      <header className={`work-page__header${heroImage ? ' work-page__header--with-image' : ''}`}>
-        <div className="work-page__intro">
-          <h1 className={nunito.className}>{work.title}</h1>
-          <div className="work-page__meta">
-            {(categories.length > 0 || work.publishedAt) && (
-              <div className="work-page__details">
-                {categories.length > 0 && (
-                  <span className="work-page__categories">
-                    {categories.map((category) => category.title).join(' · ')}
-                  </span>
-                )}
-                {work.publishedAt && (
-                  <time dateTime={work.publishedAt}>
-                    {new Intl.DateTimeFormat('es-ES', { dateStyle: 'long' }).format(
-                      new Date(work.publishedAt),
-                    )}
-                  </time>
-                )}
+    <main>
+      <article className="work-page site-shell">
+        {draft && <LivePreviewListener />}
+        <Link className="work-page__back" href="/portfolio">
+          ← Volver al portfolio
+        </Link>
+        <header className={`work-page__header${heroImage ? ' work-page__header--with-image' : ''}`}>
+          <div className="work-page__intro">
+            <h1 className={nunito.className}>{work.title}</h1>
+            <div className="work-page__meta">
+              {(categories.length > 0 || work.publishedAt) && (
+                <div className="work-page__details">
+                  {categories.length > 0 && (
+                    <span className="work-page__categories">
+                      {categories.map((category) => category.title).join(' · ')}
+                    </span>
+                  )}
+                  {work.publishedAt && (
+                    <time dateTime={work.publishedAt}>
+                      {new Intl.DateTimeFormat('es-ES', { dateStyle: 'long' }).format(
+                        new Date(work.publishedAt),
+                      )}
+                    </time>
+                  )}
+                </div>
+              )}
+              <div className="work-page__actions">
+                <span className="work-page__heart" aria-hidden="true">
+                  <Heart size={19} />
+                </span>
+                <ShareButton title={work.title} image={heroImage?.url} />
               </div>
-            )}
-            <div className="work-page__actions">
-              <span className="work-page__heart" aria-hidden="true">
-                <Heart size={19} />
-              </span>
-              <ShareButton title={work.title} image={heroImage?.url} />
             </div>
           </div>
-        </div>
-        {heroImage && (
-          <Media
-            resource={heroImage}
-            imgClassName="work-page__hero-image"
-            priority
-            size="(min-width: 768px) 45vw, 100vw"
-          />
-        )}
-      </header>
-
-      {gallery.length > 0 && (
-        <div className="work-gallery">
-          {gallery.map((image) => (
+          {heroImage && (
             <Media
-              key={image.id}
-              resource={image}
-              imgClassName="work-gallery__image"
-              size="(min-width: 960px) 45vw, 100vw"
+              resource={heroImage}
+              imgClassName="work-page__hero-image"
+              priority
+              size="(min-width: 768px) 45vw, 100vw"
             />
-          ))}
-        </div>
-      )}
+          )}
+        </header>
 
-      <div className="work-story">
-        <div className="work-story__paper">
-          <RichText
-            className={`work-page__content ${nunito.className}`}
-            data={work.content}
-            enableGutter={false}
-            invertInDarkMode={false}
-          />
-          <FlowerSprig className="work-story__flowers" />
-        </div>
-        {tags.length > 0 && (
-          <nav aria-label="Etiquetas" className="work-tags">
-            {tags.map((tag) => (
-              <span key={tag.id}>#{tag.title}</span>
+        {gallery.length > 0 && (
+          <div className="work-gallery">
+            {gallery.map((image) => (
+              <Media
+                key={image.id}
+                resource={image}
+                imgClassName="work-gallery__image"
+                size="(min-width: 960px) 45vw, 100vw"
+              />
             ))}
-          </nav>
+          </div>
         )}
-        <Link className="text-link" href="/portfolio">
-          Ver portfolio
-        </Link>
-      </div>
-      <RSSBanner />
-    </article>
+
+        <div className="work-story">
+          <div className="work-story__paper">
+            <RichText
+              className={`work-page__content ${nunito.className}`}
+              data={work.content}
+              enableGutter={false}
+              invertInDarkMode={false}
+            />
+            <FlowerSprig className="work-story__flowers" />
+          </div>
+          {tags.length > 0 && (
+            <nav aria-label="Etiquetas" className="work-tags">
+              {tags.map((tag) => (
+                <span key={tag.id}>#{tag.title}</span>
+              ))}
+            </nav>
+          )}
+          <Link className="text-link" href="/portfolio">
+            Ver portfolio
+          </Link>
+        </div>
+        <RSSBanner />
+      </article>
+    </main>
   )
 }
 
 export async function workMetadata(slug: string): Promise<Metadata> {
   const work = await getWork(slug)
-  return work ? { title: work.title, description: `${work.title} | Mis Cositas y Más` } : {}
+  return work
+    ? {
+        title: work.title,
+        description: `${work.title} | Mis Cositas y Más`,
+        alternates: { canonical: `/${encodeURIComponent(slug)}/` },
+      }
+    : {}
 }
 
 const getWork = cache(async (slug: string) => {
+  const { isEnabled: draft } = await draftMode()
   const payload = await getPayload({ config: configPromise })
   const result = await payload.find({
     collection: 'works',
     depth: 2,
+    draft,
+    overrideAccess: draft,
     limit: 1,
     pagination: false,
-    where: { and: [{ slug: { equals: slug } }, { _status: { equals: 'published' } }] },
+    where: draft
+      ? { slug: { equals: slug } }
+      : { and: [{ slug: { equals: slug } }, { _status: { equals: 'published' } }] },
   })
   return result.docs[0] ?? null
 })

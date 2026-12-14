@@ -29,7 +29,7 @@ export const Country: React.FC<
 
         {required && (
           <span className="required">
-            * <span className="sr-only">(required)</span>
+            * <span className="sr-only">(obligatorio)</span>
           </span>
         )}
       </Label>
@@ -42,7 +42,13 @@ export const Country: React.FC<
 
           return (
             <Select onValueChange={(val) => onChange(val)} value={controlledValue?.value}>
-              <SelectTrigger className="w-full" id={name}>
+              <SelectTrigger
+                className="w-full"
+                id={name}
+                aria-required={required || undefined}
+                aria-invalid={!!errors[name]}
+                aria-describedby={errors[name] ? `${name}-error` : undefined}
+              >
                 <SelectValue placeholder={label} />
               </SelectTrigger>
               <SelectContent>

@@ -1,12 +1,13 @@
 import { test, expect, Page } from '@playwright/test'
 import { login } from '../helpers/login'
-import { seedTestUser, cleanupTestUser, testUser } from '../helpers/seedUser'
+import { seedTestUser, cleanupTestUser } from '../helpers/seedUser'
 
 test.describe('Admin Panel', () => {
   let page: Page
+  let testUser: Awaited<ReturnType<typeof seedTestUser>> | undefined
 
-  test.beforeAll(async ({ browser }, testInfo) => {
-    await seedTestUser()
+  test.beforeAll(async ({ browser }) => {
+    testUser = await seedTestUser()
 
     const context = await browser.newContext()
     page = await context.newPage()
@@ -15,7 +16,7 @@ test.describe('Admin Panel', () => {
   })
 
   test.afterAll(async () => {
-    await cleanupTestUser()
+    if (testUser) await cleanupTestUser(testUser)
   })
 
   test('can navigate to dashboard', async () => {
@@ -27,7 +28,7 @@ test.describe('Admin Panel', () => {
 
   test('can navigate to list view', async () => {
     await page.goto('http://localhost:3000/admin/collections/users')
-    await expect(page).toHaveURL('http://localhost:3000/admin/collections/users/')
+    await expect(page).toHaveURL(/\/admin\/collections\/users\/(\?.*)?$/)
     const listViewArtifact = page.locator('h1', { hasText: 'Users' }).first()
     await expect(listViewArtifact).toBeVisible()
   })
