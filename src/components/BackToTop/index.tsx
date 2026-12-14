@@ -19,7 +19,15 @@ export function BackToTop() {
       aria-label="Volver arriba"
       className="back-to-top"
       type="button"
-      onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}
+      onClick={() => {
+        document.querySelector<HTMLAnchorElement>('.skip-link')?.focus({ preventScroll: true })
+        window.scrollTo({
+          top: 0,
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'auto'
+            : 'smooth',
+        })
+      }}
     >
       <span aria-hidden="true">↑</span>
       <i aria-hidden="true" />

@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getPayload } from 'payload'
 
 import configPromise from '@payload-config'
+import { parsePage } from '@/utilities/parsePage'
 
 const BATCH_SIZE = 12
 const cardSelect = {
@@ -25,34 +26,40 @@ async function getBatch(categorySlug: string, page: number) {
     : null
   const categoryID = categories?.docs[0]?.id
 
+  const findBatch = async (cachedCategoryID?: number) =>
+    payload.find({
+      collection: 'works',
+      depth: 1,
+      limit: BATCH_SIZE,
+      page,
+      select: cardSelect,
+      sort: '-publishedAt,-id',
+      where: {
+        and: [
+          { _status: { equals: 'published' } },
+          ...(cachedCategoryID ? [{ categories: { equals: cachedCategoryID } }] : []),
+        ],
+      },
+    })
   const getCachedBatch = unstable_cache(
-    async (cachedCategoryID?: number) => {
-      return payload.find({
-        collection: 'works',
-        depth: 1,
-        limit: BATCH_SIZE,
-        page,
-        select: cardSelect,
-        sort: '-publishedAt,-id',
-        where: {
-          and: [
-            { _status: { equals: 'published' } },
-            ...(cachedCategoryID ? [{ categories: { equals: cachedCategoryID } }] : []),
-          ],
-        },
-      })
-    },
+    findBatch,
     ['works-archive-v4', categorySlug || 'all', String(page)],
     { revalidate: 300, tags: ['works'] },
   )
 
-  return getCachedBatch(categoryID)
+  const result = await getCachedBatch(categoryID)
+  return page > 1 && page > result.totalPages ? findBatch(categoryID) : result
 }
 
 export async function GET(request: NextRequest) {
-  const page = Math.max(1, Number(request.nextUrl.searchParams.get('page')) || 1)
+  const values = request.nextUrl.searchParams.getAll('page')
+  const page = parsePage(values.length > 1 ? values : values[0])
+  if (page === null) return NextResponse.json({ error: 'Invalid page' }, { status: 400 })
   const category = request.nextUrl.searchParams.get('categoria') || ''
   const result = await getBatch(category, page)
+  if (page > 1 && page > result.totalPages) {
+    return NextResponse.json({ error: 'Page not found' }, { status: 404 })
+  }
 
   return NextResponse.json(
     {
