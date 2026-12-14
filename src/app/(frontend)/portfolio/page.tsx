@@ -86,14 +86,12 @@ export default async function WorksArchive({
   return (
     <main className="archive site-shell">
       <header className="archive__header">
-        <p className="home-notebook-note">Archivo completo ♡</p>
-        <h1>{category ? category.title : 'Portfolio'}</h1>
+        <h1>Portfolio de creaciones</h1>
+        {category && <p>Categoría: {category.title}</p>}
         <p>{works.totalDocs} creaciones ordenadas de la más reciente a la primera.</p>
       </header>
       <div className="archive__filters">
-        <p className="home-notebook-note" aria-hidden="true">
-          Un poquito de cada técnica ✿
-        </p>
+        <p className="archive__filter-label">Buscar por categoría</p>
         <nav aria-label="Filtrar por categoría" className="category-list">
           <Link aria-current={!category ? 'page' : undefined} href="/portfolio">
             Todo

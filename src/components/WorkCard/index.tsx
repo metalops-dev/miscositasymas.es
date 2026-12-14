@@ -12,10 +12,13 @@ export type WorkCardData = Pick<
 export function WorkCard({
   work,
   size = '(min-width: 960px) 25vw, 50vw',
+  headingLevel = 'h2',
 }: {
   work: WorkCardData
   size?: string
+  headingLevel?: 'h2' | 'h3'
 }) {
+  const Heading = headingLevel
   const hero = typeof work.heroImage === 'object' ? work.heroImage : null
   const category =
     Array.isArray(work.categories) && typeof work.categories[0] === 'object'
@@ -42,7 +45,7 @@ export function WorkCard({
             <span className="work-card__dot" aria-hidden="true" />
             {category?.title ?? 'Manualidades'}
           </p>
-          <h2>{work.title}</h2>
+          <Heading>{work.title}</Heading>
           {work.publishedAt && (
             <time dateTime={work.publishedAt}>
               {new Intl.DateTimeFormat('es-ES', { year: 'numeric' }).format(

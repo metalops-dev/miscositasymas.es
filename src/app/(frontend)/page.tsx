@@ -82,13 +82,33 @@ export default async function HomePage() {
           </div>
           <div className="work-grid">
             {works.docs.slice(3).map((work) => (
-              <WorkCard key={work.id} work={work} />
+              <WorkCard key={work.id} work={work} headingLevel="h3" />
             ))}
             <FlowerSprig className="home-works__flowers home-works__flowers--top" />
             <FlowerSprig className="home-works__flowers home-works__flowers--bottom" />
           </div>
         </section>
       )}
+
+      <section className="site-shell home-about" aria-labelledby="home-about-title">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/emar-crochet.webp"
+          alt="Ilustración de Emar con un conejo de ganchillo y ovillos de lana"
+          width="900"
+          height="900"
+        />
+        <div>
+          <h2 id="home-about-title">¡Hola! Soy Emar</h2>
+          <p>
+            En Mis Cositas y Más comparto mis creaciones de amigurumi, crochet y otras manualidades,
+            para inspirarte en tus propios proyectos.
+          </p>
+          <Link className="text-link" href="/sobre-mi">
+            Conoce más sobre mí
+          </Link>
+        </div>
+      </section>
 
       <section className="site-shell home-categories" aria-labelledby="categories">
         <p className="home-notebook-note" aria-hidden="true">
