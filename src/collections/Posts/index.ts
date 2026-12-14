@@ -80,10 +80,17 @@ export const Posts: CollectionConfig<'posts'> = {
               name: 'heroImage',
               type: 'upload',
               relationTo: 'media',
+              admin: {
+                description: 'Elige la imagen de portada que aparecerá en el blog y en la entrada.',
+              },
             },
             {
               name: 'content',
               type: 'richText',
+              admin: {
+                description:
+                  'Para añadir imágenes entre los párrafos, inserta un bloque Media en el editor y selecciona un archivo.',
+              },
               editor: lexicalEditor({
                 features: ({ rootFeatures }) => {
                   return [

@@ -2,11 +2,12 @@ import Link from 'next/link'
 import React from 'react'
 
 import type { Post } from '@/payload-types'
+import { Media } from '@/components/Media'
 import { formatAuthors } from '@/utilities/formatAuthors'
 import { formatDateTime } from '@/utilities/formatDateTime'
 
 export const PostHero: React.FC<{ post: Post }> = ({ post }) => {
-  const { categories, populatedAuthors, publishedAt, title } = post
+  const { categories, heroImage, populatedAuthors, publishedAt, title } = post
   const authors = populatedAuthors ? formatAuthors(populatedAuthors) : ''
   const categoryNames = categories
     ?.filter((category) => typeof category === 'object' && category !== null)
@@ -27,6 +28,19 @@ export const PostHero: React.FC<{ post: Post }> = ({ post }) => {
           {categoryNames && <span>{categoryNames}</span>}
         </div>
       )}
+      {typeof heroImage === 'object' &&
+        heroImage?.url &&
+        heroImage.mimeType?.startsWith('image/') && (
+          <div className="post-hero-notebook__image">
+            <Media
+              resource={heroImage}
+              fill
+              priority
+              imgClassName="post-hero-notebook__photo"
+              size="(max-width: 48rem) 100vw, 48rem"
+            />
+          </div>
+        )}
     </header>
   )
 }

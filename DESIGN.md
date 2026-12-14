@@ -113,7 +113,7 @@ The header uses a solid line-colored bottom border, a peach-tinted background, a
 
 ### Notebook and personal pages
 
-The homepage album and archive grid evoke lined notebook paper with taped photographs and floral accents; album photographs are also rotated. Blog notes and work stories use dashed, rounded lined-paper panels. About and contact pages use butter-colored personal cards with an inset dashed border, peach offset shadow, floral details and respectively a taped portrait or a rotated letter. Their labels and pill tags retain the site's thread-and-paper palette.
+The homepage album and archive grid evoke lined notebook paper with taped photographs and floral accents; album photographs are also rotated. Blog entries use open editorial rows, serif story titles, optional uncropped cover images and stitched dividers; post pages carry that typography into a quiet reading column. Work stories use dashed, rounded lined-paper panels. About and contact pages use butter-colored personal cards with an inset dashed border, peach offset shadow, floral details and respectively a taped portrait or a rotated letter. Their labels and pill tags retain the site's thread-and-paper palette.
 
 ### Empty archive state
 
