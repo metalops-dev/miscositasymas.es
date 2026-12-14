@@ -231,7 +231,13 @@ export interface Page {
 export interface Post {
   id: number;
   title: string;
+  /**
+   * Elige la imagen de portada que aparecerá en el blog y en la entrada.
+   */
   heroImage?: (number | null) | Media;
+  /**
+   * Para añadir imágenes entre los párrafos, inserta un bloque Media en el editor y selecciona un archivo.
+   */
   content: {
     root: {
       type: string;

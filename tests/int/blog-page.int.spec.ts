@@ -51,6 +51,42 @@ test('shows a post title and optional description', async () => {
   expect(screen.getByText('Una historia de ovillos.')).toBeTruthy()
 })
 
+test('renders only populated image covers and requests them without exposing drafts', async () => {
+  find.mockResolvedValue({
+    docs: [
+      {
+        id: 1,
+        title: 'Con imagen',
+        slug: 'con-imagen',
+        heroImage: {
+          url: '/cover.jpg',
+          alt: 'Ovillos',
+          mimeType: 'image/jpeg',
+          updatedAt: '2026-01-01',
+        },
+      },
+      { id: 2, title: 'Sin imagen', slug: 'sin-imagen', heroImage: 42 },
+      {
+        id: 3,
+        title: 'Sin archivo',
+        slug: 'sin-archivo',
+        heroImage: { alt: 'Falta archivo', mimeType: 'image/jpeg' },
+      },
+    ],
+    totalPages: 1,
+  })
+  render(await blogPage())
+  expect(screen.getByRole('img', { name: 'Ovillos' })).toBeTruthy()
+  expect(screen.getAllByRole('img')).toHaveLength(1)
+  expect(find).toHaveBeenCalledWith(
+    expect.objectContaining({
+      depth: 1,
+      select: expect.objectContaining({ heroImage: true }),
+      where: { _status: { equals: 'published' } },
+    }),
+  )
+})
+
 test('links to later published posts and back to the original blog path', async () => {
   find.mockResolvedValueOnce({
     docs: [{ id: 1, title: 'Primera', slug: 'primera' }],

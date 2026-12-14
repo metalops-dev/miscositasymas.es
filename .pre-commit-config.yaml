@@ -13,6 +13,7 @@ repos:
         name: ⚙️ Check TOML
       - id: end-of-file-fixer
         name: ⚙️ End of file fixer
+        exclude: ^src/payload-types\.ts$
       - id: trailing-whitespace
         name: ⚙��� Trailing whitespace remover
       - id: check-case-conflict

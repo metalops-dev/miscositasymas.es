@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { FlowerSprig } from '@/components/FlowerSprig'
+import { Media } from '@/components/Media'
 import { RSSBanner } from '@/components/RSSBanner'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
@@ -52,12 +53,18 @@ export default async function BlogPage({
   const payload = await getPayload({ config: configPromise })
   const posts = await payload.find({
     collection: 'posts',
-    depth: 0,
+    depth: 1,
     limit: 30,
     page,
     sort: '-publishedAt,-id',
     where: { _status: { equals: 'published' } },
-    select: { title: true, slug: true, publishedAt: true, meta: { description: true } },
+    select: {
+      title: true,
+      slug: true,
+      publishedAt: true,
+      heroImage: true,
+      meta: { description: true },
+    },
   })
 
   if (page > 1 && page > posts.totalPages) notFound()
@@ -78,20 +85,34 @@ export default async function BlogPage({
         <div className="blog-notebook">
           {posts.docs.map((post) => (
             <article className="blog-note" key={post.id}>
-              {post.publishedAt && (
-                <time dateTime={post.publishedAt}>
-                  {new Intl.DateTimeFormat('es-ES', { dateStyle: 'long' }).format(
-                    new Date(post.publishedAt),
-                  )}
-                </time>
-              )}
-              <h2>
-                <Link href={`/posts/${encodeURIComponent(post.slug)}/`}>{post.title}</Link>
-              </h2>
-              {post.meta?.description && <p>{post.meta.description}</p>}
-              <Link className="text-link" href={`/posts/${encodeURIComponent(post.slug)}/`}>
-                Leer la historia →
-              </Link>
+              {typeof post.heroImage === 'object' &&
+                post.heroImage?.url &&
+                post.heroImage.mimeType?.startsWith('image/') && (
+                  <div className="blog-note__image">
+                    <Media
+                      resource={post.heroImage}
+                      fill
+                      imgClassName="blog-note__photo"
+                      size="(max-width: 48rem) 100vw, 40vw"
+                    />
+                  </div>
+                )}
+              <div className="blog-note__copy">
+                {post.publishedAt && (
+                  <time dateTime={post.publishedAt}>
+                    {new Intl.DateTimeFormat('es-ES', { dateStyle: 'long' }).format(
+                      new Date(post.publishedAt),
+                    )}
+                  </time>
+                )}
+                <h2>
+                  <Link href={`/posts/${encodeURIComponent(post.slug)}/`}>{post.title}</Link>
+                </h2>
+                {post.meta?.description && <p>{post.meta.description}</p>}
+                <Link className="text-link" href={`/posts/${encodeURIComponent(post.slug)}/`}>
+                  Leer la historia →
+                </Link>
+              </div>
             </article>
           ))}
         </div>
