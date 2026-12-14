@@ -22,7 +22,7 @@ export const Textarea: React.FC<
 
         {required && (
           <span className="required">
-            * <span className="sr-only">(required)</span>
+            * <span className="sr-only">(obligatorio)</span>
           </span>
         )}
       </Label>
@@ -30,6 +30,9 @@ export const Textarea: React.FC<
       <TextAreaComponent
         defaultValue={defaultValue}
         id={name}
+        aria-required={required || undefined}
+        aria-invalid={!!errors[name]}
+        aria-describedby={errors[name] ? `${name}-error` : undefined}
         rows={rows}
         {...register(name, { required: required })}
       />

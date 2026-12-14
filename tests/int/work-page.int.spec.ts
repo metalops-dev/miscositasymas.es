@@ -3,6 +3,11 @@ import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 
 const find = vi.fn()
+const draftMode = vi.fn(async () => ({ isEnabled: false }))
+vi.mock('next/headers', () => ({ draftMode: () => draftMode() }))
+vi.mock('@/components/LivePreviewListener', () => ({
+  LivePreviewListener: () => React.createElement('span', null, 'Vista previa'),
+}))
 vi.mock('next/font/google', () => ({ Nunito: () => ({ className: 'nunito' }) }))
 vi.mock('payload', () => ({ getPayload: async () => ({ find }) }))
 vi.mock('@payload-config', () => ({ default: {} }))
@@ -15,7 +20,7 @@ vi.mock('@/components/RichText', () => ({
 }))
 vi.mock('@/components/RSSBanner', () => ({ RSSBanner: () => null }))
 
-import { WorkPage } from '@/components/WorkPage'
+import { WorkPage, workMetadata } from '@/components/WorkPage'
 
 afterEach(cleanup)
 
@@ -35,10 +40,51 @@ test('shows the cover once when it also appears in the gallery', async () => {
   expect(screen.getAllByText('Foto 1')).toHaveLength(1)
   expect(screen.getByText('Foto 2')).toBeTruthy()
   expect(screen.getByText('Historia')).toBeTruthy()
+  expect(screen.getByRole('main').querySelector('article')).toBeTruthy()
+  expect(find).toHaveBeenLastCalledWith(
+    expect.objectContaining({
+      draft: false,
+      overrideAccess: false,
+      where: { and: [{ slug: { equals: 'una-creacion' } }, { _status: { equals: 'published' } }] },
+    }),
+  )
 })
 
 test('renders a work without a cover or gallery', async () => {
   find.mockResolvedValue({ docs: [{ title: 'Otra creación', content: {} }] })
   render(await WorkPage({ slug: 'otra-creacion' }))
   expect(screen.getByRole('heading', { name: 'Otra creación' })).toBeTruthy()
+})
+
+test('uses draft work metadata in preview mode', async () => {
+  draftMode.mockResolvedValueOnce({ isEnabled: true })
+  find.mockResolvedValue({ docs: [{ title: 'Borrador' }] })
+  expect(await workMetadata('borrador-meta')).toEqual({
+    title: 'Borrador',
+    description: 'Borrador | Mis Cositas y Más',
+    alternates: { canonical: '/borrador-meta/' },
+  })
+  expect(find).toHaveBeenLastCalledWith(
+    expect.objectContaining({
+      draft: true,
+      overrideAccess: true,
+      where: { slug: { equals: 'borrador-meta' } },
+    }),
+  )
+})
+
+test('renders draft works in preview mode', async () => {
+  draftMode.mockResolvedValueOnce({ isEnabled: true }).mockResolvedValueOnce({ isEnabled: true })
+  find.mockResolvedValue({ docs: [{ title: 'Borrador', content: {} }] })
+  render(await WorkPage({ slug: 'borrador' }))
+
+  expect(screen.getByRole('main').textContent).toContain('Borrador')
+  expect(screen.getByText('Vista previa')).toBeTruthy()
+  expect(find).toHaveBeenLastCalledWith(
+    expect.objectContaining({
+      draft: true,
+      overrideAccess: true,
+      where: { slug: { equals: 'borrador' } },
+    }),
+  )
 })

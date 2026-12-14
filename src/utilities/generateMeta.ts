@@ -2,48 +2,35 @@ import type { Metadata } from 'next'
 
 import type { Media, Page, Post, Config } from '../payload-types'
 
-import { mergeOpenGraph } from './mergeOpenGraph'
 import { getServerSideURL } from './getURL'
 
 const getImageURL = (image?: Media | Config['db']['defaultIDType'] | null) => {
-  const serverUrl = getServerSideURL()
-
-  let url = serverUrl + '/website-template-OG.webp'
-
-  if (image && typeof image === 'object' && 'url' in image) {
-    const ogUrl = image.sizes?.og?.url
-
-    url = ogUrl ? serverUrl + ogUrl : serverUrl + image.url
+  if (image && typeof image === 'object') {
+    const url = image.sizes?.og?.url || image.url
+    if (url) return new URL(url, getServerSideURL()).toString()
   }
-
-  return url
 }
 
 export const generateMeta = async (args: {
   doc: Partial<Page> | Partial<Post> | null
+  path: string
 }): Promise<Metadata> => {
-  const { doc } = args
-
-  const ogImage = getImageURL(doc?.meta?.image)
-
-  const title = doc?.meta?.title
-    ? doc?.meta?.title + ' | Payload Website Template'
-    : 'Payload Website Template'
+  const { doc, path } = args
+  const title = doc?.meta?.title || doc?.title || 'Mis Cositas y Más'
+  const description = doc?.meta?.description || undefined
+  const image = getImageURL(doc?.meta?.image)
 
   return {
-    description: doc?.meta?.description,
-    openGraph: mergeOpenGraph({
-      description: doc?.meta?.description || '',
-      images: ogImage
-        ? [
-            {
-              url: ogImage,
-            },
-          ]
-        : undefined,
+    description,
+    alternates: { canonical: `${path.replace(/\/$/, '')}/` },
+    openGraph: {
+      type: 'website',
+      siteName: 'Mis Cositas y Más',
       title,
-      url: Array.isArray(doc?.slug) ? doc?.slug.join('/') : '/',
-    }),
+      description,
+      url: path,
+      ...(image ? { images: [{ url: image }] } : {}),
+    },
     title,
   }
 }

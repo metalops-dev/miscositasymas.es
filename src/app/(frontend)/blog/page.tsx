@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { notFound } from 'next/navigation'
 
 import { FlowerSprig } from '@/components/FlowerSprig'
 import { RSSBanner } from '@/components/RSSBanner'
@@ -7,16 +8,59 @@ import { getPayload } from 'payload'
 
 export const dynamic = 'force-dynamic'
 
-export default async function BlogPage() {
+const metadata = {
+  title: 'Blog',
+  description:
+    'Historias, ideas y procesos de amigurumi, crochet y manualidades de Mis Cositas y Más.',
+  openGraph: {
+    title: 'Blog | Mis Cositas y Más',
+    description:
+      'Historias, ideas y procesos de amigurumi, crochet y manualidades de Mis Cositas y Más.',
+    siteName: 'Mis Cositas y Más',
+    url: '/blog',
+  },
+}
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string | string[] }>
+}) {
+  const { page } = await searchParams
+  const canonical =
+    typeof page === 'string' &&
+    /^[1-9]\d*$/.test(page) &&
+    Number.isSafeInteger(Number(page)) &&
+    page !== '1'
+      ? `/blog/?page=${page}`
+      : '/blog/'
+  return { ...metadata, alternates: { canonical } }
+}
+
+export default async function BlogPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string | string[] }>
+}) {
+  const { page: pageParam } = await searchParams
+  if (pageParam !== undefined && (typeof pageParam !== 'string' || !/^[1-9]\d*$/.test(pageParam))) {
+    notFound()
+  }
+  const page = pageParam === undefined ? 1 : Number(pageParam)
+  if (!Number.isSafeInteger(page)) notFound()
+
   const payload = await getPayload({ config: configPromise })
   const posts = await payload.find({
     collection: 'posts',
     depth: 0,
     limit: 30,
+    page,
     sort: '-publishedAt,-id',
     where: { _status: { equals: 'published' } },
     select: { title: true, slug: true, publishedAt: true, meta: { description: true } },
   })
+
+  if (page > 1 && page > posts.totalPages) notFound()
 
   return (
     <main className="blog-page site-shell">
@@ -59,6 +103,23 @@ export default async function BlogPage() {
             Explorar el portfolio →
           </Link>
         </div>
+      )}
+      {posts.totalPages > 1 && (
+        <nav aria-label="Paginación del blog">
+          {page > 1 && (
+            <Link href={page === 2 ? '/blog' : `/blog?page=${page - 1}`} rel="prev">
+              ← Página anterior
+            </Link>
+          )}{' '}
+          <span aria-current="page">
+            Página {page} de {posts.totalPages}
+          </span>{' '}
+          {page < posts.totalPages && (
+            <Link href={`/blog?page=${page + 1}`} rel="next">
+              Página siguiente →
+            </Link>
+          )}
+        </nav>
       )}
       <RSSBanner />
     </main>

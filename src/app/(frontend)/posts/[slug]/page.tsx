@@ -38,28 +38,32 @@ export default async function Post({ params: paramsPromise }: Args) {
   const metaImage = typeof post.meta?.image === 'object' ? post.meta.image?.url : null
 
   return (
-    <article className="post-page site-shell">
-      <PageClient />
+    <main>
+      <article className="post-page site-shell">
+        <PageClient />
 
-      {/* Allows redirects for valid pages too */}
-      <PayloadRedirects disableNotFound url={url} />
+        {/* Allows redirects for valid pages too */}
+        <PayloadRedirects disableNotFound url={url} />
 
-      {draft && <LivePreviewListener />}
+        {draft && <LivePreviewListener />}
 
-      <PostHero post={post} />
+        <PostHero post={post} />
 
-      <RichText className="post-page__content" data={post.content} enableGutter={false} />
-      <div className="post-page__share">
-        <ShareButton title={post.title} image={image || metaImage} />
-      </div>
-      {post.relatedPosts && post.relatedPosts.length > 0 && (
-        <section className="post-page__related" aria-labelledby="related-posts-title">
-          <h2 id="related-posts-title">Más historias para leer</h2>
-          <RelatedPosts docs={post.relatedPosts.filter((related) => typeof related === 'object')} />
-        </section>
-      )}
-      <RSSBanner />
-    </article>
+        <RichText className="post-page__content" data={post.content} enableGutter={false} />
+        <div className="post-page__share">
+          <ShareButton title={post.title} image={image || metaImage} />
+        </div>
+        {post.relatedPosts && post.relatedPosts.length > 0 && (
+          <section className="post-page__related" aria-labelledby="related-posts-title">
+            <h2 id="related-posts-title">Más historias para leer</h2>
+            <RelatedPosts
+              docs={post.relatedPosts.filter((related) => typeof related === 'object')}
+            />
+          </section>
+        )}
+        <RSSBanner />
+      </article>
+    </main>
   )
 }
 
@@ -69,7 +73,7 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
   const decodedSlug = decodeURIComponent(slug)
   const post = await queryPostBySlug({ slug: decodedSlug })
 
-  return generateMeta({ doc: post })
+  return generateMeta({ doc: post, path: `/posts/${encodeURIComponent(decodedSlug)}` })
 }
 
 const queryPostBySlug = cache(async ({ slug }: { slug: string }) => {

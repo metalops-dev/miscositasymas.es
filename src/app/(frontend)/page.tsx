@@ -5,6 +5,8 @@ import { FlowerSprig } from '@/components/FlowerSprig'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 
+export const metadata = { alternates: { canonical: '/' } }
+
 export const dynamic = 'force-dynamic'
 const HIDDEN_CATEGORY_SLUGS = new Set(['sin-categoria', 'uncategorized'])
 
@@ -35,10 +37,10 @@ export default async function HomePage() {
           <p className="home-album__note">
             Un álbum de creaciones <span aria-hidden="true">✳</span>
           </p>
-          <h1 id="home-title">Una madeja de pequeñas historias.</h1>
-          <p>Creaciones tejidas punto a punto, para mirar despacio, inspirarse y volver a hacer.</p>
+          <h1 id="home-title">Creaciones que nacen de un ovillo.</h1>
+          <p>Amigurumi, crochet y otras manualidades para descubrir e inspirarte.</p>
           <Link className="button-link" href="/portfolio">
-            Entrar al costurero
+            Explorar las creaciones
           </Link>
         </div>
 

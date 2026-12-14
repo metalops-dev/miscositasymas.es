@@ -2,23 +2,23 @@
 name: Mis Cositas y Más
 description: Amigurumis, crochet, manualidades y más.
 colors:
-  paper: 'oklch(98.5% 0.014 8)'
-  ink: 'oklch(27% 0.048 348)'
-  muted-ink: 'oklch(49% 0.045 348)'
-  peach: 'oklch(88% 0.085 18)'
+  paper: 'oklch(98% 0.018 20)'
+  ink: 'oklch(26% 0.055 350)'
+  muted-ink: 'oklch(43% 0.055 350)'
+  peach: 'oklch(91% 0.055 12)'
   lilac: 'oklch(88% 0.07 338)'
   mint: 'oklch(92% 0.045 350)'
   butter: 'oklch(96% 0.026 15)'
-  berry: 'oklch(58% 0.18 8)'
-  thread: 'oklch(56% 0.15 350)'
+  berry: 'oklch(48% 0.17 5)'
+  thread: 'oklch(49% 0.13 350)'
   line: 'oklch(80% 0.048 12)'
 typography:
   display:
     fontFamily: 'Geist Sans, sans-serif'
-    fontSize: 'clamp(3rem, 9vw, 7.4rem)'
+    fontSize: 'clamp(2.75rem, 7vw, 6rem)'
     fontWeight: 700
-    lineHeight: 0.9
-    letterSpacing: '-0.08em'
+    lineHeight: 1.02
+    letterSpacing: '-0.055em'
   body:
     fontFamily: 'Geist Sans, sans-serif'
   label:
@@ -32,11 +32,11 @@ rounded:
   button: '1.25rem 0.5rem 1.25rem 0.5rem'
 spacing:
   shell-gutter: '1rem'
-  grid-gap: '1.8rem'
+  grid-gap: '1.75rem 1.1rem'
 components:
   button-primary:
-    backgroundColor: '{colors.peach}'
-    textColor: '{colors.ink}'
+    backgroundColor: '{colors.berry}'
+    textColor: 'white'
     rounded: '{rounded.button}'
     padding: '0 1.2rem'
 ---
@@ -58,7 +58,7 @@ The feeling is cheerful rather than precious: generously sized headings and open
 - Dashed stitching, asymmetric corners and offset shadows.
 - Artwork and photography remain central to the archive.
 
-The observations below combine the current working tree with the locally running Docker site; `src/app/(frontend)/globals.css` is the implementation authority.
+The observations below describe the current working tree. `src/app/(frontend)/globals.css` and `src/app/(frontend)/personal-pages.css` are the implementation authorities for the public interface.
 
 ## Colors
 
@@ -79,15 +79,15 @@ The observations below combine the current working tree with the locally running
 
 ## Typography
 
-Geist Sans is the public site's body and display family, with a sans-serif fallback. Large headings are bold, tightly tracked and compact; the shared display style has a 12ch maximum width. Section headings use `clamp(1.8rem, 4vw, 3rem)` and `-0.06em` tracking. Eyebrows use bold uppercase labels; body introductions use `1.12rem` with `1.6` line-height where the corresponding selectors apply. Geist Mono is loaded but is not established as a signature public-facing role.
+Geist Sans is the public site's body and main display family, with a sans-serif fallback. Large headings are bold, tightly tracked and compact; the shared display style has a 12ch maximum width, with page-specific overrides. Section headings use `clamp(1.8rem, 4vw, 3rem)` and `-0.06em` tracking. Personal-page headings and card titles use Georgia; cursive notes and signoffs add a handwritten accent. Eyebrows use bold uppercase labels; body introductions use `1.12rem` with `1.6` line-height where the corresponding selectors apply. Geist Mono is loaded but is not established as a signature public-facing role.
 
 ## Layout
 
-The main shell is `min(100% - 2rem, 76rem)` and centered. Work cards form two columns by default, three from `48rem`, and four from `64rem`; the middle breakpoint staggers selected cards vertically. The homepage intro pairs copy and illustration, switching to one column at `30rem` and below. Work galleries use two columns with a full-width first image, switching to one at the same narrow breakpoint. Navigation wraps and stacks beneath the wordmark on narrow screens.
+The main shell is `min(100% - 2rem, 76rem)` and centered. Work cards form two columns by default, one at `24rem` and below, three from `48rem`, and four from `64rem`. The homepage album pairs copy with a taped-photo gallery, switching to one column at `48rem` and below; at `30rem` and below its first photo spans the gallery width. Work galleries use two columns with a full-width first image, switching to one at `30rem` and below. Navigation wraps and stacks beneath the wordmark at `38rem` and below. Personal cards also stack at `48rem` and below.
 
 ## Elevation & Depth
 
-Most surfaces are flat. Small, hard offset shadows add tactile accents: the primary link uses `4px 4px 0 var(--berry)`, reducing to `2px 2px` on hover; work images use a translucent thread-colored offset. Buttons move toward the shadow on hover.
+Most surfaces are flat. Small, hard offset shadows add tactile accents: the primary link uses `4px 4px 0 var(--line)`, reducing to `2px 2px` on hover; work images use a translucent thread-colored offset. Buttons move toward the shadow on hover. Taped album photos and the personal portrait instead use a soft shadow for a layered-paper effect.
 
 ## Shapes
 
@@ -97,7 +97,7 @@ Buttons and image cards use asymmetric rounded corners; alternate work cards hav
 
 ### Buttons
 
-The primary link has a peach fill, dark outline, asymmetric corners, bold text and a berry offset shadow. Hover translates it by `2px` and reduces the shadow. The random-work button uses a warm-paper fill and the same tactile treatment, with a wait cursor and reduced opacity while disabled.
+The primary link has a berry fill and border, white text, asymmetric corners, bold text and a line-colored offset shadow. Hover translates it by `2px` and reduces the shadow. The random-work button uses a warm-paper fill and the same tactile treatment, with a wait cursor and reduced opacity while disabled.
 
 ### Cards
 
@@ -109,7 +109,11 @@ Category links and work tags use dashed outlines and pill shapes. The selected a
 
 ### Navigation
 
-The header uses a dashed bottom border, a compact wordmark and wrapping text links. Links receive a `2px` ink outline with `4px` offset on keyboard focus. The footer uses a solid top border.
+The header uses a solid line-colored bottom border, a peach-tinted background, a compact wordmark and wrapping text links. Links and buttons receive a `2px` ink outline with `4px` offset on keyboard focus; primary links in personal cards use a `3px` berry outline. The footer uses a solid top border.
+
+### Notebook and personal pages
+
+The homepage album and archive grid evoke lined notebook paper with taped photographs and floral accents; album photographs are also rotated. Blog notes and work stories use dashed, rounded lined-paper panels. About and contact pages use butter-colored personal cards with an inset dashed border, peach offset shadow, floral details and respectively a taped portrait or a rotated letter. Their labels and pill tags retain the site's thread-and-paper palette.
 
 ### Empty archive state
 
@@ -133,5 +137,5 @@ Hover transitions are short (`140–180ms` for primary links and images); the ar
 
 ### Don't:
 
-- **Don't** substitute generic diffuse elevation for the existing hard offset shadows.
+- **Don't** substitute generic diffuse elevation for the hard offset shadows on controls and structural panels; reserve the existing soft shadows for layered photographs.
 - **Don't** treat the token named `mint` as green: its implemented value is a pale pink.

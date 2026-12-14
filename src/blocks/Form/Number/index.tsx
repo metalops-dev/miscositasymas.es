@@ -20,13 +20,16 @@ export const Number: React.FC<
 
         {required && (
           <span className="required">
-            * <span className="sr-only">(required)</span>
+            * <span className="sr-only">(obligatorio)</span>
           </span>
         )}
       </Label>
       <Input
         defaultValue={defaultValue}
         id={name}
+        aria-required={required || undefined}
+        aria-invalid={!!errors[name]}
+        aria-describedby={errors[name] ? `${name}-error` : undefined}
         type="number"
         {...register(name, { required })}
       />

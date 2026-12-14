@@ -9,6 +9,33 @@ import { getPayload } from 'payload'
 
 export const dynamic = 'force-dynamic'
 
+const metadata = {
+  title: 'Portfolio de creaciones',
+  description:
+    'Explora el archivo de creaciones de amigurumi, crochet y otras manualidades de Mis Cositas y Más.',
+  openGraph: {
+    title: 'Portfolio de creaciones | Mis Cositas y Más',
+    description:
+      'Explora el archivo de creaciones de amigurumi, crochet y otras manualidades de Mis Cositas y Más.',
+    siteName: 'Mis Cositas y Más',
+    url: '/portfolio',
+  },
+}
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ categoria?: string; pagina?: string }>
+}) {
+  const { categoria, pagina } = await searchParams
+  const query = new URLSearchParams()
+  if (typeof categoria === 'string' && categoria) query.set('categoria', categoria)
+  const page = Math.max(1, Number(pagina) || 1)
+  if (page > 1 && Number.isFinite(page)) query.set('pagina', String(page))
+  const suffix = query.toString()
+  return { ...metadata, alternates: { canonical: `/portfolio/${suffix ? `?${suffix}` : ''}` } }
+}
+
 const PAGE_SIZE = 12
 const HIDDEN_CATEGORY_SLUGS = new Set(['sin-categoria', 'uncategorized'])
 
