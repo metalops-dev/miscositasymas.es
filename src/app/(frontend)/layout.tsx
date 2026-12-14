@@ -32,8 +32,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             }}
           />
 
+          <a className="skip-link" href="#main-content">
+            Saltar al contenido principal
+          </a>
           <Header />
-          {children}
+          <div id="main-content" tabIndex={-1}>
+            {children}
+          </div>
           <BackToTop />
           <Footer />
         </Providers>

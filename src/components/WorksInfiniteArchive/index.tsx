@@ -1,8 +1,66 @@
 'use client'
 
+import Link from 'next/link'
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 import { WorkCard, type WorkCardData } from '@/components/WorkCard'
+
+const MAX_SAVED_LENGTH = 500_000
+const MAX_SAVED_DOCS = 240
+const MAX_SAVED_AGE = 30 * 60 * 1000
+
+function isSavedWork(value: unknown): value is WorkCardData {
+  if (!value || typeof value !== 'object') return false
+  const work = value as Record<string, unknown>
+  const hero = work.heroImage as Record<string, unknown> | number | null | undefined
+  if (hero && typeof hero === 'object' && !Array.isArray(hero)) {
+    const media = hero as Record<string, unknown>
+    // The image loader and getMediaUrl encode these strings during rendering.
+    if (typeof media.url === 'string') encodeURIComponent(media.url)
+    if (typeof media.updatedAt === 'string') encodeURIComponent(media.updatedAt)
+  }
+  return (
+    typeof work.id === 'number' &&
+    Number.isSafeInteger(work.id) &&
+    typeof work.title === 'string' &&
+    typeof work.slug === 'string' &&
+    (work.publishedAt == null ||
+      (typeof work.publishedAt === 'string' && Number.isFinite(Date.parse(work.publishedAt)))) &&
+    (hero == null ||
+      typeof hero === 'number' ||
+      (typeof hero === 'object' &&
+        !Array.isArray(hero) &&
+        ((typeof hero.mimeType === 'string' && hero.mimeType.includes('video')) ||
+          (typeof hero.url === 'string' &&
+            /^\/(?:api\/media\/file|media)\//.test(hero.url) &&
+            /^\/(?:api\/media\/file|media)\//.test(
+              new URL(hero.url, window.location.origin).pathname,
+            ) &&
+            hero.url.charCodeAt(hero.url.length - 1) > 0x20 &&
+            typeof hero.width === 'number' &&
+            Number.isFinite(hero.width) &&
+            hero.width > 0 &&
+            typeof hero.height === 'number' &&
+            Number.isFinite(hero.height) &&
+            hero.height > 0)) &&
+        Object.entries(hero).every(
+          ([key, value]) =>
+            !['url', 'alt', 'mimeType', 'filename', 'updatedAt'].includes(key) ||
+            value == null ||
+            typeof value === 'string',
+        ))) &&
+    (work.categories == null ||
+      (Array.isArray(work.categories) &&
+        work.categories.every(
+          (category: unknown) =>
+            typeof category === 'number' ||
+            (category !== null &&
+              typeof category === 'object' &&
+              !Array.isArray(category) &&
+              typeof (category as { title?: unknown }).title === 'string'),
+        )))
+  )
+}
 
 type Props = {
   category?: string
@@ -26,20 +84,35 @@ export function WorksInfiniteArchive({
   const [awaitingScroll, setAwaitingScroll] = useState(false)
   const restoreY = useRef<number | null>(null)
   const sentinel = useRef<HTMLDivElement>(null)
+  const fetching = useRef(false)
+  const initialArchive = useRef({ docs: initialDocs, nextPage: initialNextPage })
 
   useEffect(() => {
     try {
       const key = `works-archive:${window.location.pathname}${window.location.search}`
       const saved = sessionStorage.getItem(key)
+      const initial = initialArchive.current
       sessionStorage.removeItem(key)
-      if (saved) {
+      if (saved && saved.length <= MAX_SAVED_LENGTH) {
         const state = JSON.parse(saved)
         if (
+          state &&
+          typeof state === 'object' &&
+          Number.isFinite(state.savedAt) &&
+          state.savedAt <= Date.now() &&
+          Date.now() - state.savedAt <= MAX_SAVED_AGE &&
           Array.isArray(state.docs) &&
+          state.docs.length <= MAX_SAVED_DOCS &&
+          state.docs.every(isSavedWork) &&
+          state.docs.length >= initial.docs.length &&
+          initial.docs.every((work, index) => state.docs[index]?.id === work.id) &&
           typeof state.hasNextPage === 'boolean' &&
-          (state.nextPage === null || Number.isInteger(state.nextPage)) &&
+          (state.hasNextPage
+            ? Number.isSafeInteger(state.nextPage) && state.nextPage >= (initial.nextPage ?? 2)
+            : state.nextPage === null) &&
           typeof state.scrollY === 'number' &&
-          Number.isFinite(state.scrollY)
+          Number.isFinite(state.scrollY) &&
+          state.scrollY >= 0
         ) {
           restoreY.current = state.scrollY
           setAwaitingScroll(true)
@@ -98,23 +171,34 @@ export function WorksInfiniteArchive({
       return
     try {
       const key = `works-archive:${window.location.pathname}${window.location.search}`
-      sessionStorage.setItem(
-        key,
-        JSON.stringify({ docs, nextPage, hasNextPage, scrollY: window.scrollY }),
-      )
+      const saved = JSON.stringify({
+        docs,
+        nextPage,
+        hasNextPage,
+        scrollY: window.scrollY,
+        savedAt: Date.now(),
+      })
+      if (docs.length <= MAX_SAVED_DOCS && saved.length <= MAX_SAVED_LENGTH) {
+        sessionStorage.setItem(key, saved)
+      } else {
+        sessionStorage.removeItem(key)
+      }
     } catch {
       // Navigation must still work when storage is unavailable.
     }
   }
 
   async function loadNext() {
-    if (loading || !hasNextPage || !nextPage) return
+    if (fetching.current || !hasNextPage || !nextPage) return
+    fetching.current = true
     setLoading(true)
     setError(false)
     try {
       const params = new URLSearchParams({ page: String(nextPage) })
       if (category) params.set('categoria', category)
-      const response = await fetch(`/api/works?${params}`, { cache: 'force-cache' })
+      const response = await fetch(`/api/works?${params}`, {
+        cache: error ? 'no-store' : 'force-cache',
+      })
       if (!response.ok) throw new Error('Unable to load works')
       const result = (await response.json()) as {
         docs: WorkCardData[]
@@ -130,13 +214,15 @@ export function WorksInfiniteArchive({
     } catch {
       setError(true)
     } finally {
+      fetching.current = false
       setLoading(false)
     }
   }
 
   useEffect(() => {
     const target = sentinel.current
-    if (!target || error || !ready || awaitingScroll) return
+    if (!target || error || !ready || awaitingScroll || typeof IntersectionObserver === 'undefined')
+      return
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) void loadNext()
@@ -149,6 +235,12 @@ export function WorksInfiniteArchive({
 
   return (
     <>
+      {docs.length === 0 && !hasNextPage && (
+        <p>
+          No hay creaciones{category ? ' en esta categoría' : ' en el portfolio'} todavía.{' '}
+          {category && <Link href="/portfolio">Ver todas las creaciones</Link>}
+        </p>
+      )}
       <div className="work-grid" onClickCapture={savePosition}>
         {docs.map((work) => (
           <WorkCard key={work.id} work={work} />
@@ -173,7 +265,7 @@ export function WorksInfiniteArchive({
             Cargar más obras
           </button>
         )}
-        {!hasNextPage && <span>Has llegado al principio del ovillo ♡</span>}
+        {!hasNextPage && docs.length > 0 && <span>Has llegado al principio del ovillo ♡</span>}
       </div>
     </>
   )
