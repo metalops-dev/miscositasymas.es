@@ -28,7 +28,12 @@ export default function AboutPage() {
         <div className="about-card__portrait">
           <div className="about-card__photo">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/MiiAvatar.png" alt="Ilustración de Emar" width="320" height="320" />
+            <img
+              src="/images/emar-crochet.webp"
+              alt="Ilustración de Emar con un conejo de ganchillo y ovillos de lana"
+              width="900"
+              height="900"
+            />
           </div>
           <p>
             ¡Hola! Soy Emar <span aria-hidden="true">♡</span>

@@ -106,26 +106,17 @@
 }
 
 .about-card__portrait {
-  position: relative;
   width: min(100%, 23rem);
   margin-inline: auto;
-  padding: 1rem 1rem 1.25rem;
+  padding: 0.75rem 0.75rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
   background: var(--paper);
-  box-shadow: 2px 4px 12px oklch(27% 0.048 348 / 0.15);
-  transform: rotate(-3deg);
-}
-.about-card__portrait::before {
-  content: '';
-  position: absolute;
-  top: -0.8rem;
-  left: 37%;
-  width: 26%;
-  height: 1.7rem;
-  background: color-mix(in oklch, var(--lilac) 80%, transparent);
-  transform: rotate(5deg);
+  box-shadow: 0 4px 16px oklch(27% 0.048 348 / 0.1);
 }
 .about-card__photo {
   overflow: hidden;
+  border-radius: 0.5rem;
   background: var(--peach);
 }
 .about-card__photo img {
