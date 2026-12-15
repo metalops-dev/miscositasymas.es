@@ -8,6 +8,7 @@ export const websiteSchema = {
   url: canonicalURL('/'),
   name: siteConfig.name,
   alternateName: siteConfig.displayName,
+  description: siteConfig.description,
   inLanguage: siteConfig.language,
 }
 

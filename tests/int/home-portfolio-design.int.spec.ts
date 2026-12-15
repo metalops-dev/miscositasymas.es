@@ -6,7 +6,10 @@ vi.mock('payload', () => ({ getPayload: async () => ({ find }) }))
 vi.mock('@payload-config', () => ({ default: {} }))
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }), notFound: vi.fn() }))
 
-import HomePage from '@/app/(frontend)/page'
+import HomePage, { metadata } from '@/app/(frontend)/page'
+import { Footer } from '@/Footer/Component'
+import { canonicalURL, siteConfig } from '@/utilities/siteConfig'
+import { websiteSchema } from '@/utilities/structuredData'
 import WorksArchive from '@/app/(frontend)/portfolio/page'
 
 const works = Array.from({ length: 4 }, (_, index) => ({
@@ -62,4 +65,35 @@ test('filtered portfolio retains its title, category navigation and card heading
       ?.textContent,
   ).toBe('Crochet')
   expect(doc.querySelector('.work-grid article h2')?.textContent).toBe('Creación 1')
+})
+
+
+test('homepage expresses the playful brand in search and social previews and visible copy', async () => {
+  find.mockResolvedValueOnce({ docs: works }).mockResolvedValueOnce({ docs: categories })
+  const doc = documentFor(renderToStaticMarkup(await HomePage()))
+  expect(doc.querySelector('.home-album__intro')?.textContent).toContain(siteConfig.description)
+  expect(doc.querySelectorAll('h1')).toHaveLength(1)
+  expect(metadata.title).toEqual({ absolute: siteConfig.homeTitle })
+  expect(metadata.description).toBe(siteConfig.description)
+  expect(metadata.openGraph).toMatchObject({
+    title: siteConfig.homeTitle,
+    description: siteConfig.description,
+    siteName: 'miscositasymas',
+    images: [{ url: canonicalURL(siteConfig.defaultOgImage) }],
+  })
+  expect(metadata.twitter).toMatchObject({
+    title: siteConfig.homeTitle,
+    description: siteConfig.description,
+  })
+  expect(websiteSchema).toMatchObject({
+    name: 'miscositasymas',
+    alternateName: 'Mis Cositas y Más',
+    description: siteConfig.description,
+  })
+})
+
+test('footer remains visible but its boilerplate is excluded from search snippets', async () => {
+  const doc = documentFor(renderToStaticMarkup(await Footer()))
+  expect(doc.querySelector('footer [data-nosnippet] a[href="/contacto"]')).toBeTruthy()
+  expect(doc.querySelector('footer [data-nosnippet] a[aria-label="Instagram"]')).toBeTruthy()
 })
