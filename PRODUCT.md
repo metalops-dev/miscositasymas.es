@@ -25,7 +25,7 @@ Visitors browse recent creations and an archive that can be filtered by category
 
 ## Brand Commitments
 
-The site's name is Mis Cositas y Más. Its public-facing content is in Spanish.
+The preferred site name is miscositasymas; the human-readable display name is Mis Cositas y Más. Its public-facing content is in Spanish.
 
 ## Product Principles
 

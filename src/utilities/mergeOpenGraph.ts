@@ -1,22 +1,19 @@
 import type { Metadata } from 'next'
-import { getServerSideURL } from './getURL'
+import { canonicalURL, siteConfig } from './siteConfig'
 
 const defaultOpenGraph: Metadata['openGraph'] = {
   type: 'website',
-  description: 'Amigurumis, crochet, manualidades y más.',
-  images: [
-    {
-      url: `${getServerSideURL()}/website-template-OG.webp`,
-    },
-  ],
-  siteName: 'Mis Cositas y Más',
-  title: 'Mis Cositas y Más',
+  description: siteConfig.description,
+  images: [{ url: canonicalURL(siteConfig.defaultOgImage) }],
+  siteName: siteConfig.name,
+  title: siteConfig.homeTitle,
+  locale: siteConfig.locale,
 }
 
-export const mergeOpenGraph = (og?: Metadata['openGraph']): Metadata['openGraph'] => {
-  return {
-    ...defaultOpenGraph,
-    ...og,
-    images: og?.images ? og.images : defaultOpenGraph.images,
-  }
-}
+export const mergeOpenGraph = (og?: Metadata['openGraph']): Metadata['openGraph'] => ({
+  ...defaultOpenGraph,
+  ...og,
+  siteName: siteConfig.name,
+  locale: siteConfig.locale,
+  images: og?.images ?? defaultOpenGraph.images,
+})

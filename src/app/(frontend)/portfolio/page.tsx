@@ -13,15 +13,14 @@ import { getPayload } from 'payload'
 export const dynamic = 'force-dynamic'
 
 const metadata = {
-  title: 'Portfolio de creaciones',
+  title: 'Creaciones de crochet y amigurumi',
   description:
     'Explora el archivo de creaciones de amigurumi, crochet y otras manualidades de Mis Cositas y Más.',
   openGraph: mergeOpenGraph({
-    title: 'Portfolio de creaciones | Mis Cositas y Más',
+    title: 'Creaciones de crochet y amigurumi | miscositasymas',
     description:
       'Explora el archivo de creaciones de amigurumi, crochet y otras manualidades de Mis Cositas y Más.',
-    siteName: 'Mis Cositas y Más',
-    url: '/portfolio',
+    url: '/portfolio/',
   }),
 }
 
@@ -36,7 +35,48 @@ export async function generateMetadata({
   const page = parsePage(pagina)
   if (page !== null && page > 1) query.set('pagina', String(page))
   const suffix = query.toString()
-  return { ...metadata, alternates: { canonical: `/portfolio/${suffix ? `?${suffix}` : ''}` } }
+  const canonical = `/portfolio/${suffix ? `?${suffix}` : ''}`
+  if (typeof categoria === 'string' && categoria && page !== null) {
+    const payload = await getPayload({ config: configPromise })
+    const result = await payload.find({
+      collection: 'categories',
+      depth: 0,
+      limit: 1,
+      overrideAccess: false,
+      where: { slug: { equals: categoria } },
+    })
+    const category = result.docs[0]
+    if (!category || HIDDEN_CATEGORY_SLUGS.has(categoria)) {
+      return {
+        ...metadata,
+        alternates: { canonical: '/portfolio/' },
+        robots: { index: false, follow: true },
+      }
+    }
+    const title = `Creaciones de ${category.title}${page > 1 ? ` - página ${page}` : ''}`
+    const description = `Descubre las creaciones de ${category.title} hechas a mano por Emar, con fotografías e historias.`
+    return {
+      title,
+      description,
+      alternates: { canonical },
+      openGraph: mergeOpenGraph({
+        title: `${title} | miscositasymas`,
+        description,
+        url: canonical,
+      }),
+    }
+  }
+  const title = page && page > 1 ? `${metadata.title} - página ${page}` : metadata.title
+  return {
+    ...metadata,
+    title,
+    alternates: { canonical },
+    openGraph: mergeOpenGraph({
+      ...metadata.openGraph,
+      title: `${title} | miscositasymas`,
+      url: canonical,
+    }),
+  }
 }
 
 const PAGE_SIZE = 12

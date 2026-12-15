@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { JsonLd } from '@/components/JsonLd'
+import { creatorSchema } from '@/utilities/structuredData'
 
 import { FlowerSprig } from '@/components/FlowerSprig'
 import '../personal-pages.css'
@@ -7,11 +9,12 @@ import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/sobre-mi/' },
-  title: 'Sobre mí',
+  title: 'Sobre Emar',
   openGraph: mergeOpenGraph({
-    title: 'Sobre mí | Mis Cositas y Más',
-    description: 'Conoce a Emar y descubre Mis Cositas y Más, un espacio de amigurumi, crochet y manualidades.',
-    url: '/sobre-mi',
+    title: 'Sobre Emar | miscositasymas',
+    description:
+      'Conoce a Emar y descubre Mis Cositas y Más, un espacio de amigurumi, crochet y manualidades.',
+    url: '/sobre-mi/',
   }),
   description:
     'Conoce a Emar y descubre Mis Cositas y Más, un espacio de amigurumi, crochet y manualidades.',
@@ -20,6 +23,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main className="personal-page site-shell">
+      <JsonLd data={creatorSchema} />
       <div className="personal-page__heading">
         <p className="eyebrow">Sobre mí</p>
         <h1>

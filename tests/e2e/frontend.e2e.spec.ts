@@ -5,7 +5,7 @@ test('can load the homepage', async ({ page }) => {
   expect(response?.headers()['content-security-policy']).toContain("frame-ancestors 'self'")
   expect(response?.headers()['x-frame-options']).toBe('SAMEORIGIN')
   expect(response?.headers()['cross-origin-opener-policy']).toBe('same-origin')
-  await expect(page).toHaveTitle(/Mis Cositas y Más/)
+  await expect(page).toHaveTitle('Amigurumis, crochet y manualidades | miscositasymas')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'Creaciones que nacen de un ovillo.',
   )

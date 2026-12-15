@@ -61,7 +61,7 @@ test('uses draft work metadata in preview mode', async () => {
   find.mockResolvedValue({ docs: [{ title: 'Borrador' }] })
   expect(await workMetadata('borrador-meta')).toMatchObject({
     title: 'Borrador',
-    description: 'Borrador | Mis Cositas y Más',
+    description: 'Descubre Borrador, una creación hecha a mano por Emar.',
     alternates: { canonical: '/borrador-meta/' },
     openGraph: { images: [{ url: expect.stringContaining('/website-template-OG.webp') }] },
   })

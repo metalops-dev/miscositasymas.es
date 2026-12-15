@@ -2,7 +2,7 @@ import { getPayload } from 'payload'
 import { NextResponse } from 'next/server'
 
 import configPromise from '@payload-config'
-import { getServerSideURL } from '@/utilities/getURL'
+import { canonicalURL, siteConfig } from '@/utilities/siteConfig'
 
 function escapeXML(value: string) {
   return value.replace(
@@ -18,6 +18,7 @@ export async function GET() {
   const [posts, works] = await Promise.all([
     payload.find({
       collection: 'posts',
+      sort: '-publishedAt,-id',
       depth: 0,
       limit: 50,
       pagination: false,
@@ -35,8 +36,8 @@ export async function GET() {
     }),
   ])
   const items = [
-    ...posts.docs.map((item) => ({ ...item, link: `/posts/${item.slug}/` })),
-    ...works.docs.map((item) => ({ ...item, link: `/${item.slug}/` })),
+    ...posts.docs.map((item) => ({ ...item, link: `/posts/${encodeURIComponent(item.slug)}/` })),
+    ...works.docs.map((item) => ({ ...item, link: `/${encodeURIComponent(item.slug)}/` })),
   ]
     .sort(
       (a, b) =>
@@ -44,9 +45,9 @@ export async function GET() {
         new Date(a.publishedAt ?? a.updatedAt).getTime(),
     )
     .slice(0, 50)
-  const siteURL = getServerSideURL()
+  const siteURL = siteConfig.url
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel><title>Mis Cositas y Más</title><link>${siteURL}</link><description>Nuevas historias y obras de Mis Cositas y Más.</description><link>${siteURL}/blog/rss.xml</link>${items.map((item) => `<item><title>${escapeXML(item.title)}</title><link>${siteURL}${item.link}</link><guid>${siteURL}${item.link}</guid><pubDate>${new Date(item.publishedAt ?? item.updatedAt).toUTCString()}</pubDate></item>`).join('')}</channel></rss>`
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${siteConfig.name}</title><link>${siteURL}/</link><description>Nuevas historias y obras de Mis Cositas y Más.</description><language>es</language><atom:link href="${canonicalURL('/blog/rss.xml')}" rel="self" type="application/rss+xml"/>${items.map((item) => `<item><title>${escapeXML(item.title)}</title><link>${escapeXML(canonicalURL(item.link))}</link><guid>${escapeXML(canonicalURL(item.link))}</guid><pubDate>${new Date(item.publishedAt ?? item.updatedAt).toUTCString()}</pubDate></item>`).join('')}</channel></rss>`
   return new NextResponse(xml, {
     headers: {
       'Content-Type': 'application/rss+xml; charset=utf-8',

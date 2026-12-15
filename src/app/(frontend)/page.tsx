@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import { JsonLd } from '@/components/JsonLd'
+import { websiteSchema } from '@/utilities/structuredData'
 
 import { WorkCard } from '@/components/WorkCard'
 import { FlowerSprig } from '@/components/FlowerSprig'
@@ -32,6 +34,7 @@ export default async function HomePage() {
 
   return (
     <main>
+      <JsonLd data={websiteSchema} />
       <section className="home-album site-shell" aria-labelledby="home-title">
         <div className="home-album__intro">
           <p className="home-album__note">

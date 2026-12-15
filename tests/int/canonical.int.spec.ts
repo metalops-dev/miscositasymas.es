@@ -5,6 +5,7 @@ vi.mock('@payload-config', () => ({ default: {} }))
 vi.mock('@/components/RSSBanner', () => ({ RSSBanner: () => null }))
 
 import { generateMeta } from '@/utilities/generateMeta'
+import { getPayload } from 'payload'
 import { getServerSideURL } from '@/utilities/getURL'
 import { metadata as homeMetadata } from '@/app/(frontend)/page'
 import { metadata as contactMetadata } from '@/app/(frontend)/contacto/page'
@@ -51,6 +52,7 @@ describe('canonical metadata', () => {
   })
 
   it('preserves portfolio filters and pages', async () => {
+    vi.mocked(getPayload).mockResolvedValueOnce({ find: vi.fn().mockResolvedValue({ docs: [{ id: 1, title: 'A B', slug: 'a b' }] }) } as unknown as Awaited<ReturnType<typeof getPayload>>)
     const meta = await portfolioMetadata({
       searchParams: Promise.resolve({ categoria: 'a b', pagina: '2' }),
     })
@@ -60,5 +62,11 @@ describe('canonical metadata', () => {
   it('retains the legacy paginated posts route', async () => {
     const meta = await postsPageMetadata({ params: Promise.resolve({ pageNumber: '2' }) })
     expect(meta.alternates?.canonical).toBe('/posts/page/2/')
+  })
+  it('does not index unknown category filters', async () => {
+    vi.mocked(getPayload).mockResolvedValueOnce({ find: vi.fn().mockResolvedValue({ docs: [] }) } as unknown as Awaited<ReturnType<typeof getPayload>>)
+    const meta = await portfolioMetadata({ searchParams: Promise.resolve({ categoria: 'unknown' }) })
+    expect(meta.alternates.canonical).toBe('/portfolio/')
+    expect(meta).toMatchObject({ robots: { index: false, follow: true } })
   })
 })
