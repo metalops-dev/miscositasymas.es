@@ -59,7 +59,11 @@ export async function generateMetadata({
       title,
       description,
       alternates: { canonical },
-      openGraph: mergeOpenGraph({ title: `${title} | miscositasymas`, description, url: canonical }),
+      openGraph: mergeOpenGraph({
+        title: `${title} | miscositasymas`,
+        description,
+        url: canonical,
+      }),
     }
   }
   const title = page && page > 1 ? `${metadata.title} - página ${page}` : metadata.title
@@ -67,7 +71,11 @@ export async function generateMetadata({
     ...metadata,
     title,
     alternates: { canonical },
-    openGraph: mergeOpenGraph({ ...metadata.openGraph, title: `${title} | miscositasymas`, url: canonical }),
+    openGraph: mergeOpenGraph({
+      ...metadata.openGraph,
+      title: `${title} | miscositasymas`,
+      url: canonical,
+    }),
   }
 }
 

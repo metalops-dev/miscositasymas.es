@@ -40,7 +40,11 @@ export async function generateMetadata({
     ...metadata,
     title,
     alternates: { canonical },
-    openGraph: mergeOpenGraph({ ...metadata.openGraph, title: `${title} | miscositasymas`, url: canonical }),
+    openGraph: mergeOpenGraph({
+      ...metadata.openGraph,
+      title: `${title} | miscositasymas`,
+      url: canonical,
+    }),
   }
 }
 

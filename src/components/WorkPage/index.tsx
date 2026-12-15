@@ -36,7 +36,9 @@ export async function WorkPage({ slug }: { slug: string }) {
 
   return (
     <main>
-      {!draft && <JsonLd data={contentSchema('CreativeWork', work, `/${encodeURIComponent(slug)}/`)} />}
+      {!draft && (
+        <JsonLd data={contentSchema('CreativeWork', work, `/${encodeURIComponent(slug)}/`)} />
+      )}
       <article className="work-page site-shell">
         {draft && <LivePreviewListener />}
         <Link className="work-page__back" href="/portfolio">
@@ -53,8 +55,14 @@ export async function WorkPage({ slug }: { slug: string }) {
                       {categories.map((category, index) => (
                         <React.Fragment key={category.id}>
                           {index > 0 && ' · '}
-                          {['sin-categoria', 'uncategorized'].includes(category.slug) ? category.title : (
-                            <Link href={`/portfolio?categoria=${encodeURIComponent(category.slug)}`}>{category.title}</Link>
+                          {['sin-categoria', 'uncategorized'].includes(category.slug) ? (
+                            category.title
+                          ) : (
+                            <Link
+                              href={`/portfolio?categoria=${encodeURIComponent(category.slug)}`}
+                            >
+                              {category.title}
+                            </Link>
                           )}
                         </React.Fragment>
                       ))}

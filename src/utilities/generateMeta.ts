@@ -9,12 +9,17 @@ import { mergeOpenGraph } from './mergeOpenGraph'
 type ImageReference = Media | Config['db']['defaultIDType'] | null | undefined
 
 const getImageURL = (image: ImageReference) => {
-  if (image && typeof image === 'object' && (!image.mimeType || image.mimeType.startsWith('image/'))) {
+  if (
+    image &&
+    typeof image === 'object' &&
+    (!image.mimeType || image.mimeType.startsWith('image/'))
+  ) {
     const url = image.sizes?.og?.url || image.url
     if (url) {
       try {
         const absolute = new URL(url, siteConfig.url)
-        if (absolute.protocol === 'https:' || absolute.protocol === 'http:') return absolute.toString()
+        if (absolute.protocol === 'https:' || absolute.protocol === 'http:')
+          return absolute.toString()
       } catch {
         return undefined
       }
@@ -34,7 +39,8 @@ export const generateMeta = async (args: {
   const meta = doc && 'meta' in doc ? doc.meta : undefined
   const title = normalizeSeoTitle(meta?.title || doc?.title || siteConfig.name)
   const excerpt = doc && 'content' in doc ? seoExcerpt(doc.content) : undefined
-  const description = meta?.description?.trim() || excerpt || args.description || siteConfig.description
+  const description =
+    meta?.description?.trim() || excerpt || args.description || siteConfig.description
   const candidates: ImageReference[] = [meta?.image]
   if (useContentImages && doc) {
     if ('heroImage' in doc) candidates.push(doc.heroImage)
