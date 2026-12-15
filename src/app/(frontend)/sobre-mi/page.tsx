@@ -3,10 +3,16 @@ import Link from 'next/link'
 
 import { FlowerSprig } from '@/components/FlowerSprig'
 import '../personal-pages.css'
+import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/sobre-mi/' },
   title: 'Sobre mí',
+  openGraph: mergeOpenGraph({
+    title: 'Sobre mí | Mis Cositas y Más',
+    description: 'Conoce a Emar y descubre Mis Cositas y Más, un espacio de amigurumi, crochet y manualidades.',
+    url: '/sobre-mi',
+  }),
   description:
     'Conoce a Emar y descubre Mis Cositas y Más, un espacio de amigurumi, crochet y manualidades.',
 }

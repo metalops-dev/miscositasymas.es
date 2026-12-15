@@ -1,3 +1,4 @@
+import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 import { FlowerSprig } from '@/components/FlowerSprig'
 import '../personal-pages.css'
 
@@ -5,12 +6,12 @@ export const metadata = {
   alternates: { canonical: '/contacto/' },
   title: 'Contacto',
   description: 'Contacto con Mis Cositas y Más.',
-  openGraph: {
+  openGraph: mergeOpenGraph({
     title: 'Contacto | Mis Cositas y Más',
     description: 'Contacto con Mis Cositas y Más.',
     siteName: 'Mis Cositas y Más',
     url: '/contacto',
-  },
+  }),
 }
 
 export default function ContactPage() {

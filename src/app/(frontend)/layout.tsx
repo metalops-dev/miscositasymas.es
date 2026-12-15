@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     template: '%s | Mis Cositas y Más',
   },
   description: 'Amigurumis, crochet, manualidades y más.',
-  openGraph: mergeOpenGraph(),
+  openGraph: mergeOpenGraph({ url: '/' }),
   twitter: {
     card: 'summary_large_image',
   },

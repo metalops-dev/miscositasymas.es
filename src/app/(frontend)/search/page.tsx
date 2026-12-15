@@ -1,3 +1,4 @@
+import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 import type { Metadata } from 'next/types'
 
 import { CollectionArchive } from '@/components/CollectionArchive'
@@ -84,10 +85,10 @@ export default async function Page({ searchParams: searchParamsPromise }: Args) 
 export function generateMetadata(): Metadata {
   return {
     title: 'Buscar',
-    openGraph: {
+    openGraph: mergeOpenGraph({
       title: 'Buscar | Mis Cositas y Más',
       siteName: 'Mis Cositas y Más',
       url: '/search',
-    },
+    }),
   }
 }
