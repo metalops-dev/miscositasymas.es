@@ -14,7 +14,7 @@ import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 import { draftMode } from 'next/headers'
 
 import './globals.css'
-import { getServerSideURL } from '@/utilities/getURL'
+import { siteConfig } from '@/utilities/siteConfig'
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { isEnabled } = await draftMode()
@@ -48,12 +48,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 }
 
 export const metadata: Metadata = {
-  metadataBase: new URL(getServerSideURL()),
+  metadataBase: new URL(siteConfig.url),
   title: {
-    default: 'Mis Cositas y Más',
-    template: '%s | Mis Cositas y Más',
+    default: siteConfig.homeTitle,
+    template: `%s | ${siteConfig.name}`,
   },
-  description: 'Amigurumis, crochet, manualidades y más.',
+  description: siteConfig.description,
   openGraph: mergeOpenGraph({ url: '/' }),
   twitter: {
     card: 'summary_large_image',

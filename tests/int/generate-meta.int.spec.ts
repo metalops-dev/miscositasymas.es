@@ -19,9 +19,9 @@ describe('generateMeta', () => {
     expect(metadata.title).toBe('Título SEO')
     expect(metadata.openGraph).toMatchObject({
       title: 'Título SEO',
-      siteName: 'Mis Cositas y Más',
+      siteName: 'miscositasymas',
       description: 'Descripción',
-      url: '/posts/articulo',
+      url: '/posts/articulo/',
       images: [{ url: 'https://images.example.com/image.jpg' }],
     })
   })

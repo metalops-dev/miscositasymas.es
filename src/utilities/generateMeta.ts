@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 
 import type { Media, Page, Post, Work, Config } from '../payload-types'
 
-import { getServerSideURL } from './getURL'
+import { canonicalURL, normalizeSeoTitle, siteConfig } from './siteConfig'
+import { seoExcerpt } from './seoExcerpt'
 import { mergeOpenGraph } from './mergeOpenGraph'
 
 type ImageReference = Media | Config['db']['defaultIDType'] | null | undefined
@@ -12,7 +13,7 @@ const getImageURL = (image: ImageReference) => {
     const url = image.sizes?.og?.url || image.url
     if (url) {
       try {
-        const absolute = new URL(url, getServerSideURL())
+        const absolute = new URL(url, siteConfig.url)
         if (absolute.protocol === 'https:' || absolute.protocol === 'http:') return absolute.toString()
       } catch {
         return undefined
@@ -31,8 +32,9 @@ export const generateMeta = async (args: {
 }): Promise<Metadata> => {
   const { doc, path, useContentImages = false } = args
   const meta = doc && 'meta' in doc ? doc.meta : undefined
-  const title = meta?.title || doc?.title || 'Mis Cositas y Más'
-  const description = meta?.description || args.description || 'Amigurumis, crochet, manualidades y más.'
+  const title = normalizeSeoTitle(meta?.title || doc?.title || siteConfig.name)
+  const excerpt = doc && 'content' in doc ? seoExcerpt(doc.content) : undefined
+  const description = meta?.description?.trim() || excerpt || args.description || siteConfig.description
   const candidates: ImageReference[] = [meta?.image]
   if (useContentImages && doc) {
     if ('heroImage' in doc) candidates.push(doc.heroImage)
@@ -40,10 +42,10 @@ export const generateMeta = async (args: {
   }
   const image = candidates.map(getImageURL).find(Boolean)
   const openGraph = mergeOpenGraph({
-    type: 'website',
+    type: useContentImages && path.startsWith('/posts/') ? 'article' : 'website',
     title,
     description,
-    url: path,
+    url: `${path.replace(/\/$/, '')}/`,
     ...(image ? { images: [{ url: image }] } : {}),
   })
 
@@ -51,6 +53,12 @@ export const generateMeta = async (args: {
     description,
     alternates: { canonical: `${path.replace(/\/$/, '')}/` },
     openGraph,
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [image || canonicalURL(siteConfig.defaultOgImage)],
+    },
     title,
   }
 }

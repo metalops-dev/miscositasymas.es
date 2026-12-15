@@ -12,6 +12,8 @@ import RichText from '@/components/RichText'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 import { draftMode } from 'next/headers'
+import { JsonLd } from '@/components/JsonLd'
+import { contentSchema } from '@/utilities/structuredData'
 import { generateMeta } from '@/utilities/generateMeta'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 
@@ -34,6 +36,7 @@ export async function WorkPage({ slug }: { slug: string }) {
 
   return (
     <main>
+      {!draft && <JsonLd data={contentSchema('CreativeWork', work, `/${encodeURIComponent(slug)}/`)} />}
       <article className="work-page site-shell">
         {draft && <LivePreviewListener />}
         <Link className="work-page__back" href="/portfolio">
@@ -124,7 +127,7 @@ export async function workMetadata(slug: string): Promise<Metadata> {
         doc: work,
         path: `/${encodeURIComponent(slug)}`,
         useContentImages: true,
-        description: `${work.title} | Mis Cositas y Más`,
+        description: `Descubre ${work.title}, una creación hecha a mano por Emar.`,
       })
     : {}
 }
