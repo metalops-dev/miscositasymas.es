@@ -7,10 +7,9 @@ export const metadata = {
   title: 'Contacto',
   description: 'Contacto con Mis Cositas y Más.',
   openGraph: mergeOpenGraph({
-    title: 'Contacto | Mis Cositas y Más',
+    title: 'Contacto | miscositasymas',
     description: 'Contacto con Mis Cositas y Más.',
-    siteName: 'Mis Cositas y Más',
-    url: '/contacto',
+    url: '/contacto/',
   }),
 }
 

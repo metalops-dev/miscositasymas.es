@@ -69,9 +69,8 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
     alternates: { canonical: `/posts/page/${encodeURIComponent(pageNumber)}/` },
     title: `Entradas - página ${pageNumber}`,
     openGraph: mergeOpenGraph({
-      title: `Entradas - página ${pageNumber} | Mis Cositas y Más`,
-      siteName: 'Mis Cositas y Más',
-      url: `/posts/page/${encodeURIComponent(pageNumber)}`,
+      title: `Entradas - página ${pageNumber} | miscositasymas`,
+      url: `/posts/page/${encodeURIComponent(pageNumber)}/`,
     }),
   }
 }

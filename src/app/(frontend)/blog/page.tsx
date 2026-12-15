@@ -11,15 +11,14 @@ import { getPayload } from 'payload'
 export const dynamic = 'force-dynamic'
 
 const metadata = {
-  title: 'Blog',
+  title: 'Blog de crochet y manualidades',
   description:
     'Historias, ideas y procesos de amigurumi, crochet y manualidades de Mis Cositas y Más.',
   openGraph: mergeOpenGraph({
-    title: 'Blog | Mis Cositas y Más',
+    title: 'Blog de crochet y manualidades | miscositasymas',
     description:
       'Historias, ideas y procesos de amigurumi, crochet y manualidades de Mis Cositas y Más.',
-    siteName: 'Mis Cositas y Más',
-    url: '/blog',
+    url: '/blog/',
   }),
 }
 
@@ -36,7 +35,13 @@ export async function generateMetadata({
     page !== '1'
       ? `/blog/?page=${page}`
       : '/blog/'
-  return { ...metadata, alternates: { canonical } }
+  const title = canonical === '/blog/' ? metadata.title : `${metadata.title} - página ${page}`
+  return {
+    ...metadata,
+    title,
+    alternates: { canonical },
+    openGraph: mergeOpenGraph({ ...metadata.openGraph, title: `${title} | miscositasymas`, url: canonical }),
+  }
 }
 
 export default async function BlogPage({

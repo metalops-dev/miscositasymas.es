@@ -88,8 +88,7 @@ export function generateMetadata(): Metadata {
     robots: { index: false, follow: true },
     openGraph: mergeOpenGraph({
       title: 'Buscar | miscositasymas',
-      siteName: 'Mis Cositas y Más',
-      url: '/search',
+      url: '/search/',
     }),
   }
 }

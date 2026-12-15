@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: mergeOpenGraph({
     title: 'Sobre Emar | miscositasymas',
     description: 'Conoce a Emar y descubre Mis Cositas y Más, un espacio de amigurumi, crochet y manualidades.',
-    url: '/sobre-mi',
+    url: '/sobre-mi/',
   }),
   description:
     'Conoce a Emar y descubre Mis Cositas y Más, un espacio de amigurumi, crochet y manualidades.',

@@ -50,7 +50,14 @@ export async function WorkPage({ slug }: { slug: string }) {
                 <div className="work-page__details">
                   {categories.length > 0 && (
                     <span className="work-page__categories">
-                      {categories.map((category) => category.title).join(' · ')}
+                      {categories.map((category, index) => (
+                        <React.Fragment key={category.id}>
+                          {index > 0 && ' · '}
+                          {['sin-categoria', 'uncategorized'].includes(category.slug) ? category.title : (
+                            <Link href={`/portfolio?categoria=${encodeURIComponent(category.slug)}`}>{category.title}</Link>
+                          )}
+                        </React.Fragment>
+                      ))}
                     </span>
                   )}
                   {work.publishedAt && (
