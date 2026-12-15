@@ -1,3 +1,4 @@
+import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 import type { Metadata } from 'next/types'
 
 import { CollectionArchive } from '@/components/CollectionArchive'
@@ -67,11 +68,11 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
   return {
     alternates: { canonical: `/posts/page/${encodeURIComponent(pageNumber)}/` },
     title: `Entradas - página ${pageNumber}`,
-    openGraph: {
+    openGraph: mergeOpenGraph({
       title: `Entradas - página ${pageNumber} | Mis Cositas y Más`,
       siteName: 'Mis Cositas y Más',
       url: `/posts/page/${encodeURIComponent(pageNumber)}`,
-    },
+    }),
   }
 }
 

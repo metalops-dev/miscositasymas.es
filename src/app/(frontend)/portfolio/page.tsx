@@ -1,3 +1,4 @@
+import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
@@ -15,13 +16,13 @@ const metadata = {
   title: 'Portfolio de creaciones',
   description:
     'Explora el archivo de creaciones de amigurumi, crochet y otras manualidades de Mis Cositas y Más.',
-  openGraph: {
+  openGraph: mergeOpenGraph({
     title: 'Portfolio de creaciones | Mis Cositas y Más',
     description:
       'Explora el archivo de creaciones de amigurumi, crochet y otras manualidades de Mis Cositas y Más.',
     siteName: 'Mis Cositas y Más',
     url: '/portfolio',
-  },
+  }),
 }
 
 export async function generateMetadata({

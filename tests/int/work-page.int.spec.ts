@@ -59,10 +59,11 @@ test('renders a work without a cover or gallery', async () => {
 test('uses draft work metadata in preview mode', async () => {
   draftMode.mockResolvedValueOnce({ isEnabled: true })
   find.mockResolvedValue({ docs: [{ title: 'Borrador' }] })
-  expect(await workMetadata('borrador-meta')).toEqual({
+  expect(await workMetadata('borrador-meta')).toMatchObject({
     title: 'Borrador',
     description: 'Borrador | Mis Cositas y Más',
     alternates: { canonical: '/borrador-meta/' },
+    openGraph: { images: [{ url: expect.stringContaining('/website-template-OG.webp') }] },
   })
   expect(find).toHaveBeenLastCalledWith(
     expect.objectContaining({

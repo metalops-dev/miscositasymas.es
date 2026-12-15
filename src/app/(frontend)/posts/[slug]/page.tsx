@@ -73,7 +73,7 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
   const decodedSlug = decodeURIComponent(slug)
   const post = await queryPostBySlug({ slug: decodedSlug })
 
-  return generateMeta({ doc: post, path: `/posts/${encodeURIComponent(decodedSlug)}` })
+  return generateMeta({ doc: post, path: `/posts/${encodeURIComponent(decodedSlug)}`, useContentImages: true })
 }
 
 const queryPostBySlug = cache(async ({ slug }: { slug: string }) => {

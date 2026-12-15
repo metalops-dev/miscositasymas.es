@@ -12,6 +12,7 @@ import RichText from '@/components/RichText'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 import { draftMode } from 'next/headers'
+import { generateMeta } from '@/utilities/generateMeta'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 
 const nunito = Nunito({ subsets: ['latin'], display: 'swap' })
@@ -119,11 +120,12 @@ export async function WorkPage({ slug }: { slug: string }) {
 export async function workMetadata(slug: string): Promise<Metadata> {
   const work = await getWork(slug)
   return work
-    ? {
-        title: work.title,
+    ? generateMeta({
+        doc: work,
+        path: `/${encodeURIComponent(slug)}`,
+        useContentImages: true,
         description: `${work.title} | Mis Cositas y Más`,
-        alternates: { canonical: `/${encodeURIComponent(slug)}/` },
-      }
+      })
     : {}
 }
 
