@@ -6,7 +6,7 @@ export const siteConfig = {
   language: 'es',
   description:
     'Un rinconcito de sueños entre ovillos y puntadas. Amigurumis, crochet y manualidades hechas con cariño para quienes nunca han dejado de soñar.',
-  homeTitle: '✿ Mis Cositas y Más · Amigurumis, crochet y magia',
+  homeTitle: '.•*•. Mis Cositas y Más .•*•.',
   defaultOgImage: '/website-template-OG.webp',
 } as const
 
