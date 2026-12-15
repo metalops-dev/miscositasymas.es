@@ -2,24 +2,26 @@ import { getServerSideSitemap } from 'next-sitemap'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import { unstable_cache } from 'next/cache'
-import { getServerSideURL } from '@/utilities/getURL'
+import { siteConfig } from '@/utilities/siteConfig'
+import { allPublishedSitemapDocs } from '@/utilities/allPublishedSitemapDocs'
 
 const getPagesSitemap = unstable_cache(
   async () => {
     const payload = await getPayload({ config })
-    const siteUrl = getServerSideURL().replace(/\/$/, '')
+    const siteUrl = siteConfig.url
     const options = {
       overrideAccess: false,
       draft: false,
       depth: 0,
-      limit: 1000,
-      pagination: false,
+      limit: 100,
+      pagination: true,
+      sort: 'id',
       where: { _status: { equals: 'published' } },
       select: { slug: true, updatedAt: true },
     } as const
     const [pages, works] = await Promise.all([
-      payload.find({ collection: 'pages', ...options }),
-      payload.find({ collection: 'works', ...options }),
+      allPublishedSitemapDocs((page) => payload.find({ collection: 'pages', ...options, page })),
+      allPublishedSitemapDocs((page) => payload.find({ collection: 'works', ...options, page })),
     ])
 
     const paths = new Set(['/', '/portfolio/', '/blog/', '/contacto/', '/sobre-mi/'])
@@ -40,7 +42,7 @@ const getPagesSitemap = unstable_cache(
       loc: `${siteUrl}${path}`,
     }))
 
-    for (const doc of [...works.docs, ...pages.docs]) {
+    for (const doc of [...works, ...pages]) {
       if (!doc.slug || reserved.has(doc.slug)) continue
       const path = `/${encodeURIComponent(doc.slug)}/`
       if (paths.has(path)) continue

@@ -85,8 +85,9 @@ export default async function Page({ searchParams: searchParamsPromise }: Args) 
 export function generateMetadata(): Metadata {
   return {
     title: 'Buscar',
+    robots: { index: false, follow: true },
     openGraph: mergeOpenGraph({
-      title: 'Buscar | Mis Cositas y Más',
+      title: 'Buscar | miscositasymas',
       siteName: 'Mis Cositas y Más',
       url: '/search',
     }),

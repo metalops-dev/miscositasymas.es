@@ -1,8 +1,5 @@
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SERVER_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : 'http://localhost:3000')
+// The public sitemap always identifies the production website.
+const SITE_URL = 'https://miscositasymas.es'
 
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
