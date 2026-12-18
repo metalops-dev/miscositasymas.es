@@ -4,8 +4,9 @@ export const siteConfig = {
   url: 'https://miscositasymas.es',
   locale: 'es_ES',
   language: 'es',
-  description: 'Descubre las creaciones de Emar: amigurumis, crochet, ganchillo y manualidades hechas a mano.',
-  homeTitle: 'Amigurumis, crochet y manualidades | miscositasymas',
+  description:
+    'Un rinconcito de sueños entre ovillos y puntadas. Amigurumis, crochet y manualidades hechas con cariño para quienes nunca han dejado de soñar.',
+  homeTitle: '.•*•. Mis Cositas y Más .•*•.',
   defaultOgImage: '/website-template-OG.webp',
 } as const
 

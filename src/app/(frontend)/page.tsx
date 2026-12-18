@@ -1,4 +1,7 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
+import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
+import { canonicalURL, siteConfig } from '@/utilities/siteConfig'
 import { JsonLd } from '@/components/JsonLd'
 import { websiteSchema } from '@/utilities/structuredData'
 
@@ -7,7 +10,22 @@ import { FlowerSprig } from '@/components/FlowerSprig'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 
-export const metadata = { alternates: { canonical: '/' } }
+export const metadata: Metadata = {
+  title: { absolute: siteConfig.homeTitle },
+  description: siteConfig.description,
+  alternates: { canonical: '/' },
+  openGraph: mergeOpenGraph({
+    title: siteConfig.homeTitle,
+    description: siteConfig.description,
+    url: '/',
+  }),
+  twitter: {
+    card: 'summary_large_image',
+    title: siteConfig.homeTitle,
+    description: siteConfig.description,
+    images: [canonicalURL(siteConfig.defaultOgImage)],
+  },
+}
 
 export const dynamic = 'force-dynamic'
 const HIDDEN_CATEGORY_SLUGS = new Set(['sin-categoria', 'uncategorized'])
@@ -38,10 +56,10 @@ export default async function HomePage() {
       <section className="home-album site-shell" aria-labelledby="home-title">
         <div className="home-album__intro">
           <p className="home-album__note">
-            Un álbum de creaciones <span aria-hidden="true">✳</span>
+            Mis Cositas y Más <span aria-hidden="true">✿</span>
           </p>
-          <h1 id="home-title">Creaciones que nacen de un ovillo.</h1>
-          <p>Amigurumi, crochet y otras manualidades para descubrir e inspirarte.</p>
+          <h1 id="home-title">Un rinconcito de sueños entre ovillos.</h1>
+          <p>{siteConfig.description}</p>
           <Link className="button-link" href="/portfolio">
             Explorar las creaciones
           </Link>

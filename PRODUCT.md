@@ -25,7 +25,7 @@ Visitors browse recent creations and an archive that can be filtered by category
 
 ## Brand Commitments
 
-The preferred site name is miscositasymas; the human-readable display name is Mis Cositas y Más. Its public-facing content is in Spanish.
+The preferred site name is miscositasymas; the human-readable display name is Mis Cositas y Más. Its public-facing content is in Spanish. The voice is playful, affectionate and nostalgic: a personal creative corner for handmade memories, not a commercial storefront. Homepage search copy should combine this personality with recognizable terms such as amigurumis, crochet and manualidades. Use decorative symbols sparingly; keep the preferred site name and canonical URLs unchanged.
 
 ## Product Principles
 
