@@ -10,20 +10,20 @@ const BeforeDashboard: React.FC = () => {
   return (
     <div className={baseClass}>
       <Banner className={`${baseClass}__banner`} type="success">
-        <h4>Welcome to your dashboard!</h4>
+        <h4>¡Bienvenida al panel de administración!</h4>
       </Banner>
-      Here&apos;s what to do next:
+      Opciones para empezar:
       <ul className={`${baseClass}__instructions`}>
         <li>
           <SeedButton />
-          {' with a few pages, posts, and projects to jump-start your new site, then '}
+          {' con algunas páginas, entradas y proyectos de ejemplo; después, '}
           <a href="/" target="_blank">
-            visit your website
+            visita tu sitio web
           </a>
-          {' to see the results.'}
+          {' para ver el resultado.'}
         </li>
         <li>
-          {'Modify your '}
+          {'Modifica tus '}
           <a
             href="https://payloadcms.com/docs/configuration/collections"
             rel="noopener noreferrer"
@@ -31,7 +31,7 @@ const BeforeDashboard: React.FC = () => {
           >
             collections
           </a>
-          {' and add more '}
+          {' y añade más '}
           <a
             href="https://payloadcms.com/docs/fields/overview"
             rel="noopener noreferrer"
@@ -39,29 +39,27 @@ const BeforeDashboard: React.FC = () => {
           >
             fields
           </a>
-          {' as needed. If you are new to Payload, we also recommend you check out the '}
+          {' según necesites. Si eres nueva en Payload, consulta también la '}
           <a
             href="https://payloadcms.com/docs/getting-started/what-is-payload"
             rel="noopener noreferrer"
             target="_blank"
           >
-            Getting Started
+            guía de inicio
           </a>
-          {' docs.'}
+          {'.'}
         </li>
-        <li>
-          Commit and push your changes to the repository to trigger a redeployment of your project.
-        </li>
+        <li>Sube los cambios al repositorio para volver a desplegar el proyecto.</li>
       </ul>
-      {'Pro Tip: This block is a '}
+      {'Este bloque es un '}
       <a
         href="https://payloadcms.com/docs/custom-components/overview"
         rel="noopener noreferrer"
         target="_blank"
       >
-        custom component
+        componente personalizado
       </a>
-      , you can remove it at any time by updating your <strong>payload.config</strong>.
+      , puedes eliminarlo modificando <strong>payload.config</strong>.
     </div>
   )
 }

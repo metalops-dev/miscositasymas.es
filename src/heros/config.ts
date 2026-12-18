@@ -17,22 +17,22 @@ export const hero: Field = {
       name: 'type',
       type: 'select',
       defaultValue: 'lowImpact',
-      label: 'Type',
+      label: 'Tipo',
       options: [
         {
-          label: 'None',
+          label: 'Ninguno',
           value: 'none',
         },
         {
-          label: 'High Impact',
+          label: 'Impacto alto',
           value: 'highImpact',
         },
         {
-          label: 'Medium Impact',
+          label: 'Impacto medio',
           value: 'mediumImpact',
         },
         {
-          label: 'Low Impact',
+          label: 'Impacto bajo',
           value: 'lowImpact',
         },
       ],

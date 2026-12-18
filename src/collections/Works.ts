@@ -14,6 +14,7 @@ import { revalidateWork, revalidateWorkDelete } from './Works/hooks/revalidateWo
 
 export const Works: CollectionConfig = {
   slug: 'works',
+  labels: { singular: 'Obra', plural: 'Obras' },
   access: {
     create: authenticated,
     delete: authenticated,
@@ -41,20 +42,24 @@ export const Works: CollectionConfig = {
   fields: [
     {
       name: 'title',
+      label: 'Título',
       type: 'text',
       required: true,
     },
     {
       name: 'heroImage',
+      label: 'Imagen de portada',
       type: 'upload',
       relationTo: 'media',
     },
     {
       name: 'gallery',
+      label: 'Galería',
       type: 'array',
       fields: [
         {
           name: 'image',
+          label: 'Imagen',
           type: 'upload',
           relationTo: 'media',
           required: true,
@@ -63,6 +68,7 @@ export const Works: CollectionConfig = {
     },
     {
       name: 'content',
+      label: 'Contenido',
       type: 'richText',
       required: true,
       editor: lexicalEditor({
@@ -77,6 +83,7 @@ export const Works: CollectionConfig = {
     },
     {
       name: 'categories',
+      label: 'Categorías',
       type: 'relationship',
       relationTo: 'categories',
       hasMany: true,
@@ -86,6 +93,7 @@ export const Works: CollectionConfig = {
     },
     {
       name: 'tags',
+      label: 'Etiquetas',
       type: 'relationship',
       relationTo: 'tags',
       hasMany: true,
@@ -95,6 +103,7 @@ export const Works: CollectionConfig = {
     },
     {
       name: 'publishedAt',
+      label: 'Fecha de publicación',
       type: 'date',
       required: true,
       admin: {
