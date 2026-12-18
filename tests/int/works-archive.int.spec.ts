@@ -179,10 +179,10 @@ test('retries a cached 404 without treating it as an exhausted archive', async (
   expect(screen.queryByText(/No hay creaciones/)).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: 'Reintentar' }))
   await screen.findByText('Nueva')
-  expect(fetchMock).toHaveBeenNthCalledWith(1, '/api/works?page=2&categoria=crochet', {
+  expect(fetchMock).toHaveBeenNthCalledWith(1, '/api/works-archive?page=2&categoria=crochet', {
     cache: 'force-cache',
   })
-  expect(fetchMock).toHaveBeenNthCalledWith(2, '/api/works?page=2&categoria=crochet', {
+  expect(fetchMock).toHaveBeenNthCalledWith(2, '/api/works-archive?page=2&categoria=crochet', {
     cache: 'no-store',
   })
 })
