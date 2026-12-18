@@ -12,11 +12,19 @@ import {
 } from '@payloadcms/richtext-lexical/react'
 
 import { CodeBlock, CodeBlockProps } from '@/blocks/Code/Component'
+import { ImageGalleryBlock } from '@/blocks/ImageGallery/Component'
+import { KeyTakeawaysBlock } from '@/blocks/KeyTakeaways/Component'
+import { QuoteBlock } from '@/blocks/Quote/Component'
+import { YouTubeBlock } from '@/blocks/YouTube/Component'
 
 import type {
   BannerBlock as BannerBlockProps,
   CallToActionBlock as CTABlockProps,
   MediaBlock as MediaBlockProps,
+  ImageGalleryBlock as ImageGalleryBlockProps,
+  KeyTakeawaysBlock as KeyTakeawaysBlockProps,
+  QuoteBlock as QuoteBlockProps,
+  YouTubeBlock as YouTubeBlockProps,
 } from '@/payload-types'
 import { BannerBlock } from '@/blocks/Banner/Component'
 import { CallToActionBlock } from '@/blocks/CallToAction/Component'
@@ -24,7 +32,16 @@ import { cn } from '@/utilities/ui'
 
 type NodeTypes =
   | DefaultNodeTypes
-  | SerializedBlockNode<CTABlockProps | MediaBlockProps | BannerBlockProps | CodeBlockProps>
+  | SerializedBlockNode<
+      | CTABlockProps
+      | MediaBlockProps
+      | BannerBlockProps
+      | CodeBlockProps
+      | ImageGalleryBlockProps
+      | KeyTakeawaysBlockProps
+      | QuoteBlockProps
+      | YouTubeBlockProps
+    >
 
 const internalDocToHref = ({ linkNode }: { linkNode: SerializedLinkNode }) => {
   const { value, relationTo } = linkNode.fields.doc!
@@ -50,6 +67,10 @@ const jsxConverters: JSXConvertersFunction<NodeTypes> = ({ defaultConverters }) 
         disableInnerContainer={true}
       />
     ),
+    imageGallery: ({ node }) => <ImageGalleryBlock {...node.fields} />,
+    keyTakeaways: ({ node }) => <KeyTakeawaysBlock {...node.fields} />,
+    quote: ({ node }) => <QuoteBlock {...node.fields} />,
+    youtube: ({ node }) => <YouTubeBlock {...node.fields} />,
     code: ({ node }) => <CodeBlock className="col-start-2" {...node.fields} />,
     cta: ({ node }) => <CallToActionBlock {...node.fields} />,
   },

@@ -35,7 +35,7 @@ export const plugins: Plugin[] = [
             return {
               ...field,
               admin: {
-                description: 'You will need to rebuild the website when changing this field.',
+                description: 'Deberás volver a desplegar el sitio web al cambiar este campo.',
               },
             }
           }

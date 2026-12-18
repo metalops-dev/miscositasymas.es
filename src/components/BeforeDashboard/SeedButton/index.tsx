@@ -7,9 +7,9 @@ import './index.scss'
 
 const SuccessMessage: React.FC = () => (
   <div>
-    Database seeded! You can now{' '}
+    ¡Datos de ejemplo creados! Ahora puedes{' '}
     <a target="_blank" href="/">
-      visit your website
+      visitar tu sitio web
     </a>
   </div>
 )
@@ -24,15 +24,15 @@ export const SeedButton: React.FC = () => {
       e.preventDefault()
 
       if (seeded) {
-        toast.info('Database already seeded.')
+        toast.info('Los datos de ejemplo ya se han creado.')
         return
       }
       if (loading) {
-        toast.info('Seeding already in progress.')
+        toast.info('Ya se están creando los datos de ejemplo.')
         return
       }
       if (error) {
-        toast.error(`An error occurred, please refresh and try again.`)
+        toast.error(`Se ha producido un error; actualiza la página e inténtalo de nuevo.`)
         return
       }
 
@@ -48,7 +48,7 @@ export const SeedButton: React.FC = () => {
                     resolve(true)
                     setSeeded(true)
                   } else {
-                    reject('An error occurred while seeding.')
+                    reject('No se pudieron crear los datos de ejemplo.')
                   }
                 })
                 .catch((error) => {
@@ -59,9 +59,9 @@ export const SeedButton: React.FC = () => {
             }
           }),
           {
-            loading: 'Seeding with data....',
+            loading: 'Creando datos de ejemplo…',
             success: <SuccessMessage />,
-            error: 'An error occurred while seeding.',
+            error: 'No se pudieron crear los datos de ejemplo.',
           },
         )
       } catch (err) {
@@ -73,14 +73,14 @@ export const SeedButton: React.FC = () => {
   )
 
   let message = ''
-  if (loading) message = ' (seeding...)'
-  if (seeded) message = ' (done!)'
+  if (loading) message = ' (creando datos…)'
+  if (seeded) message = ' (¡listo!)'
   if (error) message = ` (error: ${error})`
 
   return (
     <Fragment>
       <button className="seedButton" onClick={handleClick}>
-        Seed your database
+        Crear datos de ejemplo
       </button>
       {message}
     </Fragment>

@@ -14,6 +14,10 @@ import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
 import { Banner } from '../../blocks/Banner/config'
 import { Code } from '../../blocks/Code/config'
 import { MediaBlock } from '../../blocks/MediaBlock/config'
+import { ImageGallery } from '../../blocks/ImageGallery/config'
+import { KeyTakeaways } from '../../blocks/KeyTakeaways/config'
+import { Quote } from '../../blocks/Quote/config'
+import { YouTube } from '../../blocks/YouTube/config'
 import { generatePreviewPath } from '../../utilities/generatePreviewPath'
 import { populateAuthors } from './hooks/populateAuthors'
 import { revalidateDelete, revalidatePost } from './hooks/revalidatePost'
@@ -25,10 +29,11 @@ import {
   OverviewField,
   PreviewField,
 } from '@payloadcms/plugin-seo/fields'
-import { slugField } from 'payload'
+import { postSlugField } from './slugField'
 
 export const Posts: CollectionConfig<'posts'> = {
   slug: 'posts',
+  labels: { singular: 'Entrada', plural: 'Entradas' },
   access: {
     create: authenticated,
     delete: authenticated,
@@ -68,8 +73,10 @@ export const Posts: CollectionConfig<'posts'> = {
   fields: [
     {
       name: 'title',
+      label: 'Título',
       type: 'text',
       required: true,
+      admin: { description: 'Recomendado: 40–90 caracteres.' },
     },
     {
       type: 'tabs',
@@ -78,6 +85,7 @@ export const Posts: CollectionConfig<'posts'> = {
           fields: [
             {
               name: 'heroImage',
+              label: 'Imagen de portada',
               type: 'upload',
               relationTo: 'media',
               admin: {
@@ -96,7 +104,17 @@ export const Posts: CollectionConfig<'posts'> = {
                   return [
                     ...rootFeatures,
                     HeadingFeature({ enabledHeadingSizes: ['h1', 'h2', 'h3', 'h4'] }),
-                    BlocksFeature({ blocks: [Banner, Code, MediaBlock] }),
+                    BlocksFeature({
+                      blocks: [
+                        Banner,
+                        Code,
+                        MediaBlock,
+                        ImageGallery,
+                        KeyTakeaways,
+                        Quote,
+                        YouTube,
+                      ],
+                    }),
                     FixedToolbarFeature(),
                     InlineToolbarFeature(),
                     HorizontalRuleFeature(),
@@ -107,12 +125,13 @@ export const Posts: CollectionConfig<'posts'> = {
               required: true,
             },
           ],
-          label: 'Content',
+          label: 'Contenido',
         },
         {
           fields: [
             {
               name: 'relatedPosts',
+              label: 'Entradas relacionadas',
               type: 'relationship',
               admin: {
                 position: 'sidebar',
@@ -129,6 +148,7 @@ export const Posts: CollectionConfig<'posts'> = {
             },
             {
               name: 'categories',
+              label: 'Categorías',
               type: 'relationship',
               admin: {
                 position: 'sidebar',
@@ -137,7 +157,7 @@ export const Posts: CollectionConfig<'posts'> = {
               relationTo: 'categories',
             },
           ],
-          label: 'Meta',
+          label: 'Metadatos',
         },
         {
           name: 'meta',
@@ -155,7 +175,9 @@ export const Posts: CollectionConfig<'posts'> = {
               relationTo: 'media',
             }),
 
-            MetaDescriptionField({}),
+            MetaDescriptionField({
+              overrides: { label: 'Descripción SEO (recomendado: 110–160 caracteres)' },
+            }),
             PreviewField({
               // if the `generateUrl` function is configured
               hasGenerateFn: true,
@@ -170,6 +192,7 @@ export const Posts: CollectionConfig<'posts'> = {
     },
     {
       name: 'publishedAt',
+      label: 'Fecha de publicación',
       type: 'date',
       admin: {
         date: {
@@ -190,6 +213,7 @@ export const Posts: CollectionConfig<'posts'> = {
     },
     {
       name: 'authors',
+      label: 'Autores',
       type: 'relationship',
       admin: {
         position: 'sidebar',
@@ -202,6 +226,7 @@ export const Posts: CollectionConfig<'posts'> = {
     // GraphQL will also not return mutated user data that differs from the underlying schema
     {
       name: 'populatedAuthors',
+      label: 'Autores',
       type: 'array',
       access: {
         update: () => false,
@@ -217,11 +242,12 @@ export const Posts: CollectionConfig<'posts'> = {
         },
         {
           name: 'name',
+          label: 'Nombre',
           type: 'text',
         },
       ],
     },
-    slugField(),
+    postSlugField,
   ],
   hooks: {
     afterChange: [revalidatePost],

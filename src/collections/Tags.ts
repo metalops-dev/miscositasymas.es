@@ -6,6 +6,7 @@ import { authenticated } from '../access/authenticated'
 
 export const Tags: CollectionConfig = {
   slug: 'tags',
+  labels: { singular: 'Etiqueta', plural: 'Etiquetas' },
   access: {
     create: authenticated,
     delete: authenticated,
@@ -18,6 +19,7 @@ export const Tags: CollectionConfig = {
   fields: [
     {
       name: 'title',
+      label: 'Título',
       type: 'text',
       required: true,
     },

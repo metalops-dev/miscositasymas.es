@@ -196,7 +196,7 @@ export interface Page {
             url?: string | null;
             label: string;
             /**
-             * Choose how the link should be rendered.
+             * Elige cómo se mostrará el enlace.
              */
             appearance?: ('default' | 'outline') | null;
           };
@@ -230,6 +230,9 @@ export interface Page {
  */
 export interface Post {
   id: number;
+  /**
+   * Recomendado: 40–90 caracteres.
+   */
   title: string;
   /**
    * Elige la imagen de portada que aparecerá en el blog y en la entrada.
@@ -286,6 +289,9 @@ export interface Post {
  */
 export interface Media {
   id: number;
+  /**
+   * Describe la imagen; deja el texto vacío si es puramente decorativa.
+   */
   alt?: string | null;
   sourcePath?: string | null;
   caption?: {
@@ -488,7 +494,7 @@ export interface CallToActionBlock {
           url?: string | null;
           label: string;
           /**
-           * Choose how the link should be rendered.
+           * Elige cómo se mostrará el enlace.
            */
           appearance?: ('default' | 'outline') | null;
         };
@@ -538,7 +544,7 @@ export interface ContentBlock {
           url?: string | null;
           label: string;
           /**
-           * Choose how the link should be rendered.
+           * Elige cómo se mostrará el enlace.
            */
           appearance?: ('default' | 'outline') | null;
         };
@@ -843,7 +849,7 @@ export interface Tag {
 export interface Redirect {
   id: number;
   /**
-   * You will need to rebuild the website when changing this field.
+   * Deberás volver a desplegar el sitio web al cambiar este campo.
    */
   from: string;
   to?: {
@@ -1903,6 +1909,66 @@ export interface CodeBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'code';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ImageGalleryBlock".
+ */
+export interface ImageGalleryBlock {
+  images?:
+    | {
+        image: number | Media;
+        /**
+         * URL opcional que se abre al pulsar la imagen.
+         */
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'imageGallery';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "KeyTakeawaysBlock".
+ */
+export interface KeyTakeawaysBlock {
+  items?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'keyTakeaways';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "QuoteBlock".
+ */
+export interface QuoteBlock {
+  quote: string;
+  attribution?: string | null;
+  sourceUrl?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'quote';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "YouTubeBlock".
+ */
+export interface YouTubeBlock {
+  /**
+   * Acepta enlaces youtube.com/watch, youtu.be, /shorts/ y /embed/.
+   */
+  url: string;
+  title?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'youtube';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
