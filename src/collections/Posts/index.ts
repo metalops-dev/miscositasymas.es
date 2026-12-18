@@ -14,6 +14,10 @@ import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
 import { Banner } from '../../blocks/Banner/config'
 import { Code } from '../../blocks/Code/config'
 import { MediaBlock } from '../../blocks/MediaBlock/config'
+import { ImageGallery } from '../../blocks/ImageGallery/config'
+import { KeyTakeaways } from '../../blocks/KeyTakeaways/config'
+import { Quote } from '../../blocks/Quote/config'
+import { YouTube } from '../../blocks/YouTube/config'
 import { generatePreviewPath } from '../../utilities/generatePreviewPath'
 import { populateAuthors } from './hooks/populateAuthors'
 import { revalidateDelete, revalidatePost } from './hooks/revalidatePost'
@@ -25,7 +29,7 @@ import {
   OverviewField,
   PreviewField,
 } from '@payloadcms/plugin-seo/fields'
-import { slugField } from 'payload'
+import { postSlugField } from './slugField'
 
 export const Posts: CollectionConfig<'posts'> = {
   slug: 'posts',
@@ -100,7 +104,17 @@ export const Posts: CollectionConfig<'posts'> = {
                   return [
                     ...rootFeatures,
                     HeadingFeature({ enabledHeadingSizes: ['h1', 'h2', 'h3', 'h4'] }),
-                    BlocksFeature({ blocks: [Banner, Code, MediaBlock] }),
+                    BlocksFeature({
+                      blocks: [
+                        Banner,
+                        Code,
+                        MediaBlock,
+                        ImageGallery,
+                        KeyTakeaways,
+                        Quote,
+                        YouTube,
+                      ],
+                    }),
                     FixedToolbarFeature(),
                     InlineToolbarFeature(),
                     HorizontalRuleFeature(),
@@ -233,7 +247,7 @@ export const Posts: CollectionConfig<'posts'> = {
         },
       ],
     },
-    slugField(),
+    postSlugField,
   ],
   hooks: {
     afterChange: [revalidatePost],

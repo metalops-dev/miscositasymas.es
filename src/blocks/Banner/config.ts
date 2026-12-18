@@ -11,6 +11,7 @@ export const Banner: Block = {
   fields: [
     {
       name: 'style',
+      label: 'Estilo',
       type: 'select',
       defaultValue: 'info',
       options: [

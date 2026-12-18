@@ -11,6 +11,7 @@ export const Footer: GlobalConfig = {
   fields: [
     {
       name: 'navItems',
+      label: 'Elementos de navegación',
       type: 'array',
       fields: [
         link({

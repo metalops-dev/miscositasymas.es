@@ -13,6 +13,7 @@ export const FormBlock: Block = {
   fields: [
     {
       name: 'form',
+      label: 'Formulario',
       type: 'relationship',
       relationTo: 'forms',
       required: true,

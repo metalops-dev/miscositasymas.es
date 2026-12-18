@@ -21,23 +21,23 @@ export const searchFields: Field[] = [
       {
         type: 'text',
         name: 'title',
-        label: 'Title',
+        label: 'Título',
       },
       {
         type: 'text',
         name: 'description',
-        label: 'Description',
+        label: 'Descripción',
       },
       {
         name: 'image',
-        label: 'Image',
+        label: 'Imagen',
         type: 'upload',
         relationTo: 'media',
       },
     ],
   },
   {
-    label: 'Categories',
+    label: 'Categorías',
     name: 'categories',
     type: 'array',
     admin: {

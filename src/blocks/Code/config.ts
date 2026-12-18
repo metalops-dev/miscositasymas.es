@@ -6,6 +6,7 @@ export const Code: Block = {
   fields: [
     {
       name: 'language',
+      label: 'Idioma',
       type: 'select',
       defaultValue: 'typescript',
       options: [

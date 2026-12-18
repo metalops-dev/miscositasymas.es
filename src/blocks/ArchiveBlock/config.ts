@@ -28,6 +28,7 @@ export const Archive: Block = {
     },
     {
       name: 'populateBy',
+      label: 'Seleccionar por',
       type: 'select',
       defaultValue: 'collection',
       options: [
