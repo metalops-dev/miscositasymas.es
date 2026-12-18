@@ -13,11 +13,11 @@ vi.mock('next/navigation', () => ({
 }))
 
 import WorksArchive, { generateMetadata } from '@/app/(frontend)/portfolio/page'
-import { GET } from '@/app/api/works/route'
+import { GET } from '@/app/api/works-archive/route'
 
 const archive = (pagina?: string | string[]) =>
   WorksArchive({ searchParams: Promise.resolve({ pagina }) })
-const api = (query = '') => GET(new NextRequest(`http://localhost/api/works${query}`))
+const api = (query = '') => GET(new NextRequest(`http://localhost/api/works-archive${query}`))
 
 afterEach(() => find.mockReset())
 

@@ -14,7 +14,7 @@ vi.mock('next/cache', () => ({
     },
 }))
 
-import { GET } from '@/app/api/works/route'
+import { GET } from '@/app/api/works-archive/route'
 
 test('rechecks a cached out-of-range page so a retry can recover', async () => {
   const stale = { docs: [], totalPages: 1, hasNextPage: false }
@@ -24,7 +24,7 @@ test('rechecks a cached out-of-range page so a retry can recover', async () => {
     hasNextPage: false,
   }
   find.mockResolvedValueOnce(stale).mockResolvedValueOnce(stale).mockResolvedValueOnce(fresh)
-  const request = () => new NextRequest('http://localhost/api/works?page=2')
+  const request = () => new NextRequest('http://localhost/api/works-archive?page=2')
 
   expect((await GET(request())).status).toBe(404)
   const response = await GET(request())

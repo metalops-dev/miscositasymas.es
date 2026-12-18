@@ -196,7 +196,7 @@ export function WorksInfiniteArchive({
     try {
       const params = new URLSearchParams({ page: String(nextPage) })
       if (category) params.set('categoria', category)
-      const response = await fetch(`/api/works?${params}`, {
+      const response = await fetch(`/api/works-archive?${params}`, {
         cache: error ? 'no-store' : 'force-cache',
       })
       if (!response.ok) throw new Error('Unable to load works')
