@@ -1,23 +1,9 @@
 import type { CollectionConfig } from 'payload'
 
-import {
-  BlocksFeature,
-  FixedToolbarFeature,
-  HeadingFeature,
-  HorizontalRuleFeature,
-  InlineToolbarFeature,
-  lexicalEditor,
-} from '@payloadcms/richtext-lexical'
+import { contentEditor } from '@/fields/contentEditor'
 
 import { authenticated } from '../../access/authenticated'
 import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
-import { Banner } from '../../blocks/Banner/config'
-import { Code } from '../../blocks/Code/config'
-import { MediaBlock } from '../../blocks/MediaBlock/config'
-import { ImageGallery } from '../../blocks/ImageGallery/config'
-import { KeyTakeaways } from '../../blocks/KeyTakeaways/config'
-import { Quote } from '../../blocks/Quote/config'
-import { YouTube } from '../../blocks/YouTube/config'
 import { generatePreviewPath } from '../../utilities/generatePreviewPath'
 import { populateAuthors } from './hooks/populateAuthors'
 import { revalidateDelete, revalidatePost } from './hooks/revalidatePost'
@@ -99,28 +85,7 @@ export const Posts: CollectionConfig<'posts'> = {
                 description:
                   'Para añadir imágenes entre los párrafos, inserta un bloque Media en el editor y selecciona un archivo.',
               },
-              editor: lexicalEditor({
-                features: ({ rootFeatures }) => {
-                  return [
-                    ...rootFeatures,
-                    HeadingFeature({ enabledHeadingSizes: ['h1', 'h2', 'h3', 'h4'] }),
-                    BlocksFeature({
-                      blocks: [
-                        Banner,
-                        Code,
-                        MediaBlock,
-                        ImageGallery,
-                        KeyTakeaways,
-                        Quote,
-                        YouTube,
-                      ],
-                    }),
-                    FixedToolbarFeature(),
-                    InlineToolbarFeature(),
-                    HorizontalRuleFeature(),
-                  ]
-                },
-              }),
+              editor: contentEditor(),
               label: false,
               required: true,
             },
@@ -189,6 +154,17 @@ export const Posts: CollectionConfig<'posts'> = {
           ],
         },
       ],
+    },
+    {
+      name: 'relatedPostsMode',
+      type: 'select',
+      label: 'Entradas relacionadas',
+      defaultValue: 'manual',
+      options: [
+        { label: 'Selección manual', value: 'manual' },
+        { label: 'Automáticas', value: 'automatic' },
+      ],
+      admin: { position: 'sidebar' },
     },
     {
       name: 'publishedAt',

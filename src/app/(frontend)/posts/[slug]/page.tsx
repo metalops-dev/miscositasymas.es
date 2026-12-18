@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import type { Post as PostDocument } from '@/payload-types'
 
 import { RelatedPosts } from '@/blocks/RelatedPosts/Component'
 import { PayloadRedirects } from '@/components/PayloadRedirects'
@@ -38,10 +39,31 @@ export default async function Post({ params: paramsPromise }: Args) {
   if (!post) return <PayloadRedirects url={url} />
   const image = typeof post.heroImage === 'object' ? post.heroImage?.url : null
   const metaImage = typeof post.meta?.image === 'object' ? post.meta.image?.url : null
+  const relatedPosts =
+    post.relatedPostsMode === 'automatic'
+      ? (
+          await (
+            await getPayload({ config: configPromise })
+          ).find({
+            collection: 'posts',
+            depth: 1,
+            limit: 3,
+            sort: '-publishedAt',
+            where: { and: [{ id: { not_equals: post.id } }, { _status: { equals: 'published' } }] },
+          })
+        ).docs
+      : (post.relatedPosts ?? []).filter(
+          (related): related is PostDocument =>
+            typeof related === 'object' && related._status === 'published',
+        )
 
   return (
     <main>
-      {!draft && <JsonLd data={contentSchema('BlogPosting', post, `/posts/${encodeURIComponent(decodedSlug)}/`)} />}
+      {!draft && (
+        <JsonLd
+          data={contentSchema('BlogPosting', post, `/posts/${encodeURIComponent(decodedSlug)}/`)}
+        />
+      )}
       <article className="post-page site-shell">
         <PageClient />
 
@@ -56,12 +78,10 @@ export default async function Post({ params: paramsPromise }: Args) {
         <div className="post-page__share">
           <ShareButton title={post.title} image={image || metaImage} />
         </div>
-        {post.relatedPosts && post.relatedPosts.length > 0 && (
+        {relatedPosts.length > 0 && (
           <section className="post-page__related" aria-labelledby="related-posts-title">
             <h2 id="related-posts-title">Más historias para leer</h2>
-            <RelatedPosts
-              docs={post.relatedPosts.filter((related) => typeof related === 'object')}
-            />
+            <RelatedPosts docs={relatedPosts} />
           </section>
         )}
         <RSSBanner />
@@ -76,7 +96,11 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
   const decodedSlug = decodeURIComponent(slug)
   const post = await queryPostBySlug({ slug: decodedSlug })
 
-  return generateMeta({ doc: post, path: `/posts/${encodeURIComponent(decodedSlug)}`, useContentImages: true })
+  return generateMeta({
+    doc: post,
+    path: `/posts/${encodeURIComponent(decodedSlug)}`,
+    useContentImages: true,
+  })
 }
 
 const queryPostBySlug = cache(async ({ slug }: { slug: string }) => {
