@@ -1,11 +1,13 @@
 import type { CollectionConfig } from 'payload'
+import { contentEditor } from '@/fields/contentEditor'
+import { postSlugField } from './Posts/slugField'
 import {
-  FixedToolbarFeature,
-  HeadingFeature,
-  InlineToolbarFeature,
-  lexicalEditor,
-  UploadFeature,
-} from '@payloadcms/richtext-lexical'
+  MetaDescriptionField,
+  MetaImageField,
+  MetaTitleField,
+  OverviewField,
+  PreviewField,
+} from '@payloadcms/plugin-seo/fields'
 
 import { authenticated } from '../access/authenticated'
 import { authenticatedOrPublished } from '../access/authenticatedOrPublished'
@@ -55,6 +57,7 @@ export const Works: CollectionConfig = {
     {
       name: 'gallery',
       label: 'Galería',
+      labels: { singular: 'imagen', plural: 'imágenes' },
       type: 'array',
       fields: [
         {
@@ -71,15 +74,7 @@ export const Works: CollectionConfig = {
       label: 'Contenido',
       type: 'richText',
       required: true,
-      editor: lexicalEditor({
-        features: ({ rootFeatures }) => [
-          ...rootFeatures,
-          HeadingFeature({ enabledHeadingSizes: ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] }),
-          UploadFeature({ collections: { media: { fields: [] } } }),
-          FixedToolbarFeature(),
-          InlineToolbarFeature(),
-        ],
-      }),
+      editor: contentEditor(),
     },
     {
       name: 'categories',
@@ -102,6 +97,26 @@ export const Works: CollectionConfig = {
       },
     },
     {
+      name: 'relatedWorks',
+      label: 'Obras relacionadas',
+      type: 'relationship',
+      relationTo: 'works',
+      hasMany: true,
+      filterOptions: ({ id }) => ({ id: { not_in: [id] } }),
+      admin: { position: 'sidebar' },
+    },
+    {
+      name: 'relatedWorksMode',
+      type: 'select',
+      label: 'Obras relacionadas',
+      defaultValue: 'manual',
+      options: [
+        { label: 'Selección manual', value: 'manual' },
+        { label: 'Automáticas', value: 'automatic' },
+      ],
+      admin: { position: 'sidebar' },
+    },
+    {
       name: 'publishedAt',
       label: 'Fecha de publicación',
       type: 'date',
@@ -114,14 +129,32 @@ export const Works: CollectionConfig = {
       },
     },
     {
-      name: 'slug',
-      type: 'text',
-      required: true,
-      unique: true,
-      admin: {
-        position: 'sidebar',
-      },
+      type: 'tabs',
+      tabs: [
+        {
+          name: 'meta',
+          label: 'SEO',
+          fields: [
+            OverviewField({
+              titlePath: 'meta.title',
+              descriptionPath: 'meta.description',
+              imagePath: 'meta.image',
+            }),
+            MetaTitleField({ hasGenerateFn: true }),
+            MetaImageField({ relationTo: 'media' }),
+            MetaDescriptionField({
+              overrides: { label: 'Descripción SEO (recomendado: 110–160 caracteres)' },
+            }),
+            PreviewField({
+              hasGenerateFn: true,
+              titlePath: 'meta.title',
+              descriptionPath: 'meta.description',
+            }),
+          ],
+        },
+      ],
     },
+    postSlugField,
   ],
   versions: {
     drafts: true,

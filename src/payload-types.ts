@@ -266,6 +266,7 @@ export interface Post {
     image?: (number | null) | Media;
     description?: string | null;
   };
+  relatedPostsMode?: ('manual' | 'automatic') | null;
   publishedAt?: string | null;
   authors?: (number | User)[] | null;
   populatedAuthors?:
@@ -821,7 +822,21 @@ export interface Work {
   };
   categories?: (number | Category)[] | null;
   tags?: (number | Tag)[] | null;
+  relatedWorks?: (number | Work)[] | null;
+  relatedWorksMode?: ('manual' | 'automatic') | null;
   publishedAt: string;
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+    description?: string | null;
+  };
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
   slug: string;
   updatedAt: string;
   createdAt: string;
@@ -1274,6 +1289,7 @@ export interface PostsSelect<T extends boolean = true> {
         image?: T;
         description?: T;
       };
+  relatedPostsMode?: T;
   publishedAt?: T;
   authors?: T;
   populatedAuthors?:
@@ -1304,7 +1320,17 @@ export interface WorksSelect<T extends boolean = true> {
   content?: T;
   categories?: T;
   tags?: T;
+  relatedWorks?: T;
+  relatedWorksMode?: T;
   publishedAt?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+      };
+  generateSlug?: T;
   slug?: T;
   updatedAt?: T;
   createdAt?: T;

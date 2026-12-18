@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import type { Work } from '@/payload-types'
 import Link from 'next/link'
 import { Nunito } from 'next/font/google'
 import { Heart } from 'lucide-react'
@@ -16,6 +17,7 @@ import { JsonLd } from '@/components/JsonLd'
 import { contentSchema } from '@/utilities/structuredData'
 import { generateMeta } from '@/utilities/generateMeta'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
+import { WorkCard } from '@/components/WorkCard'
 
 const nunito = Nunito({ subsets: ['latin'], display: 'swap' })
 
@@ -23,6 +25,23 @@ export async function WorkPage({ slug }: { slug: string }) {
   const { isEnabled: draft } = await draftMode()
   const work = await getWork(slug)
   if (!work) return null
+  const relatedWorks =
+    work.relatedWorksMode === 'automatic'
+      ? (
+          await (
+            await getPayload({ config: configPromise })
+          ).find({
+            collection: 'works',
+            depth: 1,
+            limit: 3,
+            sort: '-publishedAt',
+            where: { and: [{ id: { not_equals: work.id } }, { _status: { equals: 'published' } }] },
+          })
+        ).docs
+      : (work.relatedWorks ?? []).filter(
+          (related): related is Work =>
+            typeof related === 'object' && related._status === 'published',
+        )
 
   const categories = work.categories?.filter((category) => typeof category === 'object') ?? []
   const tags = work.tags?.filter((tag) => typeof tag === 'object') ?? []
@@ -129,6 +148,16 @@ export async function WorkPage({ slug }: { slug: string }) {
             Ver portfolio
           </Link>
         </div>
+        {relatedWorks.length > 0 && (
+          <section aria-labelledby="related-works-title">
+            <h2 id="related-works-title">Más creaciones</h2>
+            <div className="work-grid">
+              {relatedWorks.map((related) => (
+                <WorkCard key={related.id} work={related} headingLevel="h3" />
+              ))}
+            </div>
+          </section>
+        )}
         <RSSBanner />
       </article>
     </main>

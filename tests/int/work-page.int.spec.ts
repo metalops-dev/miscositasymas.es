@@ -89,3 +89,42 @@ test('renders draft works in preview mode', async () => {
     }),
   )
 })
+
+test('shows only published manually selected works', async () => {
+  find.mockResolvedValueOnce({
+    docs: [
+      {
+        id: 1,
+        title: 'Principal',
+        content: {},
+        relatedWorks: [
+          { id: 2, title: 'Publicada', slug: 'publicada', _status: 'published' },
+          { id: 3, title: 'Privada', slug: 'privada', _status: 'draft' },
+        ],
+      },
+    ],
+  })
+  render(await WorkPage({ slug: 'principal-manual' }))
+  expect(screen.getByRole('heading', { name: 'Publicada' })).toBeTruthy()
+  expect(screen.queryByRole('heading', { name: 'Privada' })).toBeNull()
+})
+
+test('automatic related works query excludes the current work and drafts', async () => {
+  find
+    .mockResolvedValueOnce({
+      docs: [{ id: 10, title: 'Principal', content: {}, relatedWorksMode: 'automatic' }],
+    })
+    .mockResolvedValueOnce({
+      docs: [{ id: 11, title: 'Otra obra', slug: 'otra', _status: 'published' }],
+    })
+  render(await WorkPage({ slug: 'principal-automatica' }))
+  expect(screen.getByRole('heading', { name: 'Otra obra' })).toBeTruthy()
+  expect(find).toHaveBeenLastCalledWith(
+    expect.objectContaining({
+      collection: 'works',
+      where: {
+        and: [{ id: { not_equals: 10 } }, { _status: { equals: 'published' } }],
+      },
+    }),
+  )
+})
