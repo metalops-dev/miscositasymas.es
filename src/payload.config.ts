@@ -6,6 +6,7 @@ import { buildConfig, PayloadRequest } from 'payload'
 import { fileURLToPath } from 'url'
 
 import { Categories } from './collections/Categories'
+import { Comments } from './collections/Comments'
 import { Media } from './collections/Media'
 import { Likes } from './collections/Likes'
 import { likesEndpoint } from './endpoints/likes'
@@ -75,7 +76,7 @@ export default buildConfig({
       connectionString: process.env.DATABASE_URL || '',
     },
   }),
-  collections: [Pages, Posts, Works, Media, Categories, Tags, Users, Likes],
+  collections: [Pages, Posts, Works, Media, Categories, Tags, Users, Likes, Comments],
   endpoints: likesEndpoint,
   cors: [getServerSideURL()].filter(Boolean),
   globals: [Header, Footer],

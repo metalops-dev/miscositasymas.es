@@ -17,6 +17,7 @@ import { JsonLd } from '@/components/JsonLd'
 import { contentSchema } from '@/utilities/structuredData'
 import { generateMeta } from '@/utilities/generateMeta'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
+import { Comments } from '@/components/Comments'
 import { WorkCard } from '@/components/WorkCard'
 
 const nunito = Nunito({ subsets: ['latin'], display: 'swap' })
@@ -156,6 +157,7 @@ export async function WorkPage({ slug }: { slug: string }) {
             </div>
           </section>
         )}
+        {!draft && <Comments key={slug} collection="works" slug={slug} />}
         <RSSBanner />
       </article>
     </main>
