@@ -46,7 +46,7 @@ export async function generateMetadata({
       where: { slug: { equals: categoria } },
     })
     const category = result.docs[0]
-    if (!category || HIDDEN_CATEGORY_SLUGS.has(categoria)) {
+    if (!category) {
       return {
         ...metadata,
         alternates: { canonical: '/portfolio/' },
@@ -80,7 +80,6 @@ export async function generateMetadata({
 }
 
 const PAGE_SIZE = 12
-const HIDDEN_CATEGORY_SLUGS = new Set(['sin-categoria', 'uncategorized'])
 
 export default async function WorksArchive({
   searchParams,
@@ -96,10 +95,20 @@ export default async function WorksArchive({
     depth: 0,
     limit: 100,
     sort: 'title',
-    select: { title: true, slug: true },
+    select: { title: true, slug: true, showInPortfolioFilter: true },
   })
-  const visibleCategories = categories.docs.filter((item) => !HIDDEN_CATEGORY_SLUGS.has(item.slug))
-  const category = categoria ? visibleCategories.find((item) => item.slug === categoria) : undefined
+  const visibleCategories = categories.docs.filter((item) => item.showInPortfolioFilter !== false)
+  let category = categoria ? categories.docs.find((item) => item.slug === categoria) : undefined
+  if (categoria && !category) {
+    const result = await payload.find({
+      collection: 'categories',
+      depth: 0,
+      limit: 1,
+      overrideAccess: false,
+      where: { slug: { equals: categoria } },
+    })
+    category = result.docs[0]
+  }
   const works = await payload.find({
     collection: 'works',
     depth: 1,

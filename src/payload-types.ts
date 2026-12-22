@@ -427,6 +427,10 @@ export interface Category {
    */
   generateSlug?: boolean | null;
   slug: string;
+  /**
+   * Solo afecta a la lista de filtros; las obras y los enlaces existentes siguen disponibles.
+   */
+  showInPortfolioFilter?: boolean | null;
   parent?: (number | null) | Category;
   breadcrumbs?:
     | {
@@ -1517,6 +1521,7 @@ export interface CategoriesSelect<T extends boolean = true> {
   title?: T;
   generateSlug?: T;
   slug?: T;
+  showInPortfolioFilter?: T;
   parent?: T;
   breadcrumbs?:
     | T
