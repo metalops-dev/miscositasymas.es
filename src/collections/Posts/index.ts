@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { contentEditor } from '@/fields/contentEditor'
+import { editorialNotes } from '@/fields/editorialNotes'
 
 import { authenticated } from '../../access/authenticated'
 import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
@@ -58,6 +59,7 @@ export const Posts: CollectionConfig<'posts'> = {
     useAsTitle: 'title',
   },
   fields: [
+    editorialNotes,
     {
       name: 'title',
       label: 'Título',

@@ -9,7 +9,10 @@ import { Categories } from './collections/Categories'
 import { Comments } from './collections/Comments'
 import { Media } from './collections/Media'
 import { Likes } from './collections/Likes'
+import { EditorialNotes } from './collections/EditorialNotes'
+import { EditorialDraftOperations } from './collections/EditorialDraftOperations'
 import { likesEndpoint } from './endpoints/likes'
+import { editorialNoteDraft } from './endpoints/editorialNoteDraft'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
 import { Tags } from './collections/Tags'
@@ -34,7 +37,9 @@ export default buildConfig({
         '@/components/AdminHomeLink#AdminHomeLink',
         '@/admin/LikeTotals#LikeTotalsLink',
       ],
-      views: { likes: { Component: '@/admin/LikeTotals#LikeTotals', path: '/likes' } },
+      views: {
+        likes: { Component: '@/admin/LikeTotals#LikeTotals', path: '/likes' },
+      },
       // The `BeforeLogin` component renders a message that you see while logging into your admin panel.
       // Feel free to delete this at any time. Simply remove the line below.
       beforeLogin: ['@/components/BeforeLogin'],
@@ -76,8 +81,20 @@ export default buildConfig({
       connectionString: process.env.DATABASE_URL || '',
     },
   }),
-  collections: [Pages, Posts, Works, Media, Categories, Tags, Users, Likes, Comments],
-  endpoints: likesEndpoint,
+  collections: [
+    Pages,
+    Posts,
+    Works,
+    Media,
+    Categories,
+    Tags,
+    Users,
+    Likes,
+    Comments,
+    EditorialNotes,
+    EditorialDraftOperations,
+  ],
+  endpoints: [...likesEndpoint, editorialNoteDraft],
   cors: [getServerSideURL()].filter(Boolean),
   globals: [Header, Footer],
   plugins,

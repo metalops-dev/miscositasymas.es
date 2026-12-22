@@ -76,6 +76,8 @@ export interface Config {
     users: User;
     'item-likes': ItemLike;
     comments: Comment;
+    'editorial-notes': EditorialNote;
+    'editorial-draft-operations': EditorialDraftOperation;
     redirects: Redirect;
     forms: Form;
     'form-submissions': FormSubmission;
@@ -102,6 +104,8 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     'item-likes': ItemLikesSelect<false> | ItemLikesSelect<true>;
     comments: CommentsSelect<false> | CommentsSelect<true>;
+    'editorial-notes': EditorialNotesSelect<false> | EditorialNotesSelect<true>;
+    'editorial-draft-operations': EditorialDraftOperationsSelect<false> | EditorialDraftOperationsSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
     'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
@@ -889,6 +893,34 @@ export interface Comment {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "editorial-notes".
+ */
+export interface EditorialNote {
+  id: number;
+  post?: (number | null) | Post;
+  work?: (number | null) | Work;
+  author?: (number | null) | User;
+  body: string;
+  revision: number;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "editorial-draft-operations".
+ */
+export interface EditorialDraftOperation {
+  id: number;
+  key: string;
+  signature: string;
+  author?: (number | null) | User;
+  post?: (number | null) | Post;
+  work?: (number | null) | Work;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -1112,6 +1144,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'comments';
         value: number | Comment;
+      } | null)
+    | ({
+        relationTo: 'editorial-notes';
+        value: number | EditorialNote;
+      } | null)
+    | ({
+        relationTo: 'editorial-draft-operations';
+        value: number | EditorialDraftOperation;
       } | null)
     | ({
         relationTo: 'redirects';
@@ -1545,6 +1585,32 @@ export interface CommentsSelect<T extends boolean = true> {
   post?: T;
   work?: T;
   status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "editorial-notes_select".
+ */
+export interface EditorialNotesSelect<T extends boolean = true> {
+  post?: T;
+  work?: T;
+  author?: T;
+  body?: T;
+  revision?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "editorial-draft-operations_select".
+ */
+export interface EditorialDraftOperationsSelect<T extends boolean = true> {
+  key?: T;
+  signature?: T;
+  author?: T;
+  post?: T;
+  work?: T;
   updatedAt?: T;
   createdAt?: T;
 }

@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 import { contentEditor } from '@/fields/contentEditor'
+import { editorialNotes } from '@/fields/editorialNotes'
 import { postSlugField } from './Posts/slugField'
 import {
   MetaDescriptionField,
@@ -42,6 +43,7 @@ export const Works: CollectionConfig = {
     useAsTitle: 'title',
   },
   fields: [
+    editorialNotes,
     {
       name: 'title',
       label: 'Título',
