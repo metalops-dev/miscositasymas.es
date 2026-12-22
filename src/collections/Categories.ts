@@ -26,5 +26,15 @@ export const Categories: CollectionConfig = {
     slugField({
       position: undefined,
     }),
+    {
+      name: 'showInPortfolioFilter',
+      label: 'Mostrar en el filtro del portfolio',
+      type: 'checkbox',
+      defaultValue: true,
+      admin: {
+        description:
+          'Solo afecta a la lista de filtros; las obras y los enlaces existentes siguen disponibles.',
+      },
+    },
   ],
 }
