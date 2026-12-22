@@ -1,11 +1,12 @@
 'use client'
 
 import { Heart } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 type LikeState = { count: number; liked: boolean }
 
 export function LikeButton({ collection, id }: { collection: 'works' | 'posts'; id: number }) {
+  const heartRef = useRef<SVGSVGElement>(null)
   const [state, setState] = useState<LikeState | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(false)
@@ -34,7 +35,24 @@ export function LikeButton({ collection, id }: { collection: 'works' | 'posts'; 
     try {
       const response = await fetch(url, { method: 'POST' })
       if (!response.ok) throw new Error('Could not update like')
-      setState(await response.json())
+      const next: LikeState = await response.json()
+      setState(next)
+      if (
+        next.liked &&
+        !state?.liked &&
+        heartRef.current?.animate &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        heartRef.current?.getAnimations().forEach((animation) => animation.cancel())
+        heartRef.current?.animate(
+          [
+            { transform: 'scale(1)' },
+            { transform: 'scale(1.2)', offset: 0.45 },
+            { transform: 'scale(1)' },
+          ],
+          { duration: 240, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
+        )
+      }
     } catch {
       setError(true)
     } finally {
@@ -52,7 +70,12 @@ export function LikeButton({ collection, id }: { collection: 'works' | 'posts'; 
         disabled={!state || busy}
         onClick={toggle}
       >
-        <Heart size={19} aria-hidden="true" fill={state?.liked ? 'currentColor' : 'none'} />
+        <Heart
+          ref={heartRef}
+          size={19}
+          aria-hidden="true"
+          fill={state?.liked ? 'currentColor' : 'none'}
+        />
         {state && <span>{state.count}</span>}
       </button>
       {error && (
