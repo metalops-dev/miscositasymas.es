@@ -16,6 +16,7 @@ import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { RSSBanner } from '@/components/RSSBanner'
+import { Comments } from '@/components/Comments'
 import { ShareButton } from '@/components/ShareButton'
 
 export function generateStaticParams() {
@@ -84,6 +85,7 @@ export default async function Post({ params: paramsPromise }: Args) {
             <RelatedPosts docs={relatedPosts} />
           </section>
         )}
+        {!draft && <Comments key={decodedSlug} collection="posts" slug={decodedSlug} />}
         <RSSBanner />
       </article>
     </main>
