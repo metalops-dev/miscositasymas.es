@@ -8,7 +8,8 @@ import type { Post } from '@/payload-types'
 
 import { Media } from '@/components/Media'
 
-export type CardPostData = Pick<Post, 'slug' | 'categories' | 'meta' | 'title'>
+export type CardPostData = Pick<Post, 'slug' | 'categories' | 'meta' | 'title'> &
+  Partial<Pick<Post, 'heroImage'>>
 
 export const Card: React.FC<{
   alignItems?: 'center'
@@ -21,8 +22,14 @@ export const Card: React.FC<{
   const { card, link } = useClickableCard({})
   const { className, doc, relationTo, showCategories, title: titleFromProps } = props
 
-  const { slug, categories, meta, title } = doc || {}
+  const { slug, categories, heroImage, meta, title } = doc || {}
   const { description, image: metaImage } = meta || {}
+  const image =
+    metaImage && typeof metaImage === 'object'
+      ? metaImage
+      : heroImage && typeof heroImage === 'object'
+        ? heroImage
+        : null
 
   const hasCategories = categories && Array.isArray(categories) && categories.length > 0
   const titleToUse = titleFromProps || title
@@ -31,16 +38,14 @@ export const Card: React.FC<{
 
   return (
     <article
-      className={cn(
-        'border border-border rounded-lg overflow-hidden bg-card hover:cursor-pointer',
-        className,
-      )}
+      className={cn('post-card border rounded-lg overflow-hidden hover:cursor-pointer', className)}
       ref={card.ref}
     >
-      <div className="relative w-full ">
-        {!metaImage && <div className="">No image</div>}
-        {metaImage && typeof metaImage !== 'string' && <Media resource={metaImage} size="33vw" />}
-      </div>
+      {image && (
+        <div className="relative w-full">
+          <Media resource={image} size="33vw" />
+        </div>
+      )}
       <div className="p-4">
         {showCategories && hasCategories && (
           <div className="uppercase text-sm mb-4">
