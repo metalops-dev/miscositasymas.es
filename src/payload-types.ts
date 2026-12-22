@@ -74,6 +74,7 @@ export interface Config {
     categories: Category;
     tags: Tag;
     users: User;
+    'item-likes': ItemLike;
     redirects: Redirect;
     forms: Form;
     'form-submissions': FormSubmission;
@@ -98,6 +99,7 @@ export interface Config {
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     tags: TagsSelect<false> | TagsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    'item-likes': ItemLikesSelect<false> | ItemLikesSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
     'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
@@ -859,6 +861,18 @@ export interface Tag {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "item-likes".
+ */
+export interface ItemLike {
+  id: number;
+  browser: string;
+  post?: (number | null) | Post;
+  work?: (number | null) | Work;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -1074,6 +1088,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'users';
         value: number | User;
+      } | null)
+    | ({
+        relationTo: 'item-likes';
+        value: number | ItemLike;
       } | null)
     | ({
         relationTo: 'redirects';
@@ -1485,6 +1503,17 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "item-likes_select".
+ */
+export interface ItemLikesSelect<T extends boolean = true> {
+  browser?: T;
+  post?: T;
+  work?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

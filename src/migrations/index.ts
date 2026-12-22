@@ -1,6 +1,7 @@
 import * as migration_20261212_081039_baseline from './20261212_081039_baseline'
 import * as migration_20261218_093407_align_works_editor from './20261218_093407_align_works_editor'
 import * as migration_20261218_093727_related_content from './20261218_093727_related_content'
+import * as migration_20261222_073700_likes from './20261222_073700_likes'
 
 export const migrations = [
   {
@@ -17,5 +18,10 @@ export const migrations = [
     up: migration_20261218_093727_related_content.up,
     down: migration_20261218_093727_related_content.down,
     name: '20261218_093727_related_content',
+  },
+  {
+    up: migration_20261222_073700_likes.up,
+    down: migration_20261222_073700_likes.down,
+    name: '20261222_073700_likes',
   },
 ]
