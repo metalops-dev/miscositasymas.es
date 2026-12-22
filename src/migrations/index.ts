@@ -3,6 +3,7 @@ import * as migration_20261218_093407_align_works_editor from './20261218_093407
 import * as migration_20261218_093727_related_content from './20261218_093727_related_content'
 import * as migration_20261222_073700_likes from './20261222_073700_likes'
 import * as migration_20261222_080518_moderated_comments from './20261222_080518_moderated_comments'
+import * as migration_20261222_130748_editorial_notes from './20261222_130748_editorial_notes'
 
 export const migrations = [
   {
@@ -29,5 +30,10 @@ export const migrations = [
     up: migration_20261222_080518_moderated_comments.up,
     down: migration_20261222_080518_moderated_comments.down,
     name: '20261222_080518_moderated_comments',
+  },
+  {
+    up: migration_20261222_130748_editorial_notes.up,
+    down: migration_20261222_130748_editorial_notes.down,
+    name: '20261222_130748_editorial_notes',
   },
 ]
