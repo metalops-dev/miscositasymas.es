@@ -18,6 +18,7 @@ import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { RSSBanner } from '@/components/RSSBanner'
 import { Comments } from '@/components/Comments'
 import { ShareButton } from '@/components/ShareButton'
+import { LikeButton } from '@/components/LikeButton'
 
 export function generateStaticParams() {
   return []
@@ -77,6 +78,7 @@ export default async function Post({ params: paramsPromise }: Args) {
 
         <RichText className="post-page__content" data={post.content} enableGutter={false} />
         <div className="post-page__share">
+          {post._status === 'published' && <LikeButton collection="posts" id={post.id} />}
           <ShareButton title={post.title} image={image || metaImage} />
         </div>
         {relatedPosts.length > 0 && (

@@ -2,11 +2,11 @@ import type { Metadata } from 'next'
 import type { Work } from '@/payload-types'
 import Link from 'next/link'
 import { Nunito } from 'next/font/google'
-import { Heart } from 'lucide-react'
 import React, { cache } from 'react'
 
 import { FlowerSprig } from '@/components/FlowerSprig'
 import { Media } from '@/components/Media'
+import { LikeButton } from '@/components/LikeButton'
 import { RSSBanner } from '@/components/RSSBanner'
 import { ShareButton } from '@/components/ShareButton'
 import RichText from '@/components/RichText'
@@ -98,9 +98,7 @@ export async function WorkPage({ slug }: { slug: string }) {
                 </div>
               )}
               <div className="work-page__actions">
-                <span className="work-page__heart" aria-hidden="true">
-                  <Heart size={19} />
-                </span>
+                {work._status === 'published' && <LikeButton collection="works" id={work.id} />}
                 <ShareButton title={work.title} image={heroImage?.url} />
               </div>
             </div>

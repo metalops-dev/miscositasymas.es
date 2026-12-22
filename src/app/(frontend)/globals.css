@@ -627,8 +627,9 @@ button:focus-visible {
 .post-page__content { max-width: 48rem; color: var(--ink); line-height: 1.8; overflow-wrap: anywhere; }
 .post-page__content img { border-radius: 1rem; }
 .post-page__content a { color: var(--berry); text-underline-offset: .2rem; }
-.post-page__share { max-width: 48rem; margin: 2.5rem auto 0; padding-top: 1.5rem; border-top: 1px dashed var(--line); }
+.post-page__share { max-width: 48rem; margin: 2.5rem auto 0; padding-top: 1.5rem; border-top: 1px dashed var(--line); display: flex; align-items: center; flex-wrap: wrap; }
 .share-control { display: flex; align-items: center; flex-wrap: wrap; gap: .1rem; margin-top: 1.5rem; color: var(--muted-ink); }
+.post-page__share .share-control { margin-top: 0; }
 .share-control a { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; color: var(--ink); }
 .share-control a:hover { color: var(--berry); }
 .post-page__related { max-width: 52rem; margin: 4rem auto 0; }
@@ -653,7 +654,12 @@ button:focus-visible {
 .work-page__details { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; }
 .work-page__categories { padding: .3rem .7rem; border: 1px dashed var(--thread); border-radius: 999px; background: color-mix(in oklch, var(--peach) 30%, var(--paper)); color: var(--ink); }
 .work-page__actions { display: flex; align-items: center; flex-wrap: wrap; margin-top: .25rem; }
-.work-page__heart { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; color: var(--line); }
+.like-control { display: inline-flex; align-items: center; flex-wrap: wrap; }
+.like-control__button { display: inline-flex; min-width: 2.75rem; min-height: 2.75rem; align-items: center; justify-content: center; gap: .35rem; padding: 0 .5rem; color: var(--thread); cursor: pointer; }
+.like-control__button:disabled { opacity: .6; cursor: wait; }
+.like-control__button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.like-control__error { font-size: .875rem; color: var(--ink); }
+.like-control__error button { text-decoration: underline; }
 .work-page__meta .share-control { gap: 0; margin-top: 0; }
 .work-page__meta .share-control a { color: var(--muted-ink); }
 .work-page__meta .share-control a:hover, .work-page__meta .share-control a:focus-visible { color: var(--berry); }
