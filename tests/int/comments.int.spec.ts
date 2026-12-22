@@ -165,3 +165,28 @@ test('loads additional approved comments', async () => {
   expect(screen.getByText('Primero')).toBeTruthy()
   expect(fetchMock.mock.calls[1][0]).toContain('page=2')
 })
+
+test('retries a failed page without skipping comments', async () => {
+  const fetchMock = vi
+    .fn()
+    .mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ docs: [{ id: 1, name: 'Ana', message: 'Primero' }], hasNextPage: true }),
+    })
+    .mockResolvedValueOnce({ ok: false })
+    .mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({
+        docs: [{ id: 2, name: 'Luis', message: 'Segundo' }],
+        hasNextPage: false,
+      }),
+    })
+  vi.stubGlobal('fetch', fetchMock)
+  render(React.createElement(Comments, { collection: 'works', slug: 'obra' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Más comentarios' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Reintentar' }))
+  expect(await screen.findByText('Segundo')).toBeTruthy()
+  expect(screen.getByText('Primero')).toBeTruthy()
+  expect(fetchMock.mock.calls[1][0]).toContain('page=2')
+  expect(fetchMock.mock.calls[2][0]).toContain('page=2')
+})

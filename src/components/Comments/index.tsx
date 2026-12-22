@@ -8,6 +8,7 @@ export function Comments({ collection, slug }: { collection: 'posts' | 'works'; 
   const [comments, setComments] = useState<Comment[]>([])
   const [error, setError] = useState(false)
   const [page, setPage] = useState(1)
+  const [retry, setRetry] = useState(0)
   const [hasNextPage, setHasNextPage] = useState(false)
   const [loading, setLoading] = useState(true)
   const [submitError, setSubmitError] = useState(false)
@@ -35,7 +36,7 @@ export function Comments({ collection, slug }: { collection: 'posts' | 'works'; 
         if (!controller.signal.aborted) setLoading(false)
       })
     return () => controller.abort()
-  }, [collection, slug, page])
+  }, [collection, slug, page, retry])
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -68,14 +69,21 @@ export function Comments({ collection, slug }: { collection: 'posts' | 'works'; 
   return (
     <section aria-labelledby="comments-title" className="my-10">
       <h2 id="comments-title">Comentarios</h2>
-      {error && <p role="status">No se han podido cargar los comentarios.</p>}
+      {error && (
+        <p role="status">
+          No se han podido cargar los comentarios.{' '}
+          <button type="button" onClick={() => setRetry((value) => value + 1)}>
+            Reintentar
+          </button>
+        </p>
+      )}
       {comments.map((comment) => (
         <article key={comment.id} className="my-4">
           <strong>{comment.name}</strong>
           <p className="whitespace-pre-wrap">{comment.message}</p>
         </article>
       ))}
-      {hasNextPage && (
+      {hasNextPage && !error && (
         <button type="button" disabled={loading} onClick={() => setPage(page + 1)}>
           Más comentarios
         </button>
