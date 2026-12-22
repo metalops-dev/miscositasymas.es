@@ -8,7 +8,8 @@ import type { Post } from '@/payload-types'
 
 import { Media } from '@/components/Media'
 
-export type CardPostData = Pick<Post, 'slug' | 'categories' | 'meta' | 'title'>
+export type CardPostData = Pick<Post, 'slug' | 'categories' | 'meta' | 'title'> &
+  Partial<Pick<Post, 'heroImage'>>
 
 export const Card: React.FC<{
   alignItems?: 'center'
@@ -21,8 +22,14 @@ export const Card: React.FC<{
   const { card, link } = useClickableCard({})
   const { className, doc, relationTo, showCategories, title: titleFromProps } = props
 
-  const { slug, categories, meta, title } = doc || {}
+  const { slug, categories, heroImage, meta, title } = doc || {}
   const { description, image: metaImage } = meta || {}
+  const image =
+    metaImage && typeof metaImage === 'object'
+      ? metaImage
+      : heroImage && typeof heroImage === 'object'
+        ? heroImage
+        : null
 
   const hasCategories = categories && Array.isArray(categories) && categories.length > 0
   const titleToUse = titleFromProps || title
@@ -34,9 +41,9 @@ export const Card: React.FC<{
       className={cn('post-card border rounded-lg overflow-hidden hover:cursor-pointer', className)}
       ref={card.ref}
     >
-      {metaImage && typeof metaImage === 'object' && (
+      {image && (
         <div className="relative w-full">
-          <Media resource={metaImage} size="33vw" />
+          <Media resource={image} size="33vw" />
         </div>
       )}
       <div className="p-4">

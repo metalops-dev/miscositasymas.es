@@ -34,16 +34,29 @@ test('uses the readable site palette and omits a missing-image placeholder', () 
   )
 })
 
-test('keeps the image when one is available', () => {
+const heroImage = { id: 1, alt: 'Portada', createdAt: '', updatedAt: '' }
+const metaImage = { id: 2, alt: 'SEO', createdAt: '', updatedAt: '' }
+
+test('uses the SEO image when both images are available', () => {
   render(
     React.createElement(Card, {
-      doc: {
-        title: 'Con imagen',
-        slug: 'con-imagen',
-        meta: { image: { id: 1, alt: 'Ovillo', createdAt: '', updatedAt: '' } },
-      },
-      relationTo: 'posts',
+      doc: { title: 'Historia', slug: 'historia', heroImage, meta: { image: metaImage } },
     }),
   )
-  expect(screen.getByRole('img', { name: 'Ovillo' })).toBeTruthy()
+  expect(screen.getByRole('img', { name: 'SEO' })).toBeTruthy()
+})
+
+test('falls back to the featured image when SEO image is missing or unpopulated', () => {
+  const { rerender } = render(
+    React.createElement(Card, {
+      doc: { title: 'Historia', slug: 'historia', heroImage, meta: { image: null } },
+    }),
+  )
+  expect(screen.getByRole('img', { name: 'Portada' })).toBeTruthy()
+  rerender(
+    React.createElement(Card, {
+      doc: { title: 'Historia', slug: 'historia', heroImage, meta: { image: 2 } },
+    }),
+  )
+  expect(screen.getByRole('img', { name: 'Portada' })).toBeTruthy()
 })
