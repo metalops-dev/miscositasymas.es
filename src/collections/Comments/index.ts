@@ -5,12 +5,12 @@ export const Comments: CollectionConfig = {
   slug: 'comments',
   labels: { singular: 'Comentario', plural: 'Comentarios' },
   access: {
-    create: authenticated,
+    create: () => false,
     read: authenticated,
-    update: authenticated,
-    delete: authenticated,
+    update: () => false,
+    delete: () => false,
   },
-  admin: { useAsTitle: 'name', defaultColumns: ['name', 'post', 'work', 'status', 'createdAt'] },
+  admin: { hidden: true, useAsTitle: 'name' },
   fields: [
     { name: 'name', label: 'Nombre', type: 'text', required: true, maxLength: 80 },
     { name: 'message', label: 'Comentario', type: 'textarea', required: true, maxLength: 2000 },

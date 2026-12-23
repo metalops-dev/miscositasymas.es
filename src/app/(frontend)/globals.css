@@ -574,6 +574,9 @@ button:focus-visible {
 .patterns-entry .pattern-links a:hover,
 .work-pattern-links .pattern-links a:hover { background: var(--ink); }
 .work-pattern-links { margin-top: 1.5rem; }
+.work-instagram-link { display: flex; align-items: center; gap: .5rem; width: fit-content; margin-top: 1.5rem; color: var(--berry); font-weight: 700; text-underline-offset: .2rem; }
+.work-instagram-link:hover { text-decoration: underline; }
+.work-instagram-link:focus-visible { outline: 2px solid var(--berry); outline-offset: 4px; }
 .work-pattern-links .pattern-links li { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .85rem; }
 .work-pattern-links .pattern-links :is(span, p) { margin: 0; color: var(--muted-ink); font-size: .9rem; overflow-wrap: anywhere; }
 
@@ -663,24 +666,6 @@ button:focus-visible {
 .post-page__share .share-control { margin-top: 0; }
 .share-control a { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; color: var(--ink); }
 .share-control a:hover { color: var(--berry); }
-.comments { max-width: 48rem; margin: 4rem auto 0; padding-top: 2.5rem; border-top: 1px dashed var(--line); }
-.comments h2 { color: var(--ink); font-family: Georgia, serif; font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.15; }
-.comments__status { margin-top: 1rem; color: var(--muted-ink); line-height: 1.6; }
-.comments__entry { margin-top: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px dashed var(--line); overflow-wrap: anywhere; }
-.comments__entry strong { color: var(--berry); }
-.comments__entry p { margin-top: .45rem; line-height: 1.7; white-space: pre-wrap; }
-.comments__text-button { color: var(--berry); font-weight: 700; text-decoration: underline; text-underline-offset: .2rem; cursor: pointer; }
-.comments__form { position: relative; display: grid; gap: .5rem; margin-top: 2rem; padding: clamp(1.25rem, 4vw, 2rem); border: 1px dashed var(--line); border-radius: 1.5rem .6rem 1.5rem .6rem; background: repeating-linear-gradient(to bottom, transparent 0 2.4rem, color-mix(in oklch, var(--thread) 5%, transparent) 2.4rem 2.45rem), var(--paper); }
-.comments__flowers { position: absolute; top: .4rem; right: 1rem; width: clamp(4rem, 12vw, 6rem); height: auto; color: var(--thread); pointer-events: none; }
-.comments__form h3 { padding-right: 5rem; font-size: 1.25rem; font-weight: 700; }
-.comments__note { margin-bottom: .75rem; padding-right: 5rem; color: var(--muted-ink); font-size: .9rem; line-height: 1.5; }
-.comments__form label { margin-top: .5rem; font-size: .9rem; font-weight: 700; }
-.comments__input { width: 100%; min-height: 2.75rem; border: 1px solid var(--line); border-radius: .5rem; background: white; padding: .65rem .8rem; color: var(--ink); font: inherit; }
-.comments__input:focus-visible { outline: 2px solid var(--berry); outline-offset: 2px; }
-.comments__input--message { resize: vertical; }
-.comments__submit { justify-self: start; margin-top: .75rem; cursor: pointer; }
-.comments__submit:disabled { cursor: wait; opacity: .7; }
-.comments__feedback { margin-top: .5rem; color: var(--ink); line-height: 1.5; }
 .post-card { border-color: var(--line); background: var(--paper); color: var(--ink); }
 .post-page__related { max-width: 48rem; margin: 4rem auto 0; padding-top: 2.5rem; border-top: 1px dashed var(--line); }
 .post-page__related h2 { margin-bottom: 1.5rem; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; letter-spacing: -.03em; }
