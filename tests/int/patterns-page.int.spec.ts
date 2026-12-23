@@ -15,7 +15,7 @@ import PatternsPage, { generateMetadata } from '@/app/(frontend)/patrones-gratis
 afterEach(() => find.mockReset())
 
 test('queries published works with pattern links and renders paginated cards', async () => {
-  find.mockResolvedValueOnce({
+  find.mockResolvedValueOnce({ docs: [{ id: 44 }] }).mockResolvedValueOnce({
     docs: [
       {
         id: 1,
@@ -38,7 +38,10 @@ test('queries published works with pattern links and renders paginated cards', a
       collection: 'works',
       page: 2,
       where: {
-        and: [{ _status: { equals: 'published' } }, { 'patternLinks.url': { exists: true } }],
+        and: [
+          { _status: { equals: 'published' } },
+          { or: [{ 'patternLinks.url': { exists: true } }, { tags: { equals: 44 } }] },
+        ],
       },
     }),
   )
@@ -46,7 +49,7 @@ test('queries published works with pattern links and renders paginated cards', a
   expect(html).toContain('href="https://example.com/patron"')
   expect(html).toContain('Ver patrón en Autora')
   expect(html).toContain('En español')
-  expect(html).toContain('página de su autor')
+  expect(html).toContain('cuando esté disponible')
   expect(html).not.toContain('javascript:')
   const doc = new DOMParser().parseFromString(html, 'text/html')
   expect(doc.querySelector('a a')).toBeNull()
@@ -56,6 +59,18 @@ test('queries published works with pattern links and renders paginated cards', a
     (await generateMetadata({ searchParams: Promise.resolve({ pagina: '2' }) })).alternates
       .canonical,
   ).toBe('/patrones-gratis/?pagina=2')
+})
+
+test('offers a work link when a tagged creation has no external pattern URL', async () => {
+  find.mockResolvedValueOnce({ docs: [{ id: 44 }] }).mockResolvedValueOnce({
+    docs: [{ id: 2, title: 'Conejo', slug: 'conejo', patternLinks: [] }],
+    totalPages: 1,
+    hasNextPage: false,
+  })
+  const html = renderToStaticMarkup(await PatternsPage({ searchParams: Promise.resolve({}) }))
+  expect(html).toContain('href="/conejo"')
+  expect(html).toContain('Ver creación')
+  expect(html).not.toContain('Ver patrón en')
 })
 
 test('shows an empty state and rejects invalid or out of range pages', async () => {

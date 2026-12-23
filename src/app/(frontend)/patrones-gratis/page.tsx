@@ -11,7 +11,7 @@ import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 export const dynamic = 'force-dynamic'
 
 const title = 'Patrones gratis de crochet y amigurumi'
-const description = 'Descubre creaciones con enlaces a patrones gratis de crochet y amigurumi.'
+const description = 'Descubre creaciones y patrones gratis de crochet y amigurumi.'
 
 export async function generateMetadata({
   searchParams,
@@ -41,6 +41,13 @@ export default async function PatternsPage({
   const page = parsePage((await searchParams).pagina)
   if (page === null) notFound()
   const payload = await getPayload({ config: configPromise })
+  const tags = await payload.find({
+    collection: 'tags',
+    where: { slug: { equals: 'patrones-gratis' } },
+    limit: 1,
+    depth: 0,
+  })
+  const tagId = tags.docs[0]?.id
   const works = await payload.find({
     collection: 'works',
     depth: 1,
@@ -56,7 +63,15 @@ export default async function PatternsPage({
       patternLinks: true,
     },
     where: {
-      and: [{ _status: { equals: 'published' } }, { 'patternLinks.url': { exists: true } }],
+      and: [
+        { _status: { equals: 'published' } },
+        {
+          or: [
+            { 'patternLinks.url': { exists: true } },
+            ...(tagId != null ? [{ tags: { equals: tagId } }] : []),
+          ],
+        },
+      ],
     },
   })
   if (page > 1 && page > works.totalPages) notFound()
@@ -66,14 +81,15 @@ export default async function PatternsPage({
       <header className="archive__header">
         <h1>Patrones gratis</h1>
         <p>
-          He tejido estas creaciones siguiendo patrones gratuitos. Encontrarás cada patrón en la
-          página de su autor.
+          Descubre mis creaciones con patrones gratuitos. Abre cada creación para ver sus detalles
+          y, cuando esté disponible, el enlace al patrón.
         </p>
       </header>
       {works.docs.length ? (
         <div className="patterns-list">
           {works.docs.map((work) => {
             const image = typeof work.heroImage === 'object' ? work.heroImage : null
+            const links = safePatternLinks(work.patternLinks)
             return (
               <article className="patterns-entry" key={work.id}>
                 <Link
@@ -96,7 +112,11 @@ export default async function PatternsPage({
                   <h2>
                     <Link href={`/${work.slug}`}>{work.title}</Link>
                   </h2>
-                  <PatternLinks links={safePatternLinks(work.patternLinks)} />
+                  {links.length > 0 ? (
+                    <PatternLinks links={links} />
+                  ) : (
+                    <Link href={`/${work.slug}`}>Ver creación</Link>
+                  )}
                 </div>
               </article>
             )
