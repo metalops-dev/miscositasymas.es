@@ -148,11 +148,16 @@ export async function WorkPage({ slug }: { slug: string }) {
           </Link>
         </div>
         {relatedWorks.length > 0 && (
-          <section aria-labelledby="related-works-title">
+          <section className="work-page__related" aria-labelledby="related-works-title">
             <h2 id="related-works-title">Más creaciones</h2>
             <div className="work-grid">
               {relatedWorks.map((related) => (
-                <WorkCard key={related.id} work={related} headingLevel="h3" />
+                <WorkCard
+                  key={related.id}
+                  work={related}
+                  headingLevel="h3"
+                  size="(min-width: 48rem) 16rem, (max-width: 24rem) 100vw, 50vw"
+                />
               ))}
             </div>
           </section>

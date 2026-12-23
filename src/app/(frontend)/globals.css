@@ -698,6 +698,9 @@ button:focus-visible {
 .work-page__content img { height: auto; border-radius: 1rem; }
 .work-page__content a { color: var(--berry); text-decoration-color: var(--thread); text-underline-offset: .25rem; }
 .work-story .work-tags { margin: 2.5rem 0 1.5rem; padding-top: 1.5rem; border-top: 1px dashed var(--line); }
+.work-page__related { max-width: 48rem; margin: 4rem auto 0; padding-top: 2.5rem; border-top: 1px dashed var(--line); }
+.work-page__related h2 { margin-bottom: 1.5rem; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; letter-spacing: -.03em; }
+@media (min-width: 48rem) { .work-page__related .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 .simple-page { min-height: 62vh; padding-block: clamp(3rem, 8vw, 8rem); }
 .about-intro { display: grid; align-items: center; gap: 2rem; max-width: 60rem; margin-top: 2rem; }
