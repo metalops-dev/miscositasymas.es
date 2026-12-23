@@ -817,6 +817,14 @@ export interface Work {
         id?: string | null;
       }[]
     | null;
+  patternLinks?:
+    | {
+        url: string;
+        source?: string | null;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   content: {
     root: {
       type: string;
@@ -1397,6 +1405,14 @@ export interface WorksSelect<T extends boolean = true> {
     | T
     | {
         image?: T;
+        id?: T;
+      };
+  patternLinks?:
+    | T
+    | {
+        url?: T;
+        source?: T;
+        description?: T;
         id?: T;
       };
   content?: T;

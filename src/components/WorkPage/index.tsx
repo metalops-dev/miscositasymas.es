@@ -19,6 +19,7 @@ import { generateMeta } from '@/utilities/generateMeta'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { Comments } from '@/components/Comments'
 import { WorkCard } from '@/components/WorkCard'
+import { PatternLinks, safePatternLinks } from '@/components/PatternLinks'
 
 const nunito = Nunito({ subsets: ['latin'], display: 'swap' })
 
@@ -44,6 +45,7 @@ export async function WorkPage({ slug }: { slug: string }) {
             typeof related === 'object' && related._status === 'published',
         )
 
+  const patternLinks = safePatternLinks(work.patternLinks)
   const categories = work.categories?.filter((category) => typeof category === 'object') ?? []
   const tags = work.tags?.filter((tag) => typeof tag === 'object') ?? []
   const heroImage = typeof work.heroImage === 'object' ? work.heroImage : null
@@ -147,6 +149,15 @@ export async function WorkPage({ slug }: { slug: string }) {
             Ver portfolio
           </Link>
         </div>
+        {patternLinks.length > 0 && (
+          <section className="work-page__related" aria-labelledby="pattern-links-title">
+            <h2 id="pattern-links-title">Patrones gratis</h2>
+            <PatternLinks links={patternLinks} />
+            <Link className="text-link" href="/patrones-gratis">
+              Ver todos los patrones gratis
+            </Link>
+          </section>
+        )}
         {relatedWorks.length > 0 && (
           <section className="work-page__related" aria-labelledby="related-works-title">
             <h2 id="related-works-title">Más creaciones</h2>

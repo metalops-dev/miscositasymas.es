@@ -50,6 +50,35 @@ test('shows the cover once when it also appears in the gallery', async () => {
   )
 })
 
+test('renders safe external pattern links with their source and description', async () => {
+  find.mockResolvedValue({
+    docs: [
+      {
+        title: 'Patrón',
+        content: {},
+        patternLinks: [
+          {
+            id: '1',
+            url: 'https://example.com/patron',
+            source: 'Autora',
+            description: 'En español',
+          },
+          { id: '2', url: 'javascript:alert(1)', source: 'Inseguro' },
+        ],
+      },
+    ],
+  })
+  render(await WorkPage({ slug: 'patron-con-enlaces' }))
+  const link = screen.getByRole('link', { name: 'Ver patrón en Autora' })
+  expect(link.getAttribute('href')).toBe('https://example.com/patron')
+  expect(link.getAttribute('rel')).toBe('noopener noreferrer')
+  expect(screen.getByText('En español')).toBeTruthy()
+  expect(
+    screen.getByRole('link', { name: 'Ver todos los patrones gratis' }).getAttribute('href'),
+  ).toBe('/patrones-gratis')
+  expect(screen.queryByText('Inseguro')).toBeNull()
+})
+
 test('renders a work without a cover or gallery', async () => {
   find.mockResolvedValue({ docs: [{ title: 'Otra creación', content: {} }] })
   render(await WorkPage({ slug: 'otra-creacion' }))
