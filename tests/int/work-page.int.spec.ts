@@ -64,18 +64,21 @@ test('renders safe external pattern links with their source and description', as
             description: 'En español',
           },
           { id: '2', url: 'javascript:alert(1)', source: 'Inseguro' },
+          { id: '3', url: 'https://example.com/ropa', description: 'Ropa' },
         ],
       },
     ],
   })
   render(await WorkPage({ slug: 'patron-con-enlaces' }))
-  const link = screen.getByRole('link', { name: 'Ver patrón en Autora' })
+  const link = screen.getByRole('link', { name: 'Ver patrón gratis: En español — Autora' })
   expect(link.getAttribute('href')).toBe('https://example.com/patron')
   expect(link.getAttribute('rel')).toBe('noopener noreferrer')
   expect(screen.getByText('En español')).toBeTruthy()
-  expect(
-    screen.getByRole('link', { name: 'Ver todos los patrones gratis' }).getAttribute('href'),
-  ).toBe('/patrones-gratis')
+  expect(screen.getByText('Patrón de Autora')).toBeTruthy()
+  expect(screen.getByRole('link', { name: 'Ver patrón gratis: Ropa' }).getAttribute('href')).toBe(
+    'https://example.com/ropa',
+  )
+  expect(screen.queryByText('Ver todos los patrones gratis')).toBeNull()
   expect(screen.queryByText('Inseguro')).toBeNull()
 })
 
