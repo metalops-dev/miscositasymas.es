@@ -14,6 +14,8 @@ import PageClient from './page.client'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { WorkPage, workMetadata } from '@/components/WorkPage'
 
+export const dynamic = 'force-dynamic'
+
 export function generateStaticParams() {
   return []
 }
