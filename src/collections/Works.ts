@@ -13,6 +13,7 @@ import {
 import { authenticated } from '../access/authenticated'
 import { authenticatedOrPublished } from '../access/authenticatedOrPublished'
 import { generatePreviewPath } from '../utilities/generatePreviewPath'
+import { instagramPostUrl } from '../utilities/instagramPostUrl'
 import { revalidateWork, revalidateWorkDelete } from './Works/hooks/revalidateWork'
 
 export const Works: CollectionConfig = {
@@ -95,6 +96,16 @@ export const Works: CollectionConfig = {
         { name: 'source', label: 'Fuente', type: 'text' },
         { name: 'description', label: 'Descripción', type: 'text' },
       ],
+    },
+    {
+      name: 'instagramUrl',
+      label: 'Enlace a la publicación de Instagram',
+      type: 'text',
+      admin: { description: 'Enlace opcional a la publicación o reel de esta obra.' },
+      validate: (value: string | null | undefined) =>
+        !value || instagramPostUrl(value)
+          ? true
+          : 'Introduce una URL válida de una publicación o reel de Instagram.',
     },
     {
       name: 'content',

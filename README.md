@@ -312,8 +312,6 @@ You can also deploy your app manually, check out the [deployment documentation](
 
 If you have any issues or questions, reach out to us on [Discord](https://discord.com/invite/payload) or start a [GitHub discussion](https://github.com/payloadcms/payload/discussions).
 
-### Moderación de comentarios
+### Archivo de comentarios
 
-Los comentarios de obras y entradas publicadas quedan pendientes hasta que un usuario autenticado los aprueba en la colección «Comentarios» del administrador. El nombre y el texto aprobados son públicos; no se solicitan datos de contacto. Los borradores no admiten comentarios públicos.
-
-Antes de habilitar esta función en producción, configura en el proxy de entrada confiable límites de frecuencia y tamaño para `POST /api/public-comments`, así como protección frente a abuso de la API de Payload. La aplicación limita el tamaño del cuerpo y los campos, pero no implementa límites de frecuencia ni verificación antibot: el spam, el agotamiento de recursos y el contenido abusivo siguen siendo riesgos. Revisa los comentarios antes de aprobarlos y retira los que no deban publicarse.
+Los comentarios ya no se muestran ni se admiten en el sitio. La colección se conserva oculta y en modo de solo lectura para usuarios autenticados, con el fin de preservar los datos existentes.

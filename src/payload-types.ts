@@ -825,6 +825,10 @@ export interface Work {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Enlace opcional a la publicación o reel de esta obra.
+   */
+  instagramUrl?: string | null;
   content: {
     root: {
       type: string;
@@ -1415,6 +1419,7 @@ export interface WorksSelect<T extends boolean = true> {
         description?: T;
         id?: T;
       };
+  instagramUrl?: T;
   content?: T;
   categories?: T;
   tags?: T;

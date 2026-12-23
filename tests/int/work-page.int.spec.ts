@@ -82,6 +82,25 @@ test('renders safe external pattern links with their source and description', as
   expect(screen.queryByText('Inseguro')).toBeNull()
 })
 
+test('shows the Instagram invitation only for a valid post or reel', async () => {
+  find.mockResolvedValueOnce({
+    docs: [
+      { title: 'Con Instagram', content: {}, instagramUrl: 'https://www.instagram.com/p/abc/' },
+    ],
+  })
+  render(await WorkPage({ slug: 'con-instagram' }))
+  const link = screen.getByRole('link', { name: /Déjame un comentario en Instagram/ })
+  expect(link.getAttribute('href')).toBe('https://www.instagram.com/p/abc/')
+  expect(link.getAttribute('target')).toBe('_blank')
+  expect(link.getAttribute('rel')).toBe('noopener noreferrer')
+  cleanup()
+  find.mockResolvedValueOnce({
+    docs: [{ title: 'Sin Instagram', content: {}, instagramUrl: 'javascript:alert(1)' }],
+  })
+  render(await WorkPage({ slug: 'sin-instagram' }))
+  expect(screen.queryByRole('link', { name: /Déjame un comentario en Instagram/ })).toBeNull()
+})
+
 test('renders a work without a cover or gallery', async () => {
   find.mockResolvedValue({ docs: [{ title: 'Otra creación', content: {} }] })
   render(await WorkPage({ slug: 'otra-creacion' }))
