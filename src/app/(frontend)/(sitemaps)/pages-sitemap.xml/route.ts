@@ -24,10 +24,18 @@ const getPagesSitemap = unstable_cache(
       allPublishedSitemapDocs((page) => payload.find({ collection: 'works', ...options, page })),
     ])
 
-    const paths = new Set(['/', '/portfolio/', '/blog/', '/contacto/', '/sobre-mi/'])
+    const paths = new Set([
+      '/',
+      '/portfolio/',
+      '/patrones-gratis/',
+      '/blog/',
+      '/contacto/',
+      '/sobre-mi/',
+    ])
     const reserved = new Set([
       'home',
       'portfolio',
+      'patrones-gratis',
       'blog',
       'contacto',
       'sobre-mi',

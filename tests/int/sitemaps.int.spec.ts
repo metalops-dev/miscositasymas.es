@@ -22,6 +22,7 @@ describe('sitemaps', () => {
           ? [
               { slug: 'muñeca', updatedAt: '2024-01-01' },
               { slug: 'blog', updatedAt: '2024-01-01' },
+              { slug: 'patrones-gratis', updatedAt: '2024-01-01' },
             ]
           : [
               { slug: 'muñeca', updatedAt: '2023-01-01' },
@@ -33,6 +34,7 @@ describe('sitemaps', () => {
     expect(await getPagesSitemap()).toEqual([
       { loc: 'https://miscositasymas.es/' },
       { loc: 'https://miscositasymas.es/portfolio/' },
+      { loc: 'https://miscositasymas.es/patrones-gratis/' },
       { loc: 'https://miscositasymas.es/blog/' },
       { loc: 'https://miscositasymas.es/contacto/' },
       { loc: 'https://miscositasymas.es/sobre-mi/' },
@@ -64,8 +66,15 @@ describe('sitemaps', () => {
     )
   })
   it('retrieves subsequent sitemap pages', async () => {
-    find.mockResolvedValueOnce({ docs: [{ slug: 'uno', updatedAt: '2024-01-01' }], hasNextPage: true })
-      .mockResolvedValueOnce({ docs: [{ slug: 'dos', updatedAt: '2024-01-02' }], hasNextPage: false })
+    find
+      .mockResolvedValueOnce({
+        docs: [{ slug: 'uno', updatedAt: '2024-01-01' }],
+        hasNextPage: true,
+      })
+      .mockResolvedValueOnce({
+        docs: [{ slug: 'dos', updatedAt: '2024-01-02' }],
+        hasNextPage: false,
+      })
     expect(await getPostsSitemap()).toEqual([
       { loc: 'https://miscositasymas.es/posts/uno/', lastmod: '2024-01-01' },
       { loc: 'https://miscositasymas.es/posts/dos/', lastmod: '2024-01-02' },

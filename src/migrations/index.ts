@@ -5,6 +5,7 @@ import * as migration_20261222_073700_likes from './20261222_073700_likes'
 import * as migration_20261222_080518_moderated_comments from './20261222_080518_moderated_comments'
 import * as migration_20261222_130748_editorial_notes from './20261222_130748_editorial_notes'
 import * as migration_20261222_140502_portfolio_category_visibility from './20261222_140502_portfolio_category_visibility'
+import * as migration_20261223_061504_work_pattern_links from './20261223_061504_work_pattern_links'
 
 export const migrations = [
   {
@@ -41,5 +42,10 @@ export const migrations = [
     up: migration_20261222_140502_portfolio_category_visibility.up,
     down: migration_20261222_140502_portfolio_category_visibility.down,
     name: '20261222_140502_portfolio_category_visibility',
+  },
+  {
+    up: migration_20261223_061504_work_pattern_links.up,
+    down: migration_20261223_061504_work_pattern_links.down,
+    name: '20261223_061504_work_pattern_links',
   },
 ]

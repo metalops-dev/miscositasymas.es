@@ -72,6 +72,31 @@ export const Works: CollectionConfig = {
       ],
     },
     {
+      name: 'patternLinks',
+      label: 'Enlaces al patrón',
+      labels: { singular: 'enlace', plural: 'enlaces' },
+      type: 'array',
+      fields: [
+        {
+          name: 'url',
+          label: 'URL',
+          type: 'text',
+          required: true,
+          validate: (value: string | null | undefined) => {
+            try {
+              const url = new URL(value || '')
+              if (url.protocol === 'http:' || url.protocol === 'https:') return true
+            } catch {
+              // Invalid URLs are rejected below.
+            }
+            return 'Introduce una URL HTTP o HTTPS válida.'
+          },
+        },
+        { name: 'source', label: 'Fuente', type: 'text' },
+        { name: 'description', label: 'Descripción', type: 'text' },
+      ],
+    },
+    {
       name: 'content',
       label: 'Contenido',
       type: 'richText',

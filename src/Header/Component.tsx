@@ -15,6 +15,7 @@ export async function Header() {
         </Link>
         <nav aria-label="Principal" className="site-nav">
           <Link href="/portfolio">Portfolio</Link>
+          <Link href="/patrones-gratis">Patrones gratis</Link>
           <Link href="/blog">Blog</Link>
           <Link href="/sobre-mi">Sobre mí</Link>
           <Link href="/contacto">Contacto</Link>
