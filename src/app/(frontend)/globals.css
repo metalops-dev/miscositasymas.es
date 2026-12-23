@@ -556,7 +556,8 @@ button:focus-visible {
 .patterns-entry h2 a:hover { color: var(--berry); text-decoration: underline; }
 .pattern-links { display: grid; gap: .65rem; margin: .5rem 0 0; padding: 0; list-style: none; }
 .pattern-links p { margin: .4rem 0 0; color: var(--muted-ink); font-size: .9rem; overflow-wrap: anywhere; }
-.patterns-entry .pattern-links a {
+.patterns-entry .pattern-links a,
+.work-pattern-links .pattern-links a {
   display: inline-flex;
   min-height: 2.8rem;
   align-items: center;
@@ -570,7 +571,11 @@ button:focus-visible {
   box-shadow: 4px 4px 0 var(--line);
   overflow-wrap: anywhere;
 }
-.patterns-entry .pattern-links a:hover { background: var(--ink); }
+.patterns-entry .pattern-links a:hover,
+.work-pattern-links .pattern-links a:hover { background: var(--ink); }
+.work-pattern-links { margin-top: 1.5rem; }
+.work-pattern-links .pattern-links li { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .85rem; }
+.work-pattern-links .pattern-links :is(span, p) { margin: 0; color: var(--muted-ink); font-size: .9rem; overflow-wrap: anywhere; }
 
 .home-about {
   display: grid;

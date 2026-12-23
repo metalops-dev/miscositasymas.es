@@ -138,6 +138,11 @@ export async function WorkPage({ slug }: { slug: string }) {
             />
             <FlowerSprig className="work-story__flowers" />
           </div>
+          {patternLinks.length > 0 && (
+            <div className="work-pattern-links">
+              <PatternLinks compact links={patternLinks} />
+            </div>
+          )}
           {tags.length > 0 && (
             <nav aria-label="Etiquetas" className="work-tags">
               {tags.map((tag) => (
@@ -149,15 +154,6 @@ export async function WorkPage({ slug }: { slug: string }) {
             Ver portfolio
           </Link>
         </div>
-        {patternLinks.length > 0 && (
-          <section className="work-page__related" aria-labelledby="pattern-links-title">
-            <h2 id="pattern-links-title">Patrones gratis</h2>
-            <PatternLinks links={patternLinks} />
-            <Link className="text-link" href="/patrones-gratis">
-              Ver todos los patrones gratis
-            </Link>
-          </section>
-        )}
         {relatedWorks.length > 0 && (
           <section className="work-page__related" aria-labelledby="related-works-title">
             <h2 id="related-works-title">Más creaciones</h2>
