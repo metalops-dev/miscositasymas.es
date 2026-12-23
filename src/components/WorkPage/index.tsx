@@ -150,9 +150,6 @@ export async function WorkPage({ slug }: { slug: string }) {
               ))}
             </nav>
           )}
-          <Link className="text-link" href="/portfolio">
-            Ver portfolio
-          </Link>
         </div>
         {relatedWorks.length > 0 && (
           <section className="work-page__related" aria-labelledby="related-works-title">
