@@ -1,10 +1,8 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { getPayload } from 'payload'
-import configPromise from '@payload-config'
 
-import { Media } from '@/components/Media'
-import { PatternLinks, safePatternLinks } from '@/components/PatternLinks'
+import { PatternsInfiniteArchive } from '@/components/PatternsInfiniteArchive'
+import { getPatternWorks } from '@/utilities/getPatternWorks'
 import { parsePage } from '@/utilities/parsePage'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 
@@ -40,40 +38,7 @@ export default async function PatternsPage({
 }) {
   const page = parsePage((await searchParams).pagina)
   if (page === null) notFound()
-  const payload = await getPayload({ config: configPromise })
-  const tags = await payload.find({
-    collection: 'tags',
-    where: { slug: { equals: 'patrones-gratis' } },
-    limit: 1,
-    depth: 0,
-  })
-  const tagId = tags.docs[0]?.id
-  const works = await payload.find({
-    collection: 'works',
-    depth: 1,
-    limit: 12,
-    page,
-    sort: '-publishedAt,-id',
-    select: {
-      title: true,
-      slug: true,
-      heroImage: true,
-      publishedAt: true,
-      categories: true,
-      patternLinks: true,
-    },
-    where: {
-      and: [
-        { _status: { equals: 'published' } },
-        {
-          or: [
-            { 'patternLinks.url': { exists: true } },
-            ...(tagId != null ? [{ tags: { equals: tagId } }] : []),
-          ],
-        },
-      ],
-    },
-  })
+  const works = await getPatternWorks(page)
   if (page > 1 && page > works.totalPages) notFound()
 
   return (
@@ -85,46 +50,11 @@ export default async function PatternsPage({
           y, cuando esté disponible, el enlace al patrón.
         </p>
       </header>
-      {works.docs.length ? (
-        <div className="patterns-list">
-          {works.docs.map((work) => {
-            const image = typeof work.heroImage === 'object' ? work.heroImage : null
-            const links = safePatternLinks(work.patternLinks)
-            return (
-              <article className="patterns-entry" key={work.id}>
-                <Link
-                  className="patterns-entry__image"
-                  href={`/${work.slug}`}
-                  tabIndex={-1}
-                  aria-hidden="true"
-                >
-                  {image ? (
-                    <Media
-                      resource={image}
-                      imgClassName="patterns-entry__photo"
-                      size="(min-width: 48rem) 12rem, 7rem"
-                    />
-                  ) : (
-                    <span>{work.title.slice(0, 1)}</span>
-                  )}
-                </Link>
-                <div className="patterns-entry__content">
-                  <h2>
-                    <Link href={`/${work.slug}`}>{work.title}</Link>
-                  </h2>
-                  {links.length > 0 ? (
-                    <PatternLinks links={links} />
-                  ) : (
-                    <Link href={`/${work.slug}`}>Ver creación</Link>
-                  )}
-                </div>
-              </article>
-            )
-          })}
-        </div>
-      ) : (
-        <p>Todavía no hay patrones disponibles.</p>
-      )}
+      <PatternsInfiniteArchive
+        key={page}
+        initialDocs={works.docs}
+        initialNextPage={works.hasNextPage ? page + 1 : null}
+      />
       {(page > 1 || works.hasNextPage) && (
         <nav aria-label="Páginas de patrones gratis">
           {page > 1 && (
