@@ -21,6 +21,7 @@ import { generateMeta } from '@/utilities/generateMeta'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { WorkCard } from '@/components/WorkCard'
 import { PatternLinks, safePatternLinks } from '@/components/PatternLinks'
+import { PhotoAlbum } from './PhotoAlbum'
 
 const nunito = Nunito({ subsets: ['latin'], display: 'swap' })
 
@@ -117,18 +118,7 @@ export async function WorkPage({ slug }: { slug: string }) {
           )}
         </header>
 
-        {gallery.length > 0 && (
-          <div className="work-gallery">
-            {gallery.map((image) => (
-              <Media
-                key={image.id}
-                resource={image}
-                imgClassName="work-gallery__image"
-                size="(min-width: 960px) 45vw, 100vw"
-              />
-            ))}
-          </div>
-        )}
+        {gallery.length > 0 && <PhotoAlbum images={gallery} />}
 
         <div className="work-story">
           <div className="work-story__paper">
