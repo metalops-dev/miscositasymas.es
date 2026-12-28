@@ -620,6 +620,12 @@ button:focus-visible {
   background: repeating-linear-gradient(to bottom, transparent 0 2.4rem, color-mix(in oklch, var(--thread) 10%, transparent) 2.4rem 2.45rem), var(--peach);
 }
 .archive__filter-label { margin: 0; font-size: 1.1rem; font-weight: 700; }
+.archive__search { margin-bottom: .75rem; }
+.archive__search-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: .75rem; }
+.archive__search-controls input { flex: 1 1 10rem; min-width: 0; max-width: 28rem; min-height: 2.75rem; padding: .65rem 1rem; border: 1px solid var(--thread); border-radius: 1.25rem .5rem 1.25rem .5rem; background: var(--paper); color: var(--ink); }
+.archive__search-controls .button-link { margin-top: 0; }
+.archive__search-controls a { color: var(--berry); text-decoration: underline; text-underline-offset: .2rem; }
+.archive__search-controls :is(input, button, a):focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .archive__filters .category-list { margin: 1rem 0; }
 .archive__filters .category-list a:not([aria-current='page']) { background: var(--paper); }
 .archive__filters .random-work-button { margin: 1.5rem 0 0; }

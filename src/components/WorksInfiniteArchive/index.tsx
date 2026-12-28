@@ -64,6 +64,7 @@ function isSavedWork(value: unknown): value is WorkCardData {
 
 type Props = {
   category?: string
+  search?: string
   initialDocs: WorkCardData[]
   initialHasNextPage: boolean
   initialNextPage: number | null
@@ -71,6 +72,7 @@ type Props = {
 
 export function WorksInfiniteArchive({
   category = '',
+  search = '',
   initialDocs,
   initialHasNextPage,
   initialNextPage,
@@ -196,8 +198,9 @@ export function WorksInfiniteArchive({
     try {
       const params = new URLSearchParams({ page: String(nextPage) })
       if (category) params.set('categoria', category)
+      if (search) params.set('q', search)
       const response = await fetch(`/api/works-archive?${params}`, {
-        cache: error ? 'no-store' : 'force-cache',
+        cache: error || search ? 'no-store' : 'force-cache',
       })
       if (!response.ok) throw new Error('Unable to load works')
       const result = (await response.json()) as {
@@ -237,8 +240,10 @@ export function WorksInfiniteArchive({
     <>
       {docs.length === 0 && !hasNextPage && (
         <p>
-          No hay creaciones{category ? ' en esta categoría' : ' en el portfolio'} todavía.{' '}
-          {category && <Link href="/portfolio">Ver todas las creaciones</Link>}
+          {search
+            ? 'No se encontraron creaciones con ese nombre.'
+            : `No hay creaciones${category ? ' en esta categoría' : ' en el portfolio'} todavía.`}{' '}
+          {(category || search) && <Link href="/portfolio">Ver todas las creaciones</Link>}
         </p>
       )}
       <div className="work-grid" onClickCapture={savePosition}>
