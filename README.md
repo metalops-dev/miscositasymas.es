@@ -146,9 +146,13 @@ If you are migrating an existing site or moving content to a new URL, you can us
 
 ## Jobs and Scheduled Publish
 
-We have configured [Scheduled Publish](https://payloadcms.com/docs/versions/drafts#scheduled-publish) which uses the [jobs queue](https://payloadcms.com/docs/jobs-queue/jobs) in order to publish or unpublish your content on a scheduled time. The tasks are run on a cron schedule and can also be run as a separate instance if needed.
+In Entradas and Obras, save a draft and use **Programar publicación** to choose when to publish or unpublish it. The sidebar publication date controls the date displayed on the site; it does not schedule publication.
 
-> Note: When deployed on Vercel, depending on the plan tier, you may be limited to daily cron only.
+Payload's jobs queue runs every minute in the long-running Next.js server process. Jobs due while the server is stopped run after it starts again; publication can be delayed by the polling interval or a backlog. Monitor job failures in Payload and re-schedule failed jobs when needed. Deployments must use a persistent server rather than serverless hosting for the built-in runner.
+
+Before enabling the runner on an existing database, inspect pending scheduled jobs: jobs already due may execute after deployment. Legacy scheduled jobs created before Payload preserved the scheduling user's identity fail safely and must be re-scheduled.
+
+To run the scheduling integration tests, set `SCHEDULING_TEST_DATABASE_URL` to a **disposable, empty** PostgreSQL database and run `pnpm exec vitest run tests/int/scheduled-publishing.int.spec.ts`. The tests create and modify content and jobs in that database.
 
 ## Website
 
