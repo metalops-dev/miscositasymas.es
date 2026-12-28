@@ -4,6 +4,7 @@ import { getPayload } from 'payload'
 
 import configPromise from '@payload-config'
 import { parsePage } from '@/utilities/parsePage'
+import { normalizeWorkSearch, workArchiveWhere } from '@/utilities/workArchiveSearch'
 
 const BATCH_SIZE = 12
 const cardSelect = {
@@ -14,7 +15,7 @@ const cardSelect = {
   categories: true,
 } as const
 
-async function getBatch(categorySlug: string, page: number) {
+async function getBatch(categorySlug: string, page: number, search: string) {
   const payload = await getPayload({ config: configPromise })
   const categories = categorySlug
     ? await payload.find({
@@ -34,13 +35,10 @@ async function getBatch(categorySlug: string, page: number) {
       page,
       select: cardSelect,
       sort: '-publishedAt,-id',
-      where: {
-        and: [
-          { _status: { equals: 'published' } },
-          ...(cachedCategoryID ? [{ categories: { equals: cachedCategoryID } }] : []),
-        ],
-      },
+      where: workArchiveWhere(cachedCategoryID, search),
     })
+  if (search) return findBatch(categoryID)
+
   const getCachedBatch = unstable_cache(
     findBatch,
     ['works-archive-v4', categorySlug || 'all', String(page)],
@@ -56,7 +54,8 @@ export async function GET(request: NextRequest) {
   const page = parsePage(values.length > 1 ? values : values[0])
   if (page === null) return NextResponse.json({ error: 'Invalid page' }, { status: 400 })
   const category = request.nextUrl.searchParams.get('categoria') || ''
-  const result = await getBatch(category, page)
+  const search = normalizeWorkSearch(request.nextUrl.searchParams.get('q') ?? undefined)
+  const result = await getBatch(category, page, search)
   if (page > 1 && page > result.totalPages) {
     return NextResponse.json({ error: 'Page not found' }, { status: 404 })
   }
@@ -69,7 +68,7 @@ export async function GET(request: NextRequest) {
     },
     {
       headers: {
-        'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=86400',
+        'Cache-Control': search ? 'no-store' : 'public, s-maxage=300, stale-while-revalidate=86400',
       },
     },
   )

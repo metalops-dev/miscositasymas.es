@@ -6,7 +6,9 @@ import { FlowerSprig } from '@/components/FlowerSprig'
 import { RandomWorkButton } from '@/components/RandomWorkButton'
 import { RSSBanner } from '@/components/RSSBanner'
 import { WorksInfiniteArchive } from '@/components/WorksInfiniteArchive'
+import { WorkArchiveFilters } from '@/components/WorkArchiveFilters'
 import { parsePage } from '@/utilities/parsePage'
+import { normalizeWorkSearch, workArchiveWhere } from '@/utilities/workArchiveSearch'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 
@@ -27,9 +29,16 @@ const metadata = {
 export async function generateMetadata({
   searchParams,
 }: {
-  searchParams: Promise<{ categoria?: string; pagina?: string | string[] }>
+  searchParams: Promise<{ categoria?: string; pagina?: string | string[]; q?: string | string[] }>
 }) {
-  const { categoria, pagina } = await searchParams
+  const { categoria, pagina, q } = await searchParams
+  if (normalizeWorkSearch(q)) {
+    return {
+      ...metadata,
+      alternates: { canonical: '/portfolio/' },
+      robots: { index: false, follow: true },
+    }
+  }
   const query = new URLSearchParams()
   if (typeof categoria === 'string' && categoria) query.set('categoria', categoria)
   const page = parsePage(pagina)
@@ -84,9 +93,10 @@ const PAGE_SIZE = 12
 export default async function WorksArchive({
   searchParams,
 }: {
-  searchParams: Promise<{ categoria?: string; pagina?: string | string[] }>
+  searchParams: Promise<{ categoria?: string; pagina?: string | string[]; q?: string | string[] }>
 }) {
-  const { categoria, pagina } = await searchParams
+  const { categoria, pagina, q } = await searchParams
+  const search = normalizeWorkSearch(q)
   const page = parsePage(pagina)
   if (page === null) notFound()
   const payload = await getPayload({ config: configPromise })
@@ -116,18 +126,14 @@ export default async function WorksArchive({
     page,
     sort: '-publishedAt,-id',
     select: { title: true, slug: true, heroImage: true, publishedAt: true, categories: true },
-    where: {
-      and: [
-        { _status: { equals: 'published' } },
-        ...(category ? [{ categories: { equals: category.id } }] : []),
-      ],
-    },
+    where: workArchiveWhere(category?.id, search),
   })
   if (page > 1 && page > works.totalPages) notFound()
 
-  const pageHref = (target: number) => {
+  const archiveHref = (categorySlug?: string, target = 1, queryText = search) => {
     const query = new URLSearchParams()
-    if (category) query.set('categoria', category.slug)
+    if (categorySlug) query.set('categoria', categorySlug)
+    if (queryText) query.set('q', queryText)
     if (target > 1) query.set('pagina', String(target))
     const suffix = query.toString()
     return `/portfolio${suffix ? `?${suffix}` : ''}`
@@ -138,38 +144,36 @@ export default async function WorksArchive({
       <header className="archive__header">
         <h1>Portfolio de creaciones</h1>
         {category && <p>Categoría: {category.title}</p>}
-        <p>{works.totalDocs} creaciones ordenadas de la más reciente a la primera.</p>
+        <p>
+          {works.totalDocs} {works.totalDocs === 1 ? 'creación' : 'creaciones'}
+          {search ? ` para «${search}»` : ''}, {works.totalDocs === 1 ? 'ordenada' : 'ordenadas'} de
+          la más reciente a la primera.
+        </p>
       </header>
       <div className="archive__filters">
-        <p className="archive__filter-label">Buscar por categoría</p>
-        <nav aria-label="Filtrar por categoría" className="category-list">
-          <Link aria-current={!category ? 'page' : undefined} href="/portfolio">
-            Todo
-          </Link>
-          {visibleCategories.map((item) => (
-            <Link
-              aria-current={item.id === category?.id ? 'page' : undefined}
-              key={item.id}
-              href={`/portfolio?categoria=${encodeURIComponent(item.slug)}`}
-            >
-              {item.title}
-            </Link>
-          ))}
-        </nav>
+        <WorkArchiveFilters
+          key={`${category?.slug ?? 'all'}:${search}`}
+          categories={visibleCategories}
+          category={category}
+          search={search}
+        />
         <RandomWorkButton />
         <FlowerSprig className="archive__flowers" />
       </div>
       <WorksInfiniteArchive
-        key={`${category?.slug ?? 'all'}:${page}`}
+        key={`${category?.slug ?? 'all'}:${search}:${page}`}
         category={category?.slug}
+        search={search}
         initialDocs={works.docs}
         initialHasNextPage={works.hasNextPage}
         initialNextPage={works.hasNextPage ? page + 1 : null}
       />
       {(page > 1 || works.hasNextPage) && (
         <nav aria-label="Páginas del portfolio">
-          {page > 1 && <Link href={pageHref(page - 1)}>Página anterior</Link>}{' '}
-          {works.hasNextPage && <Link href={pageHref(page + 1)}>Página siguiente</Link>}
+          {page > 1 && <Link href={archiveHref(category?.slug, page - 1)}>Página anterior</Link>}{' '}
+          {works.hasNextPage && (
+            <Link href={archiveHref(category?.slug, page + 1)}>Página siguiente</Link>
+          )}
         </nav>
       )}
       <RSSBanner />
