@@ -164,6 +164,14 @@ export const Works: CollectionConfig = {
           pickerAppearance: 'dayAndTime',
         },
         position: 'sidebar',
+        description:
+          'Fecha mostrada en la obra; para programar su publicación, usa Programar publicación.',
+      },
+      hooks: {
+        beforeChange: [
+          ({ siblingData, value }) =>
+            siblingData._status === 'published' && !value ? new Date() : value,
+        ],
       },
     },
     {
@@ -195,7 +203,7 @@ export const Works: CollectionConfig = {
     postSlugField,
   ],
   versions: {
-    drafts: true,
+    drafts: { schedulePublish: true },
     maxPerDoc: 50,
   },
   hooks: {

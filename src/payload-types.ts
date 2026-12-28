@@ -275,6 +275,9 @@ export interface Post {
     description?: string | null;
   };
   relatedPostsMode?: ('manual' | 'automatic') | null;
+  /**
+   * Fecha mostrada en la entrada; para programar su publicación, usa Programar publicación.
+   */
   publishedAt?: string | null;
   authors?: (number | User)[] | null;
   populatedAuthors?:
@@ -848,6 +851,9 @@ export interface Work {
   tags?: (number | Tag)[] | null;
   relatedWorks?: (number | Work)[] | null;
   relatedWorksMode?: ('manual' | 'automatic') | null;
+  /**
+   * Fecha mostrada en la obra; para programar su publicación, usa Programar publicación.
+   */
   publishedAt: string;
   meta?: {
     title?: string | null;
@@ -2045,6 +2051,10 @@ export interface TaskSchedulePublish {
       | ({
           relationTo: 'posts';
           value: number | Post;
+        } | null)
+      | ({
+          relationTo: 'works';
+          value: number | Work;
         } | null);
     global?: string | null;
     user?: {

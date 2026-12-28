@@ -178,6 +178,8 @@ export const Posts: CollectionConfig<'posts'> = {
           pickerAppearance: 'dayAndTime',
         },
         position: 'sidebar',
+        description:
+          'Fecha mostrada en la entrada; para programar su publicación, usa Programar publicación.',
       },
       hooks: {
         beforeChange: [
