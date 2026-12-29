@@ -15,21 +15,24 @@ import PatternsPage, { generateMetadata } from '@/app/(frontend)/patrones-gratis
 afterEach(() => find.mockReset())
 
 test('queries published works with pattern links and renders paginated cards', async () => {
-  find.mockResolvedValueOnce({ docs: [{ id: 44 }] }).mockResolvedValueOnce({
-    docs: [
-      {
-        id: 1,
-        title: 'Oso',
-        slug: 'oso',
-        patternLinks: [
-          { url: 'https://example.com/patron', source: 'Autora', description: 'En español' },
-          { url: 'javascript:alert(1)', source: 'Inseguro' },
-        ],
-      },
-    ],
-    totalPages: 3,
-    hasNextPage: true,
-  })
+  find
+    .mockResolvedValueOnce({ docs: [] })
+    .mockResolvedValueOnce({ docs: [{ id: 44 }] })
+    .mockResolvedValueOnce({
+      docs: [
+        {
+          id: 1,
+          title: 'Oso',
+          slug: 'oso',
+          patternLinks: [
+            { url: 'https://example.com/patron', source: 'Autora', description: 'En español' },
+            { url: 'javascript:alert(1)', source: 'Inseguro' },
+          ],
+        },
+      ],
+      totalPages: 3,
+      hasNextPage: true,
+    })
   const html = renderToStaticMarkup(
     await PatternsPage({ searchParams: Promise.resolve({ pagina: '2' }) }),
   )
@@ -62,11 +65,14 @@ test('queries published works with pattern links and renders paginated cards', a
 })
 
 test('offers a work link when a tagged creation has no external pattern URL', async () => {
-  find.mockResolvedValueOnce({ docs: [{ id: 44 }] }).mockResolvedValueOnce({
-    docs: [{ id: 2, title: 'Conejo', slug: 'conejo', patternLinks: [] }],
-    totalPages: 1,
-    hasNextPage: false,
-  })
+  find
+    .mockResolvedValueOnce({ docs: [] })
+    .mockResolvedValueOnce({ docs: [{ id: 44 }] })
+    .mockResolvedValueOnce({
+      docs: [{ id: 2, title: 'Conejo', slug: 'conejo', patternLinks: [] }],
+      totalPages: 1,
+      hasNextPage: false,
+    })
   const html = renderToStaticMarkup(await PatternsPage({ searchParams: Promise.resolve({}) }))
   expect(html).toContain('href="/conejo"')
   expect(html).toContain('Ver creación')
