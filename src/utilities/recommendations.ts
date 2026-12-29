@@ -123,12 +123,12 @@ const normalize = (value: string) =>
     .toLocaleLowerCase('es')
     .trim()
 
-export function filterRecommendations(
-  items: Recommendation[],
+export function filterRecommendations<T extends Recommendation>(
+  items: T[],
   query: string,
   category: RecommendationCategory | 'all',
   sort: RecommendationSort,
-): Recommendation[] {
+): T[] {
   const term = normalize(query)
   const filtered = items.filter((item) => {
     const matchesCategory = category === 'all' || item.category === category

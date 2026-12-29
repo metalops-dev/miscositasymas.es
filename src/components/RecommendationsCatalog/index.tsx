@@ -3,6 +3,8 @@
 import { useDeferredValue, useMemo, useState } from 'react'
 import { BookOpen, ExternalLink, Package, Scissors, Search, ShoppingBag } from 'lucide-react'
 
+import { Media } from '@/components/Media'
+import type { Product } from '@/payload-types'
 import {
   filterRecommendations,
   recommendationCategories,
@@ -10,6 +12,8 @@ import {
   type RecommendationCategory,
   type RecommendationSort,
 } from '@/utilities/recommendations'
+
+export type RecommendationCatalogItem = Recommendation & { image?: Product['image'] }
 
 const categoryIcons: Record<RecommendationCategory, typeof Package> = {
   Materiales: Package,
@@ -24,7 +28,7 @@ export function RecommendationsCatalog({
   items,
   affiliate,
 }: {
-  items: Recommendation[]
+  items: RecommendationCatalogItem[]
   affiliate: boolean
 }) {
   const [query, setQuery] = useState('')
@@ -116,11 +120,21 @@ export function RecommendationsCatalog({
         <div className="recommendations-grid">
           {visibleItems.map((item) => {
             const Icon = categoryIcons[item.category]
+            const image = typeof item.image === 'object' ? item.image : null
             return (
               <article className="recommendations-card" key={item.id}>
-                <div className="recommendations-card__art" aria-hidden="true">
-                  <Icon size={34} strokeWidth={1.5} />
-                  <span>{item.category}</span>
+                <div className="recommendations-card__art">
+                  {image ? (
+                    <Media
+                      resource={image}
+                      className="recommendations-card__art-media"
+                      imgClassName="recommendations-card__photo"
+                      size="(min-width: 64rem) 25vw, (min-width: 48rem) 50vw, 100vw"
+                    />
+                  ) : (
+                    <Icon size={34} strokeWidth={1.5} aria-hidden="true" />
+                  )}
+                  <span className="recommendations-card__art-label">{item.category}</span>
                 </div>
                 <div className="recommendations-card__body">
                   <p className="recommendations-card__category">{item.category}</p>

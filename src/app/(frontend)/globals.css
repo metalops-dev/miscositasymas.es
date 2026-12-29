@@ -783,8 +783,10 @@ button:focus-visible {
 .recommendations-card:nth-child(4n + 2) .recommendations-card__art { background: var(--mint); }
 .recommendations-card:nth-child(4n + 3) .recommendations-card__art { background: var(--peach); }
 .recommendations-card:nth-child(4n) .recommendations-card__art { background: var(--butter); }
-.recommendations-card__art { display: flex; align-items: end; justify-content: space-between; gap: 1rem; min-height: 7.5rem; padding: 1rem 1.1rem; border-bottom: 1px dashed var(--line); background: var(--lilac); color: var(--ink); }
-.recommendations-card__art span { color: var(--muted-ink); font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.recommendations-card__art { position: relative; display: flex; align-items: end; justify-content: space-between; gap: 1rem; min-height: 7.5rem; padding: 1rem 1.1rem; overflow: hidden; border-bottom: 1px dashed var(--line); background: var(--lilac); color: var(--ink); }
+.recommendations-card__art-media { position: absolute; inset: 0; }
+.recommendations-card__photo { width: 100%; height: 100%; object-fit: cover; }
+.recommendations-card__art-label { position: relative; z-index: 1; margin-left: auto; padding: .25rem .55rem; border-radius: 999px; background: color-mix(in oklch, var(--paper) 92%, transparent); color: var(--ink); font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .recommendations-card__body { display: flex; flex: 1; flex-direction: column; padding: 1rem 1.1rem 1.2rem; }
 .recommendations-card__category { margin: 0; color: var(--thread); font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .recommendations-card h3 { margin: .4rem 0 .55rem; font-size: 1.2rem; font-weight: 700; letter-spacing: -.025em; line-height: 1.2; }
