@@ -9,15 +9,34 @@ on:
 
 permissions:
   contents: read
-  packages: write
 
 concurrency:
   group: cicd-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  workflow-lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: |
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+          "$(go env GOPATH)/bin/actionlint"
+
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/dependency-review-action@2031cfc080254a8a887f58cffee85186f0e49e48 # v4.9.0
+        with:
+          fail-on-severity: high
+
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     services:
       postgres:
         image: postgres:18-alpine
@@ -38,9 +57,9 @@ jobs:
       NEXT_PUBLIC_SERVER_URL: http://127.0.0.1:3000
       NEXT_TELEMETRY_DISABLED: 1
     steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@f53f5227a9e83886ab598c617f3c170fab62f0d3 # v6
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
           cache: pnpm
@@ -50,6 +69,12 @@ jobs:
         run: |
           pnpm generate:types
           git diff --exit-code -- src/payload-types.ts
+      - name: Check generated Payload import map
+        run: |
+          pnpm generate:importmap
+          git diff --exit-code -- 'src/app/(payload)/admin/importMap.js'
+      - name: Check formatting
+        run: pnpm format:check
       - name: Typecheck
         run: pnpm exec tsc --noEmit
       - name: Lint
@@ -69,17 +94,38 @@ jobs:
       - name: Install Playwright browser
         if: github.event_name != 'pull_request'
         run: pnpm exec playwright install --with-deps chromium firefox
+      - name: Prepare migrated end-to-end database
+        env:
+          DATABASE_URL: postgres://postgres:password@127.0.0.1:5432/e2e_test
+          NODE_ENV: production
+        run: |
+          docker run --rm --network host -e PGPASSWORD=password postgres:18-alpine \
+            createdb -h 127.0.0.1 -U postgres e2e_test
+          pnpm exec payload migrate
+      - name: Prepare standalone assets
+        run: |
+          cp -R public .next/standalone/public
+          cp -R .next/static .next/standalone/.next/static
       - name: Run end-to-end tests
+        env:
+          DATABASE_URL: postgres://postgres:password@127.0.0.1:5432/e2e_test
+          NODE_ENV: production
         run: pnpm test:e2e
       - name: Upload Playwright report
         if: failure()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: playwright-report
           path: playwright-report
           if-no-files-found: ignore
   docker-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      digest: ${{ steps.build.outputs.digest }}
     services:
       postgres:
         image: postgres:18-alpine
@@ -99,17 +145,32 @@ jobs:
       PAYLOAD_SECRET: ci-build-secret-not-for-prod
       NEXT_PUBLIC_SERVER_URL: http://127.0.0.1:3000
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+      - name: Login to GHCR
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
       - name: Build Docker image
-        uses: docker/build-push-action@v7
+        id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
         with:
           context: .
           load: true
+          push: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
           tags: ghcr.io/${{ github.repository }}:ci-${{ github.sha }}
           cache-from: type=gha
           cache-to: ${{ github.event_name != 'pull_request' && 'type=gha,mode=max' || '' }}
+      - name: Scan Docker image for vulnerabilities
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # 0.35.0
+        with:
+          image-ref: ghcr.io/${{ github.repository }}:ci-${{ github.sha }}
+          severity: HIGH,CRITICAL
+          exit-code: '0'
       - name: Test migrations in Docker image
         run: |
           set -eu
@@ -132,7 +193,8 @@ jobs:
             ghcr.io/${{ github.repository }}:ci-${{ github.sha }}
           trap 'docker rm -f miscositasymas-ci-test || true' EXIT
           for i in $(seq 1 30); do
-            if curl -sf http://127.0.0.1:3000/ >/dev/null; then
+            if curl -fsS http://127.0.0.1:3000/api/health/ | jq -e '.status == "ok"' >/dev/null && \
+               curl -fsS http://127.0.0.1:3000/ >/dev/null; then
               echo 'container healthy'
               exit 0
             fi
@@ -143,23 +205,27 @@ jobs:
           exit 1
   publish:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: [verify, docker-test]
+    needs: [workflow-lint, verify, docker-test]
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
     steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: docker/setup-buildx-action@v4
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
       - name: Login to GHCR
-        uses: docker/login-action@v4
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Publish Docker image
-        uses: docker/build-push-action@v7
-        with:
-          context: .
-          push: true
-          tags: |
-            ghcr.io/${{ github.repository }}:latest
-            ghcr.io/${{ github.repository }}:${{ github.sha }}
-          cache-from: type=gha
+      - name: Publish tested Docker image
+        env:
+          IMAGE: ghcr.io/${{ github.repository }}
+          DIGEST: ${{ needs.docker-test.outputs.digest }}
+          SHA: ${{ github.sha }}
+        run: |
+          docker buildx imagetools create \
+            --tag "$IMAGE:latest" \
+            --tag "$IMAGE:$SHA" \
+            "$IMAGE@$DIGEST"

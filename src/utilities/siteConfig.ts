@@ -13,4 +13,6 @@ export const siteConfig = {
 export const canonicalURL = (path: string) => new URL(path, siteConfig.url).href
 
 export const normalizeSeoTitle = (title: string) =>
-  title.replace(/\s*\|\s*(?:Payload Website Template|Mis Cositas y Más|miscositasymas)\s*$/i, '').trim() || siteConfig.name
+  title
+    .replace(/\s*\|\s*(?:Payload Website Template|Mis Cositas y Más|miscositasymas)\s*$/i, '')
+    .trim() || siteConfig.name

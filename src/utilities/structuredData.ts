@@ -37,8 +37,8 @@ export function contentSchema(
   const authors = doc.populatedAuthors?.flatMap((author) =>
     author.name ? [{ '@type': 'Person', name: author.name }] : [],
   )
-  const images = [doc.heroImage, ...(doc.gallery ?? []).map((entry) => entry.image)]
-    .flatMap((value) => {
+  const images = [doc.heroImage, ...(doc.gallery ?? []).map((entry) => entry.image)].flatMap(
+    (value) => {
       if (!value || typeof value !== 'object') return []
       const media = value as { url?: string | null; mimeType?: string | null }
       if (!media.url || (media.mimeType && !media.mimeType.startsWith('image/'))) return []
@@ -48,7 +48,8 @@ export function contentSchema(
       } catch {
         return []
       }
-    })
+    },
+  )
   return {
     '@context': 'https://schema.org',
     '@type': type,
@@ -61,7 +62,9 @@ export function contentSchema(
     datePublished: doc.publishedAt || undefined,
     dateModified: doc.updatedAt || undefined,
     ...(images.length ? { image: [...new Set(images)] } : {}),
-    ...(type === 'CreativeWork' ? { creator: { '@type': 'Person', '@id': creatorSchema['@id'], name: creatorSchema.name } } : {}),
+    ...(type === 'CreativeWork'
+      ? { creator: { '@type': 'Person', '@id': creatorSchema['@id'], name: creatorSchema.name } }
+      : {}),
     ...(type === 'BlogPosting' && authors?.length ? { author: authors } : {}),
     isPartOf: { '@id': websiteSchema['@id'] },
     mainEntityOfPage: url,

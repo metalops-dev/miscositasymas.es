@@ -38,8 +38,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'pnpm dev',
-    reuseExistingServer: true,
+    command: process.env.CI ? 'node .next/standalone/server.js' : 'pnpm dev',
+    reuseExistingServer: !process.env.CI,
     url: 'http://localhost:3000',
   },
 })
