@@ -4,6 +4,7 @@ import { JsonLd } from '@/components/JsonLd'
 import { creatorSchema } from '@/utilities/structuredData'
 
 import { FlowerSprig } from '@/components/FlowerSprig'
+import { SocialLinks } from '@/components/SocialLinks'
 import '../personal-pages.css'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 
@@ -64,6 +65,7 @@ export default function AboutPage() {
           <Link className="button-link" href="/portfolio">
             Descubrir las creaciones <span aria-hidden="true">↗</span>
           </Link>
+          <SocialLinks />
         </div>
         <FlowerSprig className="personal-card__flowers" />
       </section>
