@@ -129,10 +129,18 @@ export default async function BlogPage({
       ) : (
         <div className="blog-empty">
           <h2>El cuaderno está esperando sus primeras historias</h2>
-          <p>Aún no hay entradas publicadas. Mientras tanto, puedes pasearte por las creaciones.</p>
-          <Link className="text-link" href="/portfolio">
-            Explorar el portfolio →
-          </Link>
+          <p>
+            Aún no hay entradas publicadas. Mientras tanto, puedes pasear por las creaciones o
+            descubrir algún patrón.
+          </p>
+          <div className="blog-empty__actions">
+            <Link className="button-link" href="/portfolio">
+              Explorar el portfolio
+            </Link>
+            <Link className="text-link" href="/patrones-gratis">
+              Ver patrones gratis →
+            </Link>
+          </div>
         </div>
       )}
       {posts.totalPages > 1 && (

@@ -8,13 +8,18 @@ export type PatternWork = WorkCardData & Pick<Work, 'patternLinks'>
 export function PatternEntry({ work }: { work: PatternWork }) {
   const links = safePatternLinks(work.patternLinks)
   return (
-    <div className="patterns-card">
+    <article className="patterns-card">
       <WorkCard work={work} />
       {links.length > 0 ? (
-        <PatternLinks links={links} />
+        <div className="patterns-card__links">
+          <span className="patterns-entry__badge">Patrón disponible</span>
+          <PatternLinks links={links} />
+        </div>
       ) : (
-        <Link href={`/${work.slug}`}>Ver creación</Link>
+        <Link className="text-link" href={`/${work.slug}`}>
+          Ver creación →
+        </Link>
       )}
-    </div>
+    </article>
   )
 }

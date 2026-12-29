@@ -19,7 +19,6 @@ export async function Header() {
           <Link href="/recomendaciones">Recomendaciones</Link>
           <Link href="/blog">Blog</Link>
           <Link href="/sobre-mi">Sobre mí</Link>
-          <Link href="/contacto">Contacto</Link>
         </nav>
       </div>
     </header>

@@ -28,7 +28,6 @@ test('homepage places the personal introduction between recent works and techniq
   const sections = [...doc.querySelectorAll('main > section')]
   expect(sections.map((section) => section.getAttribute('aria-labelledby'))).toEqual([
     'home-title',
-    'latest-works',
     'home-about-title',
     'categories',
   ])
@@ -37,7 +36,7 @@ test('homepage places the personal introduction between recent works and techniq
   expect(doc.querySelector('.home-about img')?.getAttribute('src')).toBe(
     '/images/emar-crochet.webp',
   )
-  expect(doc.querySelector('.home-works article h3')?.textContent).toBe('Creación 4')
+  expect(doc.querySelectorAll('.home-album article')).toHaveLength(3)
   expect(doc.querySelector('.home-album article h2')?.textContent).toBe('Creación 1')
   expect(doc.querySelector('.home-categories a')?.getAttribute('href')).toBe(
     '/portfolio?categoria=crochet',

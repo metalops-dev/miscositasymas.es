@@ -158,17 +158,26 @@ export function RecommendationsCatalog({
         </div>
       ) : (
         <output className="recommendations-empty">
-          <p>No he encontrado nada con esa búsqueda.</p>
-          <button
-            type="button"
-            onClick={() => {
-              setQuery('')
-              setCategory('all')
-              resetPagination()
-            }}
-          >
-            Limpiar filtros
-          </button>
+          {items.length === 0 ? (
+            <>
+              <p>Aún no hay recomendaciones publicadas.</p>
+              <p>Vuelve pronto para descubrir nuevas cositas.</p>
+            </>
+          ) : (
+            <>
+              <p>No he encontrado nada con esa búsqueda.</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery('')
+                  setCategory('all')
+                  resetPagination()
+                }}
+              >
+                Limpiar filtros
+              </button>
+            </>
+          )}
         </output>
       )}
 

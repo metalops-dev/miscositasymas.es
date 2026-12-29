@@ -43,8 +43,10 @@ test('keeps navigation and the portfolio usable on narrow screens', async ({ pag
 test('redirects the old archive URL to the portfolio and preserves filters', async ({ page }) => {
   await page.goto('http://localhost:3000/obras?categoria=tejido')
   await expect(page).toHaveURL(/\/portfolio\/?\?categoria=tejido$/)
-  await expect(page.getByRole('link', { name: 'Portfolio', exact: true })).toHaveAttribute(
-    'href',
-    '/portfolio/',
-  )
+  await expect(
+    page.getByRole('navigation', { name: 'Principal' }).getByRole('link', {
+      name: 'Portfolio',
+      exact: true,
+    }),
+  ).toHaveAttribute('href', '/portfolio/')
 })

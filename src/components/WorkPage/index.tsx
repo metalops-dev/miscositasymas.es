@@ -16,7 +16,7 @@ import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 import { draftMode } from 'next/headers'
 import { JsonLd } from '@/components/JsonLd'
-import { contentSchema } from '@/utilities/structuredData'
+import { breadcrumbSchema, contentSchema } from '@/utilities/structuredData'
 import { generateMeta } from '@/utilities/generateMeta'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { WorkCard } from '@/components/WorkCard'
@@ -62,7 +62,16 @@ export async function WorkPage({ slug }: { slug: string }) {
   return (
     <main>
       {!draft && (
-        <JsonLd data={contentSchema('CreativeWork', work, `/${encodeURIComponent(slug)}/`)} />
+        <>
+          <JsonLd data={contentSchema('CreativeWork', work, `/${encodeURIComponent(slug)}/`)} />
+          <JsonLd
+            data={breadcrumbSchema([
+              { name: 'Inicio', path: '/' },
+              { name: 'Portfolio', path: '/portfolio/' },
+              { name: work.title, path: `/${encodeURIComponent(slug)}/` },
+            ])}
+          />
+        </>
       )}
       <article className="work-page site-shell">
         {draft && <LivePreviewListener />}

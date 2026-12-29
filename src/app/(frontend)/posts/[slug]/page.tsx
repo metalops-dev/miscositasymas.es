@@ -11,10 +11,11 @@ import RichText from '@/components/RichText'
 
 import { PostHero } from '@/heros/PostHero'
 import { JsonLd } from '@/components/JsonLd'
-import { contentSchema } from '@/utilities/structuredData'
+import { breadcrumbSchema, contentSchema } from '@/utilities/structuredData'
 import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
+import { FlowerSprig } from '@/components/FlowerSprig'
 import { RSSBanner } from '@/components/RSSBanner'
 import { ShareButton } from '@/components/ShareButton'
 import { LikeButton } from '@/components/LikeButton'
@@ -61,9 +62,18 @@ export default async function Post({ params: paramsPromise }: Args) {
   return (
     <main>
       {!draft && (
-        <JsonLd
-          data={contentSchema('BlogPosting', post, `/posts/${encodeURIComponent(decodedSlug)}/`)}
-        />
+        <>
+          <JsonLd
+            data={contentSchema('BlogPosting', post, `/posts/${encodeURIComponent(decodedSlug)}/`)}
+          />
+          <JsonLd
+            data={breadcrumbSchema([
+              { name: 'Inicio', path: '/' },
+              { name: 'Blog', path: '/blog/' },
+              { name: post.title, path: `/posts/${encodeURIComponent(decodedSlug)}/` },
+            ])}
+          />
+        </>
       )}
       <article className="post-page site-shell">
         <PageClient />
@@ -76,6 +86,10 @@ export default async function Post({ params: paramsPromise }: Args) {
         <PostHero post={post} />
 
         <RichText className="post-page__content" data={post.content} enableGutter={false} />
+        <div className="post-page__end" aria-hidden="true">
+          <FlowerSprig className="post-page__end-flowers" />
+          <span>Fin de la historia</span>
+        </div>
         <div className="post-page__share">
           {post._status === 'published' && <LikeButton collection="posts" id={post.id} />}
           <ShareButton title={post.title} image={image || metaImage} />
