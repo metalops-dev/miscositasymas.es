@@ -15,6 +15,7 @@ import { contentSchema } from '@/utilities/structuredData'
 import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
+import { FlowerSprig } from '@/components/FlowerSprig'
 import { RSSBanner } from '@/components/RSSBanner'
 import { ShareButton } from '@/components/ShareButton'
 import { LikeButton } from '@/components/LikeButton'
@@ -76,6 +77,10 @@ export default async function Post({ params: paramsPromise }: Args) {
         <PostHero post={post} />
 
         <RichText className="post-page__content" data={post.content} enableGutter={false} />
+        <div className="post-page__end" aria-hidden="true">
+          <FlowerSprig className="post-page__end-flowers" />
+          <span>Fin de la historia</span>
+        </div>
         <div className="post-page__share">
           {post._status === 'published' && <LikeButton collection="posts" id={post.id} />}
           <ShareButton title={post.title} image={image || metaImage} />

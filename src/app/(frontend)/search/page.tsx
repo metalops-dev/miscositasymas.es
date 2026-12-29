@@ -1,21 +1,23 @@
-import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
-import type { Metadata } from 'next/types'
-
-import { CollectionArchive } from '@/components/CollectionArchive'
 import configPromise from '@payload-config'
+import Link from 'next/link'
+import type { Metadata } from 'next/types'
 import { getPayload } from 'payload'
-import React from 'react'
+
+import { FlowerSprig } from '@/components/FlowerSprig'
+import { Media } from '@/components/Media'
 import { Search } from '@/search/Component'
+import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 import PageClient from './page.client'
-import { CardPostData } from '@/components/Card'
 
 type Args = {
   searchParams: Promise<{
-    q: string
+    q?: string | string[]
   }>
 }
-export default async function Page({ searchParams: searchParamsPromise }: Args) {
-  const { q: query } = await searchParamsPromise
+
+export default async function SearchPage({ searchParams }: Args) {
+  const { q } = await searchParams
+  const query = typeof q === 'string' ? q.trim() : ''
   const payload = await getPayload({ config: configPromise })
 
   const posts = await payload.find({
@@ -28,32 +30,15 @@ export default async function Page({ searchParams: searchParamsPromise }: Args) 
       categories: true,
       meta: true,
     },
-    // pagination: false reduces overhead if you don't need totalDocs
     pagination: false,
     ...(query
       ? {
           where: {
             or: [
-              {
-                title: {
-                  like: query,
-                },
-              },
-              {
-                'meta.description': {
-                  like: query,
-                },
-              },
-              {
-                'meta.title': {
-                  like: query,
-                },
-              },
-              {
-                slug: {
-                  like: query,
-                },
-              },
+              { title: { like: query } },
+              { 'meta.description': { like: query } },
+              { 'meta.title': { like: query } },
+              { slug: { like: query } },
             ],
           },
         }
@@ -61,22 +46,75 @@ export default async function Page({ searchParams: searchParamsPromise }: Args) 
   })
 
   return (
-    <main className="pt-24 pb-24">
+    <main className="search-page site-shell">
       <PageClient />
-      <div className="container mb-16">
-        <div className="prose dark:prose-invert max-w-none text-center">
-          <h1 className="mb-8 lg:mb-16">Buscar</h1>
-
-          <div className="max-w-[50rem] mx-auto">
-            <Search />
-          </div>
+      <header className="search-page__header">
+        <div>
+          <h1>Encuentra tu próxima idea</h1>
+          <p>Busca historias, creaciones y patrones entre las páginas del cuaderno.</p>
         </div>
+        <FlowerSprig className="search-page__flowers" />
+      </header>
+
+      <div className="search-page__form">
+        <Search initialValue={query} />
       </div>
 
-      {posts.totalDocs > 0 ? (
-        <CollectionArchive posts={posts.docs as CardPostData[]} />
+      {query && (
+        <p className="search-page__summary" aria-live="polite">
+          {posts.totalDocs} {posts.totalDocs === 1 ? 'resultado' : 'resultados'} para «{query}»
+        </p>
+      )}
+
+      {posts.docs.length > 0 ? (
+        <div className="search-results">
+          {posts.docs.map((post) => {
+            const title = post.title ?? 'Sin título'
+            const slug = post.slug ?? ''
+            const image =
+              post.meta?.image && typeof post.meta.image === 'object' ? post.meta.image : null
+            return (
+              <article className="search-result" key={post.id}>
+                <div className="search-result__image">
+                  {image ? (
+                    <Media
+                      resource={image}
+                      imgClassName="search-result__photo"
+                      size="(max-width: 48rem) 7rem, 10rem"
+                    />
+                  ) : (
+                    <span aria-hidden="true">{title.slice(0, 1)}</span>
+                  )}
+                </div>
+                <div className="search-result__copy">
+                  <h2>
+                    <Link href={`/posts/${encodeURIComponent(slug)}/`}>{title}</Link>
+                  </h2>
+                  {post.meta?.description && <p>{post.meta.description}</p>}
+                  <Link className="text-link" href={`/posts/${encodeURIComponent(slug)}/`}>
+                    Leer la historia →
+                  </Link>
+                </div>
+              </article>
+            )
+          })}
+        </div>
       ) : (
-        <div className="container">No se encontraron resultados.</div>
+        <div className="search-empty">
+          <h2>{query ? `No hay resultados para «${query}»` : 'Todavía no hay nada para buscar'}</h2>
+          <p>Prueba con otra palabra o vuelve a estas páginas para seguir descubriendo.</p>
+          <div className="search-empty__actions">
+            <Link className="button-link" href="/portfolio">
+              Explorar creaciones
+            </Link>
+            <Link className="text-link" href="/patrones-gratis">
+              Ver patrones gratis →
+            </Link>
+            <Link className="text-link" href="/blog">
+              Leer el blog →
+            </Link>
+          </div>
+        </div>
       )}
     </main>
   )
@@ -85,6 +123,7 @@ export default async function Page({ searchParams: searchParamsPromise }: Args) 
 export function generateMetadata(): Metadata {
   return {
     title: 'Buscar',
+    description: 'Busca historias, creaciones y patrones en Mis Cositas y Más.',
     robots: { index: false, follow: true },
     openGraph: mergeOpenGraph({
       title: 'Buscar | miscositasymas',

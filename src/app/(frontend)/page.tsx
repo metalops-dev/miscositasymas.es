@@ -36,7 +36,7 @@ export default async function HomePage() {
     payload.find({
       collection: 'works',
       depth: 1,
-      limit: 7,
+      limit: 3,
       sort: '-publishedAt,-id',
       select: { title: true, slug: true, heroImage: true, publishedAt: true, categories: true },
       where: { _status: { equals: 'published' } },
@@ -89,27 +89,6 @@ export default async function HomePage() {
           </div>
         )}
       </section>
-
-      {works.docs.length > 3 && (
-        <section className="site-shell home-works" aria-labelledby="latest-works">
-          <p className="home-notebook-note" aria-hidden="true">
-            Entre puntadas y recuerdos ✿
-          </p>
-          <div className="section-heading">
-            <h2 id="latest-works">Recién salido del ovillo</h2>
-            <Link className="text-link" href="/portfolio">
-              Ver archivo completo
-            </Link>
-          </div>
-          <div className="work-grid">
-            {works.docs.slice(3).map((work) => (
-              <WorkCard key={work.id} work={work} headingLevel="h3" />
-            ))}
-            <FlowerSprig className="home-works__flowers home-works__flowers--top" />
-            <FlowerSprig className="home-works__flowers home-works__flowers--bottom" />
-          </div>
-        </section>
-      )}
 
       <section className="site-shell home-about" aria-labelledby="home-about-title">
         {/* eslint-disable-next-line @next/next/no-img-element */}

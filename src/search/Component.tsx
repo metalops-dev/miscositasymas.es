@@ -5,8 +5,8 @@ import React, { useState, useEffect } from 'react'
 import { useDebounce } from '@/utilities/useDebounce'
 import { useRouter } from 'next/navigation'
 
-export const Search: React.FC = () => {
-  const [value, setValue] = useState('')
+export const Search: React.FC<{ initialValue?: string }> = ({ initialValue = '' }) => {
+  const [value, setValue] = useState(initialValue)
   const router = useRouter()
 
   const debouncedValue = useDebounce(value)
@@ -30,7 +30,7 @@ export const Search: React.FC = () => {
           onChange={(event) => {
             setValue(event.target.value)
           }}
-          placeholder="Buscar"
+          placeholder="Buscar por título o tema"
         />
         <button type="submit" className="sr-only">
           Buscar

@@ -50,6 +50,15 @@ export function WorkArchiveFilters({
           </div>
         </form>
       </search>
+      {(category || search) && (
+        <div className="archive__active-filters" aria-live="polite">
+          <span>
+            Filtrando{category ? ` por ${category.title}` : ''}
+            {search ? ` con «${search}»` : ''}
+          </span>
+          <Link href="/portfolio">Limpiar filtros</Link>
+        </div>
+      )}
       <nav aria-label="Filtrar por categoría" className="category-list">
         <Link aria-current={!category ? 'page' : undefined} href={href()}>
           Todo

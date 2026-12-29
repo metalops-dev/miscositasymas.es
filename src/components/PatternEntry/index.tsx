@@ -23,7 +23,9 @@ export function PatternEntry({ work }: { work: PatternWork }) {
             size="(min-width: 48rem) 12rem, 7rem"
           />
         ) : (
-          <span>{work.title.slice(0, 1)}</span>
+          <span className="patterns-entry__placeholder" aria-hidden="true">
+            {work.title.slice(0, 1)}
+          </span>
         )}
       </Link>
       <div className="patterns-entry__content">
@@ -31,9 +33,14 @@ export function PatternEntry({ work }: { work: PatternWork }) {
           <Link href={`/${work.slug}`}>{work.title}</Link>
         </h2>
         {links.length > 0 ? (
-          <PatternLinks links={links} />
+          <>
+            <span className="patterns-entry__badge">Patrón disponible</span>
+            <PatternLinks links={links} />
+          </>
         ) : (
-          <Link href={`/${work.slug}`}>Ver creación</Link>
+          <Link className="text-link" href={`/${work.slug}`}>
+            Ver creación →
+          </Link>
         )}
       </div>
     </article>
