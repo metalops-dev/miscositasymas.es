@@ -13,10 +13,14 @@ export function WorkCard({
   work,
   size = '(min-width: 960px) 25vw, 50vw',
   headingLevel = 'h2',
+  variant = 'default',
+  actionLabel,
 }: {
   work: WorkCardData
   size?: string
   headingLevel?: 'h2' | 'h3'
+  variant?: 'default' | 'creation'
+  actionLabel?: string
 }) {
   const Heading = headingLevel
   const hero = typeof work.heroImage === 'object' ? work.heroImage : null
@@ -24,10 +28,13 @@ export function WorkCard({
     Array.isArray(work.categories) && typeof work.categories[0] === 'object'
       ? work.categories[0]
       : null
+  const year = work.publishedAt
+    ? new Intl.DateTimeFormat('es-ES', { year: 'numeric' }).format(new Date(work.publishedAt))
+    : null
 
   return (
     <article className="work-card">
-      <Link href={`/${work.slug}`}>
+      <Link className="work-card__link" href={`/${work.slug}`}>
         <div className="work-card__image">
           <span className="work-card__stitch" aria-hidden="true">
             ✦
@@ -41,19 +48,29 @@ export function WorkCard({
           )}
         </div>
         <div className="work-card__body">
-          <p>
-            <span className="work-card__dot" aria-hidden="true" />
-            {category?.title ?? 'Manualidades'}
-          </p>
-          <Heading>{work.title}</Heading>
-          {work.publishedAt && (
-            <time dateTime={work.publishedAt}>
-              {new Intl.DateTimeFormat('es-ES', { year: 'numeric' }).format(
-                new Date(work.publishedAt),
+          {variant === 'creation' ? (
+            <p>
+              <span className="work-card__dot" aria-hidden="true" />
+              {category?.title ?? 'Manualidades'}
+              {year && work.publishedAt && (
+                <>
+                  {' · '}
+                  <time dateTime={work.publishedAt}>{year}</time>
+                </>
               )}
-            </time>
+            </p>
+          ) : (
+            <p>
+              <span className="work-card__dot" aria-hidden="true" />
+              {category?.title ?? 'Manualidades'}
+            </p>
+          )}
+          <Heading>{work.title}</Heading>
+          {variant === 'default' && work.publishedAt && (
+            <time dateTime={work.publishedAt}>{year}</time>
           )}
         </div>
+        {actionLabel && <span className="work-card__action">{actionLabel}</span>}
       </Link>
     </article>
   )

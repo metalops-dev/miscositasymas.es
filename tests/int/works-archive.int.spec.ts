@@ -118,7 +118,7 @@ test('stops automatic loading after an error and allows a manual retry', async (
     }),
   )
 
-  await screen.findByText('No se pudieron cargar más obras.')
+  await screen.findByText('No se pudieron cargar más creaciones.')
   expect(fetchMock).toHaveBeenCalledTimes(1)
   await act(async () => {
     fireEvent.click(screen.getByRole('button', { name: 'Reintentar' }))
@@ -174,8 +174,8 @@ test('retries a cached 404 without treating it as an exhausted archive', async (
       initialNextPage: 2,
     }),
   )
-  fireEvent.click(screen.getByRole('button', { name: 'Cargar más obras' }))
-  await screen.findByText('No se pudieron cargar más obras.')
+  fireEvent.click(screen.getByRole('button', { name: 'Ver más creaciones' }))
+  await screen.findByText('No se pudieron cargar más creaciones.')
   expect(screen.queryByText(/No hay creaciones/)).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: 'Reintentar' }))
   await screen.findByText('Nueva')

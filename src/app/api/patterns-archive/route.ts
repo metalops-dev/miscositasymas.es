@@ -9,7 +9,8 @@ export async function GET(request: NextRequest) {
   if (page === null) return NextResponse.json({ error: 'Invalid page' }, { status: 400 })
   const category = request.nextUrl.searchParams.get('categoria') || ''
   const search = normalizeWorkSearch(request.nextUrl.searchParams.get('q') ?? undefined)
-  const works = await getPatternWorks(page, category, search)
+  const patternOnly = request.nextUrl.searchParams.get('patron') === '1'
+  const works = await getPatternWorks(page, category, search, patternOnly)
   if (!works || (page > 1 && page > works.totalPages)) {
     return NextResponse.json({ error: 'Page not found' }, { status: 404 })
   }

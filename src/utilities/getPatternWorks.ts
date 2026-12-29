@@ -1,7 +1,14 @@
 import { getPayload } from 'payload'
+import type { Where } from 'payload'
 import configPromise from '@payload-config'
+import { workMatchesSearch } from '@/utilities/workArchiveSearch'
 
-export async function getPatternWorks(page: number, categorySlug = '', search = '') {
+export async function getPatternWorks(
+  page: number,
+  categorySlug = '',
+  search = '',
+  patternOnly = false,
+) {
   const payload = await getPayload({ config: configPromise })
   const categories = categorySlug
     ? await payload.find({
@@ -21,32 +28,55 @@ export async function getPatternWorks(page: number, categorySlug = '', search = 
     depth: 0,
   })
   const tagId = tags.docs[0]?.id
-  return payload.find({
+  const where = (query: string): Where => ({
+    and: [
+      { _status: { equals: 'published' } },
+      {
+        or: [
+          { 'patternLinks.url': { exists: true } },
+          ...(tagId != null ? [{ tags: { equals: tagId } }] : []),
+        ],
+      },
+      ...(patternOnly ? [{ 'patternLinks.url': { exists: true } }] : []),
+      ...(categoryId != null ? [{ categories: { equals: categoryId } }] : []),
+      ...(query ? [{ title: { like: query } }] : []),
+    ],
+  })
+  const select = {
+    title: true,
+    slug: true,
+    heroImage: true,
+    patternLinks: true,
+    categories: true,
+    tags: true,
+    publishedAt: true,
+  } as const
+  const result = await payload.find({
     collection: 'works',
     depth: 1,
     limit: 12,
     page,
     sort: '-publishedAt,-id',
-    select: {
-      title: true,
-      slug: true,
-      heroImage: true,
-      patternLinks: true,
-      categories: true,
-      publishedAt: true,
-    },
-    where: {
-      and: [
-        { _status: { equals: 'published' } },
-        {
-          or: [
-            { 'patternLinks.url': { exists: true } },
-            ...(tagId != null ? [{ tags: { equals: tagId } }] : []),
-          ],
-        },
-        ...(categoryId != null ? [{ categories: { equals: categoryId } }] : []),
-        ...(search ? [{ title: { like: search } }] : []),
-      ],
-    },
+    select,
+    where: where(search),
   })
+  if (!search || result.totalDocs !== 0) return result
+  const candidates = await payload.find({
+    collection: 'works',
+    depth: 1,
+    limit: 500,
+    page: 1,
+    sort: '-publishedAt,-id',
+    select,
+    where: where(''),
+  })
+  const matched = candidates.docs.filter((work) => workMatchesSearch(work, search))
+  const start = (page - 1) * 12
+  return {
+    ...result,
+    docs: matched.slice(start, start + 12),
+    totalDocs: matched.length,
+    totalPages: Math.max(1, Math.ceil(matched.length / 12)),
+    hasNextPage: start + 12 < matched.length,
+  }
 }

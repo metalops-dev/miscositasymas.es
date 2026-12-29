@@ -33,7 +33,7 @@ test('hides only the selected filter button, without breaking its direct link', 
     await WorksArchive({ searchParams: Promise.resolve({ categoria: 'oculta' }) }),
   )
   const document = new DOMParser().parseFromString(html, 'text/html')
-  const links = [...document.querySelectorAll('nav[aria-label="Filtrar por categoría"] a')].map(
+  const links = [...document.querySelectorAll('nav[aria-label="Filtrar creaciones"] a')].map(
     (link) => link.textContent,
   )
   expect(links).toEqual(['Todo', 'Visible'])

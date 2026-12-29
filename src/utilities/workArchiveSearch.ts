@@ -16,3 +16,32 @@ export function workArchiveWhere(categoryID?: number, query = ''): Where {
     ],
   }
 }
+
+export function normalizeSearchText(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim()
+}
+
+type SearchableWork = {
+  title?: string | null
+  categories?: unknown
+  tags?: unknown
+}
+
+export function workMatchesSearch(work: SearchableWork, query: string): boolean {
+  const needle = normalizeSearchText(query)
+  if (!needle) return true
+  const titles = [work.title ?? '']
+  for (const field of [work.categories, work.tags]) {
+    if (!Array.isArray(field)) continue
+    for (const item of field) {
+      if (item && typeof item === 'object' && 'title' in item && typeof item.title === 'string') {
+        titles.push(item.title)
+      }
+    }
+  }
+  return titles.some((title) => normalizeSearchText(title).includes(needle))
+}

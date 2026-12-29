@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { PatternEntry, type PatternWork } from '@/components/PatternEntry'
 
@@ -8,11 +9,13 @@ export function PatternsInfiniteArchive({
   initialNextPage,
   category = '',
   search = '',
+  patternOnly = false,
 }: {
   initialDocs: PatternWork[]
   initialNextPage: number | null
   category?: string
   search?: string
+  patternOnly?: boolean
 }) {
   const [docs, setDocs] = useState(initialDocs)
   const [nextPage, setNextPage] = useState(initialNextPage)
@@ -30,6 +33,7 @@ export function PatternsInfiniteArchive({
       const params = new URLSearchParams({ page: String(nextPage) })
       if (category) params.set('categoria', category)
       if (search) params.set('q', search)
+      if (patternOnly) params.set('patron', '1')
       const response = await fetch(`/api/patterns-archive?${params}`, { cache: 'no-store' })
       if (!response.ok) throw new Error('Unable to load patterns')
       const result: { docs: PatternWork[]; nextPage: number | null } = await response.json()
@@ -67,27 +71,38 @@ export function PatternsInfiniteArchive({
   return (
     <>
       {docs.length ? (
-        <div className="work-grid">
+        <div className={`work-grid${docs.length < 4 ? ' work-grid--few' : ''}`}>
           {docs.map((work) => (
             <PatternEntry key={work.id} work={work} />
           ))}
         </div>
       ) : (
-        <p>
-          {search || category
-            ? 'No hay creaciones con patrones que coincidan con los filtros.'
-            : 'Todavía no hay patrones disponibles.'}
-        </p>
+        <div className="archive__empty">
+          <p>
+            {search || category || patternOnly
+              ? 'No hay patrones que coincidan con tu búsqueda.'
+              : 'Todavía no hay patrones disponibles.'}
+          </p>
+          {search || category || patternOnly ? (
+            <p>Prueba con otros filtros o explora todas las creaciones.</p>
+          ) : null}
+          <div className="archive__empty-actions">
+            {(search || category || patternOnly) && (
+              <Link href="/patrones-gratis">Quitar filtros</Link>
+            )}
+            <Link href="/portfolio">Explorar todas las creaciones</Link>
+          </div>
+        </div>
       )}
       <div ref={sentinel} className="archive-loader" aria-live="polite">
         {loading && <span>Enhebrando más patrones…</span>}
         {error && <p>No se pudieron cargar más patrones.</p>}
         {!loading && nextPage !== null && (
           <button type="button" onClick={() => void loadNext()}>
-            {error ? 'Reintentar' : 'Cargar más patrones'}
+            {error ? 'Reintentar' : 'Ver más patrones'}
           </button>
         )}
-        {nextPage === null && docs.length > 0 && <span>Has llegado al principio del ovillo ♡</span>}
+        {nextPage === null && docs.length > 0 && <span>Has llegado al final del ovillo ♡</span>}
       </div>
     </>
   )

@@ -77,3 +77,17 @@ test('prevents concurrent requests and shows loading feedback', async () => {
   expect(push).toHaveBeenCalledWith('/obra/')
   expect(button().hasAttribute('disabled')).toBe(false)
 })
+
+test('requests only pattern works with custom pattern copy', async () => {
+  const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ slug: 'oso' }) })
+  vi.stubGlobal('fetch', fetchMock)
+  render(
+    React.createElement(RandomWorkButton, {
+      label: '🎲 Sorpréndeme con un patrón',
+      patternOnly: true,
+    }),
+  )
+  fireEvent.click(button())
+  await waitFor(() => expect(push).toHaveBeenCalledWith('/oso/'))
+  expect(fetchMock).toHaveBeenCalledWith('/api/works/random?patron=1')
+})

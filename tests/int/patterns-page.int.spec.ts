@@ -5,6 +5,7 @@ const find = vi.fn()
 vi.mock('payload', () => ({ getPayload: async () => ({ find }) }))
 vi.mock('@payload-config', () => ({ default: {} }))
 vi.mock('next/navigation', () => ({
+  useRouter: () => ({ push: vi.fn() }),
   notFound: () => {
     throw new Error('not found')
   },
@@ -50,9 +51,14 @@ test('queries published works with pattern links and renders paginated cards', a
   )
   expect(html).toContain('href="/oso"')
   expect(html).toContain('href="https://example.com/patron"')
-  expect(html).toContain('Ver patrón en Autora')
-  expect(html).toContain('En español')
-  expect(html).toContain('cuando esté disponible')
+  expect(html).toContain('Ver patrón ↗')
+  expect(html).toContain('Patrón gratuito')
+  expect(html).toContain('Por Autora')
+  expect(html).toContain('manos al ovillo')
+  expect(html).toContain('¿Qué tejemos hoy?')
+  expect(html).toContain('Busca tu próximo proyecto...')
+  expect(html).toContain('Solo con patrón disponible')
+  expect(html).toContain('Sorpréndeme con un patrón')
   expect(html).not.toContain('javascript:')
   const doc = new DOMParser().parseFromString(html, 'text/html')
   expect(doc.querySelector('a a')).toBeNull()
@@ -76,6 +82,7 @@ test('offers a work link when a tagged creation has no external pattern URL', as
   const html = renderToStaticMarkup(await PatternsPage({ searchParams: Promise.resolve({}) }))
   expect(html).toContain('href="/conejo"')
   expect(html).toContain('Ver creación')
+  expect(html).not.toContain('Patrón gratuito')
   expect(html).not.toContain('Ver patrón en')
 })
 
@@ -90,4 +97,38 @@ test('shows an empty state and rejects invalid or out of range pages', async () 
   await expect(PatternsPage({ searchParams: Promise.resolve({ pagina: '2' }) })).rejects.toThrow(
     'not found',
   )
+})
+
+test('offers an availability filter that keeps pattern links and filters metadata', async () => {
+  find
+    .mockResolvedValueOnce({ docs: [] })
+    .mockResolvedValueOnce({ docs: [{ id: 44 }] })
+    .mockResolvedValueOnce({
+      docs: [{ id: 1, title: 'Oso', slug: 'oso', patternLinks: [] }],
+      totalPages: 1,
+      hasNextPage: false,
+    })
+  const html = renderToStaticMarkup(
+    await PatternsPage({ searchParams: Promise.resolve({ patron: '1' }) }),
+  )
+  expect(find).toHaveBeenLastCalledWith(
+    expect.objectContaining({
+      where: {
+        and: [
+          { _status: { equals: 'published' } },
+          { or: [{ 'patternLinks.url': { exists: true } }, { tags: { equals: 44 } }] },
+          { 'patternLinks.url': { exists: true } },
+        ],
+      },
+    }),
+  )
+  const doc = new DOMParser().parseFromString(html, 'text/html')
+  expect(doc.querySelector('.archive__filters a[aria-current="true"]')?.textContent).toBe(
+    'Solo con patrón disponible',
+  )
+  expect(html).toContain('Filtrando con patrón disponible')
+  expect(await generateMetadata({ searchParams: Promise.resolve({ patron: '1' }) })).toMatchObject({
+    robots: { index: false, follow: true },
+    alternates: { canonical: '/patrones-gratis/' },
+  })
 })
