@@ -1,4 +1,4 @@
-FROM postgres:18-alpine
+FROM postgres:19-alpine
 
 # Track packages from the same Alpine release as the PostgreSQL client image.
 # hadolint ignore=DL3018
