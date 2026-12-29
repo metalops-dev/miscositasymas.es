@@ -3,8 +3,8 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, expect, test, vi } from 'vitest'
 import { PatternsInfiniteArchive } from '@/components/PatternsInfiniteArchive'
 
-const initial = { id: 1, title: 'Oso', slug: 'oso' }
-const next = { id: 2, title: 'Conejo', slug: 'conejo' }
+const initial = { id: 1, title: 'Oso', slug: 'oso', publishedAt: '2025-01-01' }
+const next = { id: 2, title: 'Conejo', slug: 'conejo', publishedAt: '2025-01-01' }
 
 afterEach(() => {
   cleanup()

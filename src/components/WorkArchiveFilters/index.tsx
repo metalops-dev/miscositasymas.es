@@ -10,10 +10,12 @@ export function WorkArchiveFilters({
   categories,
   category,
   search,
+  basePath = '/portfolio',
 }: {
   categories: Category[]
   category?: Category
   search: string
+  basePath?: string
 }) {
   const [value, setValue] = useState(search)
   const href = (slug?: string, includeSearch = true) => {
@@ -22,13 +24,13 @@ export function WorkArchiveFilters({
     const query = normalizeWorkSearch(value)
     if (includeSearch && query) params.set('q', query)
     const suffix = params.toString()
-    return `/portfolio${suffix ? `?${suffix}` : ''}`
+    return `${basePath}${suffix ? `?${suffix}` : ''}`
   }
   return (
     <>
       <h2 className="archive__filter-label">Encuentra una creación</h2>
       <search>
-        <form action="/portfolio" className="archive__search">
+        <form action={basePath} className="archive__search">
           <label className="sr-only" htmlFor="work-search">
             Buscar por nombre
           </label>

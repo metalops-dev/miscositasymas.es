@@ -6,9 +6,13 @@ import { PatternEntry, type PatternWork } from '@/components/PatternEntry'
 export function PatternsInfiniteArchive({
   initialDocs,
   initialNextPage,
+  category = '',
+  search = '',
 }: {
   initialDocs: PatternWork[]
   initialNextPage: number | null
+  category?: string
+  search?: string
 }) {
   const [docs, setDocs] = useState(initialDocs)
   const [nextPage, setNextPage] = useState(initialNextPage)
@@ -23,7 +27,10 @@ export function PatternsInfiniteArchive({
     setLoading(true)
     setError(false)
     try {
-      const response = await fetch(`/api/patterns-archive?page=${nextPage}`, { cache: 'no-store' })
+      const params = new URLSearchParams({ page: String(nextPage) })
+      if (category) params.set('categoria', category)
+      if (search) params.set('q', search)
+      const response = await fetch(`/api/patterns-archive?${params}`, { cache: 'no-store' })
       if (!response.ok) throw new Error('Unable to load patterns')
       const result: { docs: PatternWork[]; nextPage: number | null } = await response.json()
       setDocs((current) => {
@@ -60,13 +67,17 @@ export function PatternsInfiniteArchive({
   return (
     <>
       {docs.length ? (
-        <div className="patterns-list">
+        <div className="work-grid">
           {docs.map((work) => (
             <PatternEntry key={work.id} work={work} />
           ))}
         </div>
       ) : (
-        <p>Todavía no hay patrones disponibles.</p>
+        <p>
+          {search || category
+            ? 'No hay creaciones con patrones que coincidan con los filtros.'
+            : 'Todavía no hay patrones disponibles.'}
+        </p>
       )}
       <div ref={sentinel} className="archive-loader" aria-live="polite">
         {loading && <span>Enhebrando más patrones…</span>}
