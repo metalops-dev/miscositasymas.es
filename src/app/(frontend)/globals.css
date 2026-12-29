@@ -546,17 +546,12 @@ button:focus-visible {
 .work-card__body :is(h2, h3) { margin: .35rem 0 .45rem; font-size: clamp(1.05rem, 2vw, 1.4rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.2; overflow-wrap: anywhere; }
 .work-card__dot { display: inline-block; width: .45rem; height: .45rem; margin-right: .4rem; border-radius: 50%; background: var(--berry); }
 
-.patterns-list { max-width: 54rem; border-top: 1px dashed var(--line); }
-.patterns-entry { display: grid; grid-template-columns: clamp(6rem, 28vw, 12rem) minmax(0, 1fr); align-items: start; gap: clamp(1rem, 3vw, 2rem); padding: 1.5rem 0; border-bottom: 1px dashed var(--line); }
-.patterns-entry__image { display: grid; aspect-ratio: 1; overflow: hidden; place-items: center; border: 2px solid color-mix(in oklch, var(--ink) 16%, transparent); border-radius: 1rem; background: var(--peach); box-shadow: 4px 4px 0 color-mix(in oklch, var(--thread) 20%, transparent); font-size: 3rem; }
-.patterns-entry__photo { width: 100%; height: 100%; object-fit: cover; }
-.patterns-entry__content { min-width: 0; }
-.patterns-entry h2 { margin: 0 0 1rem; font-size: clamp(1.25rem, 2.5vw, 1.8rem); font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
-.patterns-entry h2 a { color: inherit; text-decoration: none; }
-.patterns-entry h2 a:hover { color: var(--berry); text-decoration: underline; }
+.patterns-card:nth-child(4n + 2) .work-card__image { background: var(--mint); }
+.patterns-card:nth-child(4n + 3) .work-card__image { background: var(--peach); }
+.patterns-card:nth-child(4n) .work-card__image { background: var(--butter); }
+.patterns-card > a, .patterns-card .pattern-links a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--berry); font-weight: 700; text-decoration: underline; text-underline-offset: .2rem; overflow-wrap: anywhere; }
 .pattern-links { display: grid; gap: .65rem; margin: .5rem 0 0; padding: 0; list-style: none; }
 .pattern-links p { margin: .4rem 0 0; color: var(--muted-ink); font-size: .9rem; overflow-wrap: anywhere; }
-.patterns-entry .pattern-links a,
 .work-pattern-links .pattern-links a {
   display: inline-flex;
   min-height: 2.8rem;
@@ -571,7 +566,6 @@ button:focus-visible {
   box-shadow: 4px 4px 0 var(--line);
   overflow-wrap: anywhere;
 }
-.patterns-entry .pattern-links a:hover,
 .work-pattern-links .pattern-links a:hover { background: var(--ink); }
 .work-pattern-links { margin-top: 1.5rem; }
 .work-instagram-link { display: flex; align-items: center; gap: .5rem; width: fit-content; margin-top: 1.5rem; color: var(--berry); font-weight: 700; text-underline-offset: .2rem; }
