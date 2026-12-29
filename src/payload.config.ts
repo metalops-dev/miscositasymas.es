@@ -15,6 +15,7 @@ import { likesEndpoint } from './endpoints/likes'
 import { editorialNoteDraft } from './endpoints/editorialNoteDraft'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
+import { Products } from './collections/Products'
 import { Tags } from './collections/Tags'
 import { Users } from './collections/Users'
 import { Works } from './collections/Works'
@@ -84,6 +85,7 @@ export default buildConfig({
   collections: [
     Pages,
     Posts,
+    Products,
     Works,
     Media,
     Categories,
