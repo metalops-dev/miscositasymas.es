@@ -1,4 +1,4 @@
-FROM node:24-bookworm-slim AS build
+FROM node:26-bookworm-slim AS build
 WORKDIR /app
 RUN npm install -g pnpm@12.0.0
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
@@ -6,13 +6,13 @@ RUN pnpm install --frozen-lockfile
 COPY . .
 RUN NEXT_TELEMETRY_DISABLED=1 PAYLOAD_SECRET=build-only-placeholder pnpm build
 
-FROM node:24-bookworm-slim AS dependencies
+FROM node:26-bookworm-slim AS dependencies
 WORKDIR /app
 RUN npm install -g pnpm@12.0.0
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile --prod
 
-FROM node:24-bookworm-slim
+FROM node:26-bookworm-slim
 WORKDIR /app
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
