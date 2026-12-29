@@ -28,27 +28,17 @@ export const metadata: Metadata = {
 }
 
 export const dynamic = 'force-dynamic'
-const HIDDEN_CATEGORY_SLUGS = new Set(['sin-categoria', 'uncategorized'])
 
 export default async function HomePage() {
   const payload = await getPayload({ config: configPromise })
-  const [works, categories] = await Promise.all([
-    payload.find({
-      collection: 'works',
-      depth: 1,
-      limit: 3,
-      sort: '-publishedAt,-id',
-      select: { title: true, slug: true, heroImage: true, publishedAt: true, categories: true },
-      where: { _status: { equals: 'published' } },
-    }),
-    payload.find({
-      collection: 'categories',
-      depth: 0,
-      limit: 100,
-      sort: 'title',
-      select: { title: true, slug: true },
-    }),
-  ])
+  const works = await payload.find({
+    collection: 'works',
+    depth: 1,
+    limit: 3,
+    sort: '-publishedAt,-id',
+    select: { title: true, slug: true, heroImage: true, publishedAt: true, categories: true },
+    where: { _status: { equals: 'published' } },
+  })
 
   return (
     <main>
@@ -107,25 +97,6 @@ export default async function HomePage() {
           <Link className="text-link" href="/sobre-mi">
             Conoce más sobre mí
           </Link>
-        </div>
-      </section>
-
-      <section className="site-shell home-categories" aria-labelledby="categories">
-        <p className="home-notebook-note" aria-hidden="true">
-          Un poquito de cada cosa ♡
-        </p>
-        <h2 id="categories">Buscar por técnica</h2>
-        <div>
-          {categories.docs
-            .filter((category) => !HIDDEN_CATEGORY_SLUGS.has(category.slug))
-            .map((category) => (
-              <Link
-                key={category.id}
-                href={`/portfolio?categoria=${encodeURIComponent(category.slug)}`}
-              >
-                {category.title}
-              </Link>
-            ))}
         </div>
       </section>
     </main>

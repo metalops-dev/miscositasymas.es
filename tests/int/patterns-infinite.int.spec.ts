@@ -19,11 +19,11 @@ test('loads additional works without duplicates and stops at the final page', as
   render(
     React.createElement(PatternsInfiniteArchive, { initialDocs: [initial], initialNextPage: 2 }),
   )
-  fireEvent.click(screen.getByRole('button', { name: 'Cargar más patrones' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Ver más patrones' }))
   await screen.findByRole('heading', { name: 'Conejo' })
   expect(screen.getAllByRole('heading', { name: 'Oso' })).toHaveLength(1)
   expect(fetcher).toHaveBeenCalledWith('/api/patterns-archive?page=2', { cache: 'no-store' })
-  expect(screen.queryByRole('button', { name: 'Cargar más patrones' })).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Ver más patrones' })).toBeNull()
 })
 
 test('offers a retry after a failed request', async () => {
@@ -35,7 +35,7 @@ test('offers a retry after a failed request', async () => {
   render(
     React.createElement(PatternsInfiniteArchive, { initialDocs: [initial], initialNextPage: 2 }),
   )
-  fireEvent.click(screen.getByRole('button', { name: 'Cargar más patrones' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Ver más patrones' }))
   fireEvent.click(await screen.findByRole('button', { name: 'Reintentar' }))
   await waitFor(() => expect(screen.getByRole('heading', { name: 'Conejo' })).toBeTruthy())
   expect(fetcher).toHaveBeenCalledTimes(2)

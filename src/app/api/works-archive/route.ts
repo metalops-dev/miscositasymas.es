@@ -4,7 +4,11 @@ import { getPayload } from 'payload'
 
 import configPromise from '@payload-config'
 import { parsePage } from '@/utilities/parsePage'
-import { normalizeWorkSearch, workArchiveWhere } from '@/utilities/workArchiveSearch'
+import {
+  normalizeWorkSearch,
+  workArchiveWhere,
+  workMatchesSearch,
+} from '@/utilities/workArchiveSearch'
 
 const BATCH_SIZE = 12
 const cardSelect = {
@@ -13,6 +17,7 @@ const cardSelect = {
   heroImage: true,
   publishedAt: true,
   categories: true,
+  tags: true,
 } as const
 
 async function getBatch(categorySlug: string, page: number, search: string) {
@@ -37,7 +42,28 @@ async function getBatch(categorySlug: string, page: number, search: string) {
       sort: '-publishedAt,-id',
       where: workArchiveWhere(cachedCategoryID, search),
     })
-  if (search) return findBatch(categoryID)
+  if (search) {
+    const result = await findBatch(categoryID)
+    if (result.totalDocs !== 0) return result
+    const candidates = await payload.find({
+      collection: 'works',
+      depth: 1,
+      limit: 500,
+      page: 1,
+      select: cardSelect,
+      sort: '-publishedAt,-id',
+      where: workArchiveWhere(categoryID, ''),
+    })
+    const matched = candidates.docs.filter((work) => workMatchesSearch(work, search))
+    const start = (page - 1) * BATCH_SIZE
+    return {
+      ...result,
+      docs: matched.slice(start, start + BATCH_SIZE),
+      totalDocs: matched.length,
+      totalPages: Math.max(1, Math.ceil(matched.length / BATCH_SIZE)),
+      hasNextPage: start + BATCH_SIZE < matched.length,
+    }
+  }
 
   const getCachedBatch = unstable_cache(
     findBatch,

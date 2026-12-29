@@ -3,7 +3,20 @@
 import { useRouter } from 'next/navigation'
 import { useRef, useState } from 'react'
 
-export function RandomWorkButton() {
+type RandomWorkButtonProps = {
+  label?: string
+  loadingLabel?: string
+  errorLabel?: string
+  patternOnly?: boolean
+}
+
+export function RandomWorkButton(props: RandomWorkButtonProps) {
+  const {
+    label = 'Sorpréndeme con una creación',
+    loadingLabel = 'Buscando una cosita…',
+    errorLabel = 'No se ha podido encontrar una obra. Inténtalo de nuevo.',
+    patternOnly = false,
+  } = props
   const router = useRouter()
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(false)
@@ -15,7 +28,7 @@ export function RandomWorkButton() {
     setLoading(true)
     setError(false)
     try {
-      const response = await fetch('/api/works/random')
+      const response = await fetch(`/api/works/random${patternOnly ? '?patron=1' : ''}`)
       if (!response.ok) throw new Error('Random work request failed')
       const result: unknown = await response.json()
       if (
@@ -44,9 +57,9 @@ export function RandomWorkButton() {
         onClick={() => void visitRandomWork()}
         disabled={loading}
       >
-        {loading ? 'Buscando una cosita…' : '🎲 Sorpréndeme con una obra'}
+        {loading ? loadingLabel : label}
       </button>
-      {error && <p role="alert">No se ha podido encontrar una obra. Inténtalo de nuevo.</p>}
+      {error && <p role="alert">{errorLabel}</p>}
     </>
   )
 }

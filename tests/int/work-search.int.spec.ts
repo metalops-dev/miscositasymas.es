@@ -20,7 +20,11 @@ import WorksArchive, { generateMetadata } from '@/app/(frontend)/portfolio/page'
 import { GET } from '@/app/api/works-archive/route'
 import { WorksInfiniteArchive } from '@/components/WorksInfiniteArchive'
 import { WorkArchiveFilters } from '@/components/WorkArchiveFilters'
-import { normalizeWorkSearch } from '@/utilities/workArchiveSearch'
+import {
+  normalizeSearchText,
+  normalizeWorkSearch,
+  workMatchesSearch,
+} from '@/utilities/workArchiveSearch'
 
 afterEach(() => {
   cleanup()
@@ -98,13 +102,13 @@ test('infinite scrolling carries the search query and category', async () => {
       initialNextPage: 2,
     }),
   )
-  fireEvent.click(screen.getByRole('button', { name: 'Cargar más obras' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Ver más creaciones' }))
   await waitFor(() =>
     expect(fetch).toHaveBeenCalledWith('/api/works-archive?page=2&categoria=crochet&q=oso+azul', {
       cache: 'no-store',
     }),
   )
-  expect(await screen.findByText(/No se encontraron creaciones/)).toBeTruthy()
+  expect(await screen.findByText(/No he encontrado ninguna cosita/)).toBeTruthy()
 })
 
 test('category links retain what the visitor has typed before submitting', () => {
@@ -114,7 +118,7 @@ test('category links retain what the visitor has typed before submitting', () =>
       search: '',
     }),
   )
-  fireEvent.change(screen.getByRole('searchbox', { name: 'Buscar por nombre' }), {
+  fireEvent.change(screen.getByRole('searchbox', { name: 'Busca una creación...' }), {
     target: { value: 'oso azul' },
   })
   expect(screen.getByRole('link', { name: 'Crochet' }).getAttribute('href')).toBe(
@@ -126,4 +130,17 @@ test('normalizes and bounds user input without splitting unicode characters', ()
   expect(normalizeWorkSearch('  hola  ')).toBe('hola')
   expect(normalizeWorkSearch(' ')).toBe('')
   expect(Array.from(normalizeWorkSearch('🧶'.repeat(101)))).toHaveLength(100)
+})
+
+test('matches search accents, case and related titles without loading extra dependencies', () => {
+  expect(normalizeSearchText('  BEBÉ  ')).toBe('bebe')
+  const work = {
+    title: '❤ Manta bebé Arca de Noe ❤',
+    categories: [{ title: 'Crochet' }],
+    tags: [{ title: 'Invierno' }],
+  }
+  expect(workMatchesSearch(work, 'bebe')).toBe(true)
+  expect(workMatchesSearch(work, 'CROCHET')).toBe(true)
+  expect(workMatchesSearch(work, 'invierno')).toBe(true)
+  expect(workMatchesSearch(work, 'unicornio')).toBe(false)
 })

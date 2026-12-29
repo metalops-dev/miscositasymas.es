@@ -22,14 +22,13 @@ const documentFor = (html: string) => new DOMParser().parseFromString(html, 'tex
 
 afterEach(() => find.mockReset())
 
-test('homepage places the personal introduction between recent works and techniques', async () => {
-  find.mockResolvedValueOnce({ docs: works }).mockResolvedValueOnce({ docs: categories })
+test('homepage shows recent works followed by the personal introduction', async () => {
+  find.mockResolvedValueOnce({ docs: works })
   const doc = documentFor(renderToStaticMarkup(await HomePage()))
   const sections = [...doc.querySelectorAll('main > section')]
   expect(sections.map((section) => section.getAttribute('aria-labelledby'))).toEqual([
     'home-title',
     'home-about-title',
-    'categories',
   ])
   expect(doc.querySelector('#home-about-title')?.textContent).toBe('¡Hola! Soy Emar')
   expect(doc.querySelector('.home-about a')?.getAttribute('href')).toBe('/sobre-mi')
@@ -38,9 +37,7 @@ test('homepage places the personal introduction between recent works and techniq
   )
   expect(doc.querySelectorAll('.home-album article')).toHaveLength(3)
   expect(doc.querySelector('.home-album article h2')?.textContent).toBe('Creación 1')
-  expect(doc.querySelector('.home-categories a')?.getAttribute('href')).toBe(
-    '/portfolio?categoria=crochet',
-  )
+  expect(doc.querySelector('.home-categories')).toBeNull()
 })
 
 test('filtered portfolio retains its title, category navigation and card heading hierarchy', async () => {
@@ -60,14 +57,13 @@ test('filtered portfolio retains its title, category navigation and card heading
   expect(doc.querySelector('h1')?.textContent).toBe('Portfolio de creaciones')
   expect(doc.querySelector('.archive__header')?.textContent).toContain('Categoría: Crochet')
   expect(
-    doc.querySelector('nav[aria-label="Filtrar por categoría"] a[aria-current="page"]')
-      ?.textContent,
+    doc.querySelector('nav[aria-label="Filtrar creaciones"] a[aria-current="page"]')?.textContent,
   ).toBe('Crochet')
   expect(doc.querySelector('.work-grid article h2')?.textContent).toBe('Creación 1')
 })
 
 test('homepage expresses the playful brand in search and social previews and visible copy', async () => {
-  find.mockResolvedValueOnce({ docs: works }).mockResolvedValueOnce({ docs: categories })
+  find.mockResolvedValueOnce({ docs: works })
   const doc = documentFor(renderToStaticMarkup(await HomePage()))
   expect(doc.querySelector('.home-album__intro')?.textContent).toContain(siteConfig.description)
   expect(doc.querySelectorAll('h1')).toHaveLength(1)

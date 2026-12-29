@@ -8,6 +8,7 @@ const find = vi.fn()
 vi.mock('payload', () => ({ getPayload: async () => ({ find }) }))
 vi.mock('@payload-config', () => ({ default: {} }))
 vi.mock('next/navigation', () => ({
+  useRouter: () => ({ push: vi.fn() }),
   notFound: () => {
     throw new Error('not found')
   },
@@ -57,8 +58,8 @@ test('combines the published pattern eligibility with name and category filters'
       },
     }),
   )
-  expect(html).toContain('class="work-grid"')
-  expect(html).toContain('href="https://example.com/patron"')
+  expect(html).toContain('work-grid')
+  expect(html).toContain('Ver patrón ↗')
   expect(html).toContain('/patrones-gratis?categoria=crochet&amp;q=Oso&amp;pagina=3')
   expect(html).toContain('action="/patrones-gratis"')
   expect(await generateMetadata({ searchParams: Promise.resolve({ q: 'oso' }) })).toMatchObject({
@@ -108,12 +109,33 @@ test('infinite loading carries filters and renders links to patterns', async () 
       search: 'oso azul',
     }),
   )
-  fireEvent.click(screen.getByRole('button', { name: 'Cargar más patrones' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Ver más patrones' }))
   await waitFor(() =>
     expect(fetcher).toHaveBeenCalledWith(
       '/api/patterns-archive?page=2&categoria=crochet&q=oso+azul',
       { cache: 'no-store' },
     ),
   )
-  expect(await screen.findByRole('link', { name: 'Ver patrón en Autora' })).toBeTruthy()
+  expect(await screen.findByRole('link', { name: 'Ver patrón ↗' })).toBeTruthy()
+})
+
+test('API forwards the availability filter to the pattern query', async () => {
+  find
+    .mockResolvedValueOnce({ docs: [{ id: 44 }] })
+    .mockResolvedValueOnce({ docs: [work], totalPages: 1, hasNextPage: false })
+  const response = await GET(
+    new NextRequest('http://localhost/api/patterns-archive?page=1&patron=1'),
+  )
+  expect(response.status).toBe(200)
+  expect(find).toHaveBeenLastCalledWith(
+    expect.objectContaining({
+      where: {
+        and: [
+          { _status: { equals: 'published' } },
+          { or: [{ 'patternLinks.url': { exists: true } }, { tags: { equals: 44 } }] },
+          { 'patternLinks.url': { exists: true } },
+        ],
+      },
+    }),
+  )
 })

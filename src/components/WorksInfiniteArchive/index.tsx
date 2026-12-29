@@ -3,7 +3,8 @@
 import Link from 'next/link'
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
-import { WorkCard, type WorkCardData } from '@/components/WorkCard'
+import { CreationCard } from '@/components/CreationCard'
+import type { WorkCardData } from '@/components/WorkCard'
 
 const MAX_SAVED_LENGTH = 500_000
 const MAX_SAVED_DOCS = 240
@@ -239,16 +240,34 @@ export function WorksInfiniteArchive({
   return (
     <>
       {docs.length === 0 && !hasNextPage && (
-        <p>
-          {search
-            ? 'No se encontraron creaciones con ese nombre.'
-            : `No hay creaciones${category ? ' en esta categoría' : ' en el portfolio'} todavía.`}{' '}
-          {(category || search) && <Link href="/portfolio">Ver todas las creaciones</Link>}
-        </p>
+        <div className="archive__empty">
+          <p>
+            {search
+              ? '¡Vaya! No he encontrado ninguna cosita con ese nombre.'
+              : `No hay creaciones${category ? ' en esta categoría' : ' en el portfolio'} todavía.`}
+          </p>
+          {search && <p>Prueba con otra palabra o descubre todas las creaciones.</p>}
+          <div className="archive__empty-actions">
+            <Link href="/portfolio">Ver todas las creaciones</Link>
+            {search && (
+              <Link href={category ? `/portfolio?categoria=${category}` : '/portfolio'}>
+                Limpiar búsqueda
+              </Link>
+            )}
+          </div>
+        </div>
       )}
-      <div className="work-grid" onClickCapture={savePosition}>
+      <div
+        className={`work-grid${docs.length > 0 && docs.length < 4 ? ' work-grid--few' : ''}`}
+        onClickCapture={savePosition}
+      >
         {docs.map((work) => (
-          <WorkCard key={work.id} work={work} />
+          <CreationCard
+            key={work.id}
+            work={work}
+            className="creation-card"
+            actionLabel="Ver creación →"
+          />
         ))}
       </div>
       <div ref={sentinel} className="archive-loader" aria-live="polite">
@@ -259,7 +278,7 @@ export function WorksInfiniteArchive({
         )}
         {error && (
           <div>
-            <p>No se pudieron cargar más obras.</p>
+            <p>No se pudieron cargar más creaciones.</p>
             <button type="button" onClick={() => void loadNext()}>
               Reintentar
             </button>
@@ -267,10 +286,10 @@ export function WorksInfiniteArchive({
         )}
         {!loading && !error && hasNextPage && (
           <button type="button" onClick={() => void loadNext()}>
-            Cargar más obras
+            Ver más creaciones
           </button>
         )}
-        {!hasNextPage && docs.length > 0 && <span>Has llegado al principio del ovillo ♡</span>}
+        {!hasNextPage && docs.length > 0 && <span>Has llegado al final del ovillo ♡</span>}
       </div>
     </>
   )

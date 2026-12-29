@@ -8,7 +8,11 @@ import { RSSBanner } from '@/components/RSSBanner'
 import { WorksInfiniteArchive } from '@/components/WorksInfiniteArchive'
 import { WorkArchiveFilters } from '@/components/WorkArchiveFilters'
 import { parsePage } from '@/utilities/parsePage'
-import { normalizeWorkSearch, workArchiveWhere } from '@/utilities/workArchiveSearch'
+import {
+  normalizeWorkSearch,
+  workArchiveWhere,
+  workMatchesSearch,
+} from '@/utilities/workArchiveSearch'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 
@@ -119,15 +123,43 @@ export default async function WorksArchive({
     })
     category = result.docs[0]
   }
-  const works = await payload.find({
+  const select = {
+    title: true,
+    slug: true,
+    heroImage: true,
+    publishedAt: true,
+    categories: true,
+    tags: true,
+  } as const
+  let works = await payload.find({
     collection: 'works',
     depth: 1,
     limit: PAGE_SIZE,
     page,
     sort: '-publishedAt,-id',
-    select: { title: true, slug: true, heroImage: true, publishedAt: true, categories: true },
+    select,
     where: workArchiveWhere(category?.id, search),
   })
+  if (search && works.totalDocs === 0) {
+    const candidates = await payload.find({
+      collection: 'works',
+      depth: 1,
+      limit: 500,
+      page: 1,
+      sort: '-publishedAt,-id',
+      select,
+      where: workArchiveWhere(category?.id, ''),
+    })
+    const matched = candidates.docs.filter((work) => workMatchesSearch(work, search))
+    const start = (page - 1) * PAGE_SIZE
+    works = {
+      ...works,
+      docs: matched.slice(start, start + PAGE_SIZE),
+      totalDocs: matched.length,
+      totalPages: Math.max(1, Math.ceil(matched.length / PAGE_SIZE)),
+      hasNextPage: start + PAGE_SIZE < matched.length,
+    }
+  }
   if (page > 1 && page > works.totalPages) notFound()
 
   const archiveHref = (categorySlug?: string, target = 1, queryText = search) => {
@@ -143,11 +175,15 @@ export default async function WorksArchive({
     <main className="archive site-shell">
       <header className="archive__header">
         <h1>Portfolio de creaciones</h1>
-        {category && <p>Categoría: {category.title}</p>}
         <p>
-          {works.totalDocs} {works.totalDocs === 1 ? 'creación' : 'creaciones'}
-          {search ? ` para «${search}»` : ''}, {works.totalDocs === 1 ? 'ordenada' : 'ordenadas'} de
-          la más reciente a la primera.
+          Mi pequeño álbum de creaciones, recuerdos y muchas horas entre ovillos. Cada puntada tiene
+          su historia ♡
+        </p>
+        <p className="archive__meta">
+          {works.totalDocs ?? works.docs.length}{' '}
+          {(works.totalDocs ?? works.docs.length) === 1 ? 'creación' : 'creaciones'}
+          {search ? ` para «${search}»` : ''}
+          {category ? ` · Categoría: ${category.title}` : ''}
         </p>
       </header>
       <div className="archive__filters">
@@ -168,6 +204,10 @@ export default async function WorksArchive({
         initialHasNextPage={works.hasNextPage}
         initialNextPage={works.hasNextPage ? page + 1 : null}
       />
+      <aside className="archive__crosslink">
+        <p>¿Te gustaría hacer algo parecido?</p>
+        <Link href="/patrones-gratis">Descubre los patrones gratis →</Link>
+      </aside>
       {(page > 1 || works.hasNextPage) && (
         <nav aria-label="Páginas del portfolio">
           {page > 1 && <Link href={archiveHref(category?.slug, page - 1)}>Página anterior</Link>}{' '}

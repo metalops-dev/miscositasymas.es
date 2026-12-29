@@ -11,28 +11,37 @@ export function WorkArchiveFilters({
   category,
   search,
   basePath = '/portfolio',
+  heading = '¿Qué te apetece descubrir?',
+  placeholder = 'Busca una creación...',
+  patternOnly = false,
+  showPatternFilter = false,
 }: {
   categories: Category[]
   category?: Category
   search: string
   basePath?: string
+  heading?: string
+  placeholder?: string
+  patternOnly?: boolean
+  showPatternFilter?: boolean
 }) {
   const [value, setValue] = useState(search)
-  const href = (slug?: string, includeSearch = true) => {
+  const href = (slug?: string, includeSearch = true, pattern = patternOnly) => {
     const params = new URLSearchParams()
     if (slug) params.set('categoria', slug)
     const query = normalizeWorkSearch(value)
     if (includeSearch && query) params.set('q', query)
+    if (pattern) params.set('patron', '1')
     const suffix = params.toString()
     return `${basePath}${suffix ? `?${suffix}` : ''}`
   }
   return (
     <>
-      <h2 className="archive__filter-label">Encuentra una creación</h2>
+      <h2 className="archive__filter-label">{heading}</h2>
       <search>
         <form action={basePath} className="archive__search">
           <label className="sr-only" htmlFor="work-search">
-            Buscar por nombre
+            {placeholder}
           </label>
           <div className="archive__search-controls">
             {category && <input type="hidden" name="categoria" value={category.slug} />}
@@ -43,7 +52,7 @@ export function WorkArchiveFilters({
               value={value}
               onChange={(event) => setValue(event.target.value)}
               maxLength={100}
-              placeholder="Buscar por nombre"
+              placeholder={placeholder}
             />
             <button type="submit" className="button-link">
               Buscar
@@ -52,16 +61,17 @@ export function WorkArchiveFilters({
           </div>
         </form>
       </search>
-      {(category || search) && (
+      {(category || search || patternOnly) && (
         <div className="archive__active-filters" aria-live="polite">
           <span>
             Filtrando{category ? ` por ${category.title}` : ''}
             {search ? ` con «${search}»` : ''}
+            {patternOnly ? ' con patrón disponible' : ''}
           </span>
-          <Link href="/portfolio">Limpiar filtros</Link>
+          <Link href={basePath}>Limpiar filtros</Link>
         </div>
       )}
-      <nav aria-label="Filtrar por categoría" className="category-list">
+      <nav aria-label="Filtrar creaciones" className="category-list">
         <Link aria-current={!category ? 'page' : undefined} href={href()}>
           Todo
         </Link>
@@ -74,6 +84,14 @@ export function WorkArchiveFilters({
             {item.title}
           </Link>
         ))}
+        {showPatternFilter && (
+          <Link
+            aria-current={patternOnly ? 'true' : undefined}
+            href={href(category?.slug, true, !patternOnly)}
+          >
+            Solo con patrón disponible
+          </Link>
+        )}
       </nav>
     </>
   )
