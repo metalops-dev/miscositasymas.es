@@ -845,10 +845,10 @@ button:focus-visible {
 .site-footer__links { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1rem; }
 .site-footer__links a { color: var(--muted-ink); font-size: .85rem; font-weight: 600; text-underline-offset: .25rem; }
 .site-footer__links a:hover { color: var(--berry); }
-.site-footer__social { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem; }
-.site-footer__social span { margin-right: .5rem; color: var(--muted-ink); font-size: .9rem; font-weight: 600; }
-.site-footer__social a { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; color: var(--ink); }
-.site-footer__social a:hover { color: var(--berry); }
+.social-links { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem; }
+.social-links span { margin-right: .5rem; color: var(--muted-ink); font-size: .9rem; font-weight: 600; }
+.social-links a { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; color: var(--ink); }
+.social-links a:hover { color: var(--berry); }
 .back-to-top { position: fixed; z-index: 30; right: max(1.25rem, env(safe-area-inset-right)); bottom: max(1.25rem, env(safe-area-inset-bottom)); display: grid; width: 3.5rem; height: 3.5rem; place-items: center; border: 2px solid var(--ink); border-radius: 50% 48% 52% 45%; background: var(--peach); color: var(--ink); font-size: 1.5rem; font-weight: 700; box-shadow: 4px 4px 0 var(--berry); cursor: pointer; transform: rotate(-8deg); }
 .back-to-top i { position: absolute; right: -.45rem; bottom: -.25rem; width: .8rem; height: .8rem; border-right: 2px solid var(--berry); border-bottom: 2px solid var(--berry); border-radius: 0 0 80% 0; transform: rotate(-15deg); }
 @keyframes tiny-bounce { 50% { transform: rotate(-8deg) translateY(-5px); } }

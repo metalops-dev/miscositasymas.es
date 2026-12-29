@@ -100,6 +100,9 @@
 .personal-card .button-link {
   gap: 0.75rem;
 }
+.personal-card .social-links {
+  margin-top: 1.25rem;
+}
 .personal-card .button-link:focus-visible {
   outline: 3px solid var(--berry);
   outline-offset: 4px;
