@@ -6,7 +6,7 @@ import { RecommendationsCatalog } from '@/components/RecommendationsCatalog'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 import { recommendationUrl, type RecommendationCategory } from '@/utilities/recommendations'
 
-const title = 'Cositas que uso y recomiendo'
+const title = 'Recomendaciones para crochet y amigurumi'
 const description =
   'Una selección de materiales, herramientas y libros para acompañar tus proyectos de crochet, amigurumi y manualidades.'
 

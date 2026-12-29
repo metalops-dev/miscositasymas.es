@@ -1,6 +1,21 @@
 import { canonicalURL, siteConfig } from './siteConfig'
 import { seoExcerpt } from './seoExcerpt'
 
+export const creatorSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': canonicalURL('/sobre-mi/#person'),
+  name: 'Emar',
+  url: canonicalURL('/sobre-mi/'),
+  image: canonicalURL('/images/emar-crochet.webp'),
+  sameAs: [
+    'https://www.instagram.com/miscositasymas/',
+    'https://es.pinterest.com/MisCositasYmas/',
+    'https://www.facebook.com/Miscositasymas',
+    'https://x.com/Miscositasymas',
+  ],
+}
+
 export const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -10,14 +25,20 @@ export const websiteSchema = {
   alternateName: siteConfig.displayName,
   description: siteConfig.description,
   inLanguage: siteConfig.language,
+  publisher: { '@id': creatorSchema['@id'] },
 }
 
-export const creatorSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  '@id': canonicalURL('/sobre-mi/#person'),
-  name: 'Emar',
-  url: canonicalURL('/sobre-mi/'),
+export function breadcrumbSchema(items: { name: string; path: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: canonicalURL(item.path),
+    })),
+  }
 }
 
 export function contentSchema(
@@ -65,7 +86,14 @@ export function contentSchema(
     ...(type === 'CreativeWork'
       ? { creator: { '@type': 'Person', '@id': creatorSchema['@id'], name: creatorSchema.name } }
       : {}),
-    ...(type === 'BlogPosting' && authors?.length ? { author: authors } : {}),
+    ...(type === 'BlogPosting'
+      ? {
+          author: authors?.length
+            ? authors
+            : [{ '@type': 'Person', '@id': creatorSchema['@id'], name: creatorSchema.name }],
+          publisher: { '@id': creatorSchema['@id'] },
+        }
+      : {}),
     isPartOf: { '@id': websiteSchema['@id'] },
     mainEntityOfPage: url,
   }

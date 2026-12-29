@@ -848,6 +848,9 @@ button:focus-visible {
 .site-footer { margin-top: auto; border-top: 1px solid var(--line); }
 .site-footer p { margin: 0; color: var(--muted-ink); font-size: .9rem; }
 .site-footer__inner { flex-wrap: wrap; padding-block: 1rem; }
+.site-footer__links { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1rem; }
+.site-footer__links a { color: var(--muted-ink); font-size: .85rem; font-weight: 600; text-underline-offset: .25rem; }
+.site-footer__links a:hover { color: var(--berry); }
 .site-footer__social { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem; }
 .site-footer__social span { margin-right: .5rem; color: var(--muted-ink); font-size: .9rem; font-weight: 600; }
 .site-footer__social a { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; color: var(--ink); }

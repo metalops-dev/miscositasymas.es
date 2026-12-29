@@ -11,7 +11,7 @@ import RichText from '@/components/RichText'
 
 import { PostHero } from '@/heros/PostHero'
 import { JsonLd } from '@/components/JsonLd'
-import { contentSchema } from '@/utilities/structuredData'
+import { breadcrumbSchema, contentSchema } from '@/utilities/structuredData'
 import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
@@ -62,9 +62,18 @@ export default async function Post({ params: paramsPromise }: Args) {
   return (
     <main>
       {!draft && (
-        <JsonLd
-          data={contentSchema('BlogPosting', post, `/posts/${encodeURIComponent(decodedSlug)}/`)}
-        />
+        <>
+          <JsonLd
+            data={contentSchema('BlogPosting', post, `/posts/${encodeURIComponent(decodedSlug)}/`)}
+          />
+          <JsonLd
+            data={breadcrumbSchema([
+              { name: 'Inicio', path: '/' },
+              { name: 'Blog', path: '/blog/' },
+              { name: post.title, path: `/posts/${encodeURIComponent(decodedSlug)}/` },
+            ])}
+          />
+        </>
       )}
       <article className="post-page site-shell">
         <PageClient />

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { canonicalURL, normalizeSeoTitle } from '@/utilities/siteConfig'
-import { contentSchema, websiteSchema } from '@/utilities/structuredData'
+import { breadcrumbSchema, contentSchema, websiteSchema } from '@/utilities/structuredData'
 import { seoExcerpt } from '@/utilities/seoExcerpt'
 
 describe('SEO foundations', () => {
@@ -19,6 +19,21 @@ describe('SEO foundations', () => {
       seoExcerpt({ root: { children: [{ type: 'text', text: 'Un conejo hecho a mano.' }] } }),
     ).toBe('Un conejo hecho a mano.')
     expect(seoExcerpt({ root: { children: [] } })).toBeUndefined()
+  })
+
+  it('describes navigation breadcrumbs with absolute URLs', () => {
+    expect(
+      breadcrumbSchema([
+        { name: 'Inicio', path: '/' },
+        { name: 'Portfolio', path: '/portfolio/' },
+      ]),
+    ).toMatchObject({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { position: 1, name: 'Inicio', item: 'https://miscositasymas.es/' },
+        { position: 2, name: 'Portfolio', item: 'https://miscositasymas.es/portfolio/' },
+      ],
+    })
   })
 
   it('uses authentic creation images without commercial markup', () => {

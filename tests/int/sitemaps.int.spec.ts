@@ -35,6 +35,7 @@ describe('sitemaps', () => {
       { loc: 'https://miscositasymas.es/' },
       { loc: 'https://miscositasymas.es/portfolio/' },
       { loc: 'https://miscositasymas.es/patrones-gratis/' },
+      { loc: 'https://miscositasymas.es/recomendaciones/' },
       { loc: 'https://miscositasymas.es/blog/' },
       { loc: 'https://miscositasymas.es/contacto/' },
       { loc: 'https://miscositasymas.es/sobre-mi/' },
