@@ -16,11 +16,15 @@ on:
 
 permissions:
   contents: read
-  packages: write
+
+concurrency:
+  group: backup-image-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   backup-image:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     services:
       postgres:
         image: postgres:18-alpine
@@ -36,18 +40,12 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Test backup failure handling
         run: python3 scripts/site-backup/test_backup.py
-      - uses: docker/setup-buildx-action@v4
-      - uses: docker/login-action@v4
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
       - name: Build backup image
-        uses: docker/build-push-action@v7
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
         with:
           context: .
           file: scripts/site-backup/Dockerfile
@@ -58,13 +56,18 @@ jobs:
             ghcr.io/${{ github.repository }}-backup:${{ github.sha }}
       - name: Exercise backup and restore
         run: |
-          set -eu
+          set -euo pipefail
           root="$(mktemp -d)"
           trap 'docker rm -f backup-scheduler-test >/dev/null 2>&1 || true; sudo rm -rf "$root"' EXIT
           mkdir "$root/media" "$root/repository" "$root/restore"
           echo example > "$root/media/example.txt"
           echo test-key > "$root/password"
           image="ghcr.io/${{ github.repository }}-backup:${{ github.sha }}"
+          docker run --rm -i --network host -e PGPASSWORD=test-password --entrypoint psql "$image" \
+            -h 127.0.0.1 -U postgres -d miscositasymas -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE TABLE backup_restore_test (id integer PRIMARY KEY, content text NOT NULL);
+          INSERT INTO backup_restore_test VALUES (42, 'synthetic backup record');
+          SQL
           docker run --rm -v "$root/repository:/repository" -v "$root/password:/password:ro" \
             -e RESTIC_REPOSITORY=/repository -e RESTIC_PASSWORD_FILE=/password \
             --entrypoint restic "$image" init
@@ -79,6 +82,7 @@ jobs:
               complete=true
               break
             fi
+            echo "Waiting for backup (attempt $i/60)"
             sleep 2
           done
           docker logs backup-scheduler-test
@@ -88,8 +92,58 @@ jobs:
             -e RESTIC_PASSWORD_FILE=/password --entrypoint restic "$image" restore latest --target /restore
           sudo test -s "$root/restore/tmp/miscositasymas-backup/database.dump"
           cmp "$root/media/example.txt" "$root/restore/media/example.txt"
-      - name: Publish tested backup image
+          docker run --rm --network host -e PGPASSWORD=test-password --entrypoint psql "$image" \
+            -h 127.0.0.1 -U postgres -d postgres -v ON_ERROR_STOP=1 -c 'CREATE DATABASE backup_restore_test'
+          sudo cat "$root/restore/tmp/miscositasymas-backup/database.dump" | \
+            docker run --rm -i --network host -e PGPASSWORD=test-password --entrypoint pg_restore "$image" \
+              -h 127.0.0.1 -U postgres -d backup_restore_test --no-owner --exit-on-error
+          docker run --rm -i --network host -e PGPASSWORD=test-password --entrypoint psql "$image" \
+            -h 127.0.0.1 -U postgres -d backup_restore_test -v ON_ERROR_STOP=1 <<'SQL'
+          DO $$
+          BEGIN
+            IF (SELECT count(*) FROM backup_restore_test) <> 1 OR NOT EXISTS (
+              SELECT 1 FROM backup_restore_test WHERE id = 42 AND content = 'synthetic backup record'
+            ) THEN
+              RAISE EXCEPTION 'Restored data does not match the seeded record';
+            END IF;
+          END $$;
+          SQL
+      - name: Save tested image
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: docker save "ghcr.io/${{ github.repository }}-backup:${{ github.sha }}" -o /tmp/backup-image.tar
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: backup-image
+          path: /tmp/backup-image.tar
+          retention-days: 1
+
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: backup-image
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: backup-image
+          path: /tmp
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish tested backup image
+        env:
+          REPOSITORY: ${{ github.repository }}
+          SHA: ${{ github.sha }}
         run: |
-          docker push ghcr.io/${{ github.repository }}-backup:${{ github.sha }}
-          docker push ghcr.io/${{ github.repository }}-backup:latest
+          set -euo pipefail
+          docker load -i /tmp/backup-image.tar
+          image="ghcr.io/$REPOSITORY-backup"
+          docker push "$image:$SHA"
+          docker tag "$image:$SHA" "$image:latest"
+          docker push "$image:latest"

@@ -67,7 +67,6 @@ test('filtered portfolio retains its title, category navigation and card heading
   expect(doc.querySelector('.work-grid article h2')?.textContent).toBe('Creación 1')
 })
 
-
 test('homepage expresses the playful brand in search and social previews and visible copy', async () => {
   find.mockResolvedValueOnce({ docs: works }).mockResolvedValueOnce({ docs: categories })
   const doc = documentFor(renderToStaticMarkup(await HomePage()))
