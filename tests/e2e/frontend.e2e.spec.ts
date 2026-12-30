@@ -50,3 +50,20 @@ test('redirects the old archive URL to the portfolio and preserves filters', asy
     }),
   ).toHaveAttribute('href', '/portfolio/')
 })
+
+test('keeps the homepage layout independent of viewport height', async ({ page }) => {
+  const measure = async (height: number) => {
+    await page.setViewportSize({ width: 1280, height })
+    await page.goto('http://localhost:3000/')
+    return page.evaluate(() => {
+      const album = document.querySelector('.home-album')!
+      const h1 = document.querySelector('#home-title')!
+      return {
+        width: album.getBoundingClientRect().width,
+        fontSize: getComputedStyle(h1).fontSize,
+      }
+    })
+  }
+
+  expect(await measure(720)).toEqual(await measure(1024))
+})
