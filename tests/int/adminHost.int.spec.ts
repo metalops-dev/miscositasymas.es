@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { normalizeHostname, shouldBlockAdminRequest } from '@/utilities/adminHost'
+import {
+  isAdminHostRequest,
+  normalizeHostname,
+  shouldBlockAdminRequest,
+} from '@/utilities/adminHost'
 
 const ADMIN_HOST = 'admin.test.adrianvillanueva.com'
 const PUBLIC_HOST = 'test.adrianvillanueva.com'
@@ -115,5 +119,14 @@ describe('shouldBlockAdminRequest', () => {
         isProduction: true,
       }),
     ).toBe(false)
+  })
+})
+
+describe('isAdminHostRequest', () => {
+  it('matches only the configured admin host', () => {
+    expect(isAdminHostRequest({ hostname: ADMIN_HOST, adminHost: ADMIN_HOST })).toBe(true)
+    expect(isAdminHostRequest({ hostname: PUBLIC_HOST, adminHost: ADMIN_HOST })).toBe(false)
+    expect(isAdminHostRequest({ hostname: ADMIN_HOST, adminHost: '' })).toBe(false)
+    expect(isAdminHostRequest({ hostname: '', adminHost: ADMIN_HOST })).toBe(false)
   })
 })

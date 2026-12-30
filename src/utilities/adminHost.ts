@@ -28,6 +28,18 @@ export const normalizeHostname = (host: string | null | undefined): string => {
 export const isAdminPath = (pathname: string): boolean =>
   pathname === '/admin' || pathname.startsWith('/admin/')
 
+export const isAdminHostRequest = ({
+  hostname,
+  adminHost = process.env.ADMIN_HOST,
+}: {
+  hostname: string | null | undefined
+  adminHost?: string
+}): boolean => {
+  const host = normalizeHostname(hostname)
+  const normalizedAdminHost = normalizeHostname(adminHost)
+  return Boolean(host && normalizedAdminHost && host === normalizedAdminHost)
+}
+
 export const isPublicApiPath = (pathname: string): boolean =>
   PUBLIC_API_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`))
 
@@ -47,8 +59,7 @@ export const shouldBlockAdminRequest = ({
   // Local development, loopback requests (tests, internal jobs) and non-production runs keep /admin.
   if (!isProduction || LOCAL_HOSTNAMES.has(host)) return false
 
-  const normalizedAdminHost = normalizeHostname(adminHost)
-  if (normalizedAdminHost && host === normalizedAdminHost) return false
+  if (isAdminHostRequest({ hostname: host, adminHost })) return false
 
   if (isAdminPath(pathname)) return true
 
