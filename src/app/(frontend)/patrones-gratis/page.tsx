@@ -5,6 +5,7 @@ import configPromise from '@payload-config'
 
 import { FlowerSprig } from '@/components/FlowerSprig'
 import { PatternsInfiniteArchive } from '@/components/PatternsInfiniteArchive'
+import { PostItNote } from '@/components/PostItNote'
 import { RandomWorkButton } from '@/components/RandomWorkButton'
 import { WorkArchiveFilters } from '@/components/WorkArchiveFilters'
 import { getPatternWorks } from '@/utilities/getPatternWorks'
@@ -92,15 +93,18 @@ export default async function PatternsPage({ searchParams }: { searchParams: Pro
     <main className="archive site-shell">
       <header className="archive__header">
         <h1>Patrones gratis</h1>
-        <p>
-          Un rinconcito lleno de ideas para dar vida a tus propias cositas. Encuentra tu próximo
-          proyecto y ¡manos al ovillo!
-        </p>
-        <p className="archive__meta">
-          {works.totalDocs ?? works.docs.length}{' '}
-          {(works.totalDocs ?? works.docs.length) === 1 ? 'creación' : 'creaciones'} con patrón
-          {category ? ` · Categoría: ${category.title}` : ''}
-        </p>
+        <PostItNote className="archive__note">
+          <p className="post-it-note__caption">para tejer a tu ritmo</p>
+          <p className="post-it-note__text">
+            Un rinconcito lleno de ideas para dar vida a tus propias cositas. Encuentra tu próximo
+            proyecto y ¡manos al ovillo!
+          </p>
+          <p className="archive__meta">
+            {works.totalDocs ?? works.docs.length}{' '}
+            {(works.totalDocs ?? works.docs.length) === 1 ? 'creación' : 'creaciones'} con patrón
+            {category ? ` · Categoría: ${category.title}` : ''}
+          </p>
+        </PostItNote>
       </header>
       <div className="archive__filters">
         <WorkArchiveFilters

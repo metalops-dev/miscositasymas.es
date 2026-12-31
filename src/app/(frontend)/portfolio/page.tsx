@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { FlowerSprig } from '@/components/FlowerSprig'
+import { PostItNote } from '@/components/PostItNote'
 import { RandomWorkButton } from '@/components/RandomWorkButton'
 import { RSSBanner } from '@/components/RSSBanner'
 import { WorksInfiniteArchive } from '@/components/WorksInfiniteArchive'
@@ -175,16 +176,19 @@ export default async function WorksArchive({
     <main className="archive site-shell">
       <header className="archive__header">
         <h1>Portfolio de creaciones</h1>
-        <p>
-          Mi pequeño álbum de creaciones, recuerdos y muchas horas entre ovillos. Cada puntada tiene
-          su historia ♡
-        </p>
-        <p className="archive__meta">
-          {works.totalDocs ?? works.docs.length}{' '}
-          {(works.totalDocs ?? works.docs.length) === 1 ? 'creación' : 'creaciones'}
-          {search ? ` para «${search}»` : ''}
-          {category ? ` · Categoría: ${category.title}` : ''}
-        </p>
+        <PostItNote className="archive__note">
+          <p className="post-it-note__caption">guardado con cariño</p>
+          <p className="post-it-note__text">
+            Mi pequeño álbum de creaciones, recuerdos y muchas horas entre ovillos. Cada puntada
+            tiene su historia ♡
+          </p>
+          <p className="archive__meta">
+            {works.totalDocs ?? works.docs.length}{' '}
+            {(works.totalDocs ?? works.docs.length) === 1 ? 'creación' : 'creaciones'}
+            {search ? ` para «${search}»` : ''}
+            {category ? ` · Categoría: ${category.title}` : ''}
+          </p>
+        </PostItNote>
       </header>
       <div className="archive__filters">
         <WorkArchiveFilters

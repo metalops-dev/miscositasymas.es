@@ -635,6 +635,8 @@ button:focus-visible {
 .archive__header { padding-block: clamp(1.75rem, 3.5vw, 2.75rem) 1.25rem; }
 .archive__header h1 { max-width: none; margin: .35rem 0 .75rem; font-size: clamp(2.35rem, 5vw, 4.4rem); line-height: 1.02; }
 .archive__header > p:not(.eyebrow) { max-width: 46rem; }
+.archive__note { max-width: min(100%, 27rem); margin-top: .9rem; }
+.archive__note .archive__meta { margin: .6rem 0 0; color: var(--thread); font-family: cursive; font-size: 1rem; }
 .archive__meta { margin: 0; color: var(--muted-ink); font-size: .88rem; }
 .archive__filters {
   position: relative;
@@ -802,11 +804,11 @@ button:focus-visible {
 .recommendations-hero__note { margin: 0 0 1rem; color: var(--thread); font-family: cursive; font-size: clamp(1.15rem, 2vw, 1.5rem); transform: rotate(-2deg); transform-origin: left; }
 .recommendations-hero h1 { max-width: 12ch; margin: 0 0 1.25rem; font-size: clamp(3rem, 7vw, 6rem); font-weight: 700; letter-spacing: -.055em; line-height: 1.02; text-wrap: balance; }
 .recommendations-hero__intro { max-width: 38rem; margin: 0; color: var(--muted-ink); font-size: 1.12rem; line-height: 1.65; }
-.recommendations-hero__aside { position: relative; margin: 0; padding: 1.5rem 1.35rem 4rem; border-radius: .3rem; background: linear-gradient(180deg, color-mix(in oklch, var(--butter) 80%, white) 0%, var(--butter) 55%); color: var(--muted-ink); box-shadow: 2px 5px 12px oklch(27% .048 348 / .16), 0 1px 0 color-mix(in oklch, var(--line) 60%, transparent); line-height: 1.55; transform: rotate(-1.5deg); }
-.recommendations-hero__aside::before { content: ''; position: absolute; top: -.65rem; left: 2rem; width: 4rem; height: 1.15rem; background: color-mix(in oklch, var(--lilac) 85%, transparent); transform: rotate(-4deg); }
-.recommendations-hero__aside-note { margin: 0 0 .35rem; color: var(--thread); font-family: cursive; font-size: 1.2rem; line-height: 1.2; transform: rotate(-2deg); transform-origin: left; }
-.recommendations-hero__aside > p:not(.recommendations-hero__aside-note) { margin: 0; font-family: cursive; font-size: 1.12rem; line-height: 1.45; }
-.recommendations-hero__aside-hearts { position: absolute; right: .3rem; bottom: -.3rem; width: 5.25rem; height: auto; color: var(--thread); }
+.post-it-note { position: relative; margin: 0; padding: 1.5rem 1.35rem 4rem; border-radius: .3rem; background: linear-gradient(180deg, color-mix(in oklch, var(--butter) 80%, white) 0%, var(--butter) 55%); color: var(--muted-ink); box-shadow: 2px 5px 12px oklch(27% .048 348 / .16), 0 1px 0 color-mix(in oklch, var(--line) 60%, transparent); line-height: 1.55; transform: rotate(-1.5deg); }
+.post-it-note::before { content: ''; position: absolute; top: -.65rem; left: 2rem; width: 4rem; height: 1.15rem; background: color-mix(in oklch, var(--lilac) 85%, transparent); transform: rotate(-4deg); }
+.post-it-note__caption { margin: 0 0 .35rem; color: var(--thread); font-family: cursive; font-size: 1.2rem; line-height: 1.2; transform: rotate(-2deg); transform-origin: left; }
+.post-it-note__text { margin: 0; font-family: cursive; font-size: 1.12rem; line-height: 1.45; }
+.post-it-note__doodle { position: absolute; right: .3rem; bottom: -.3rem; width: 5.25rem; height: auto; color: var(--thread); }
 .recommendations-catalog { position: relative; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: .5rem 2rem .5rem 2rem; background: repeating-linear-gradient(to bottom, transparent 0 2.4rem, color-mix(in oklch, var(--thread) 8%, transparent) 2.4rem 2.45rem), var(--peach); box-shadow: 4px 5px 0 color-mix(in oklch, var(--thread) 15%, transparent); }
 .recommendations-catalog__heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1rem; }
 .recommendations-catalog__heading h2 { margin: 0; font-size: clamp(1.75rem, 3.5vw, 2.6rem); font-weight: 700; letter-spacing: -.045em; }
