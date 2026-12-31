@@ -2,30 +2,35 @@
 name: Mis Cositas y Más
 description: Amigurumis, crochet, manualidades y más.
 colors:
-  paper: 'oklch(98% 0.018 20)'
-  ink: 'oklch(26% 0.055 350)'
-  muted-ink: 'oklch(43% 0.055 350)'
-  peach: 'oklch(91% 0.055 12)'
-  lilac: 'oklch(88% 0.07 338)'
-  mint: 'oklch(92% 0.045 350)'
-  butter: 'oklch(96% 0.026 15)'
-  berry: 'oklch(48% 0.17 5)'
-  thread: 'oklch(49% 0.13 350)'
-  line: 'oklch(80% 0.048 12)'
+  blush: '#fff4f3'
+  rose: '#f6d6dc'
+  linen: '#f3e4ce'
+  berry: '#a21d50'
+  ink: '#381b29'
+  muted-ink: '#65443e'
+  sage: '#78884a'
+  paper: '#fffaf7'
 typography:
   display:
-    fontFamily: 'Geist Sans, sans-serif'
-    fontSize: 'clamp(2.75rem, 7vw, 6rem)'
-    fontWeight: 700
-    lineHeight: 1.02
-    letterSpacing: '-0.055em'
+    fontFamily: 'Nunito, sans-serif'
+    fontSize: 'clamp(1.875rem, 1.25rem + 2vw, 3.25rem)'
+    fontWeight: 800
+    lineHeight: 1.08
+    letterSpacing: '-0.02em'
+  hero:
+    fontFamily: 'Kalam, cursive'
+    fontWeight: 400
+    lineHeight: 1.08
+  hand:
+    fontFamily: 'Kalam, cursive'
+    fontWeight: 400
   body:
-    fontFamily: 'Geist Sans, sans-serif'
+    fontFamily: 'Inter, sans-serif'
   label:
-    fontFamily: 'Geist Sans, sans-serif'
-    fontSize: '0.72rem'
+    fontFamily: 'Nunito, sans-serif'
+    fontSize: '0.75rem'
     fontWeight: 700
-    letterSpacing: '0.1em'
+    letterSpacing: '0.08em'
 rounded:
   pill: '999px'
   gallery: '1rem'

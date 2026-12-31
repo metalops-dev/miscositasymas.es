@@ -29,6 +29,9 @@ test('offers the portfolio when there are no published posts', async () => {
   expect(find).toHaveBeenCalledWith(
     expect.objectContaining({ where: { _status: { equals: 'published' } }, page: 1 }),
   )
+  expect(document.querySelector('.blog-empty__illustration')?.getAttribute('src')).toBe(
+    '/images/blog-empty-notebook.webp',
+  )
   expect(screen.queryByRole('navigation', { name: 'Paginación del blog' })).toBeNull()
 })
 
@@ -49,6 +52,7 @@ test('shows a post title and optional description', async () => {
     '/posts/una-tarde',
   )
   expect(screen.getByText('Una historia de ovillos.')).toBeTruthy()
+  expect(document.querySelector('.blog-empty')).toBeNull()
 })
 
 test('renders only populated image covers and requests them without exposing drafts', async () => {

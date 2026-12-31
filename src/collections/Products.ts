@@ -2,7 +2,6 @@ import type { CollectionConfig } from 'payload'
 
 import { anyone } from '../access/anyone'
 import { authenticated } from '../access/authenticated'
-import { recommendationCategories } from '@/utilities/recommendations'
 
 export const Products: CollectionConfig = {
   slug: 'products',
@@ -37,10 +36,9 @@ export const Products: CollectionConfig = {
     {
       name: 'category',
       label: 'Categoría',
-      type: 'select',
+      type: 'relationship',
+      relationTo: 'product-categories',
       required: true,
-      defaultValue: recommendationCategories[0],
-      options: recommendationCategories.map((category) => ({ label: category, value: category })),
     },
     {
       name: 'description',

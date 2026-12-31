@@ -23,7 +23,6 @@ vi.mock('next/navigation', () => ({
     throw new Error(`redirect:${path}`)
   },
 }))
-vi.mock('next/font/google', () => ({ Nunito: () => ({ className: 'nunito' }) }))
 vi.mock('@/components/LivePreviewListener', () => ({
   LivePreviewListener: () => React.createElement('span', null, 'Vista previa activa'),
 }))

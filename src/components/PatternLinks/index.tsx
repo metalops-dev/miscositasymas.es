@@ -1,4 +1,5 @@
 import type { Work } from '@/payload-types'
+import { ArrowUpRight, User } from 'lucide-react'
 
 type Links = NonNullable<Work['patternLinks']>
 
@@ -19,6 +20,9 @@ export function PatternLinks({ links, compact = false }: { links: Links; compact
     <ul className="pattern-links">
       {links.map((link, index) => (
         <li key={link.id ?? index}>
+          {compact && link.description && (
+            <p className="pattern-links__title">{link.description}</p>
+          )}
           <a
             className="text-link"
             href={link.url}
@@ -30,14 +34,23 @@ export function PatternLinks({ links, compact = false }: { links: Links; compact
                 : undefined
             }
           >
-            {compact
-              ? 'Ver patrón gratis'
-              : link.source
-                ? `Ver patrón en ${link.source}`
-                : 'Ver patrón'}
+            {compact ? (
+              <>
+                Ver patrón gratis <ArrowUpRight aria-hidden="true" size={16} />
+              </>
+            ) : link.source ? (
+              `Ver patrón en ${link.source}`
+            ) : (
+              'Ver patrón'
+            )}
           </a>
-          {compact && link.source && <span>Patrón de {link.source}</span>}
-          {link.description && <p>{link.description}</p>}
+          {compact && link.source && (
+            <span className="pattern-links__source">
+              <User aria-hidden="true" size={15} />
+              Patrón de {link.source}
+            </span>
+          )}
+          {!compact && link.description && <p>{link.description}</p>}
         </li>
       ))}
     </ul>

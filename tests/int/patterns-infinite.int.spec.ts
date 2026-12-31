@@ -19,8 +19,10 @@ test('loads additional works without duplicates and stops at the final page', as
   render(
     React.createElement(PatternsInfiniteArchive, { initialDocs: [initial], initialNextPage: 2 }),
   )
+  expect(document.querySelector('.archive-gallery--settled')).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: 'Ver más patrones' }))
   await screen.findByRole('heading', { name: 'Conejo' })
+  expect(document.querySelector('.archive-gallery--settled')).toBeTruthy()
   expect(screen.getAllByRole('heading', { name: 'Oso' })).toHaveLength(1)
   expect(fetcher).toHaveBeenCalledWith('/api/patterns-archive?page=2', { cache: 'no-store' })
   expect(screen.queryByRole('button', { name: 'Ver más patrones' })).toBeNull()

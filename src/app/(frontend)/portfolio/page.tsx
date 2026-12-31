@@ -2,7 +2,7 @@ import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { FlowerSprig } from '@/components/FlowerSprig'
+import { DecorativeSticker, ScrapbookNote } from '@/components/scrapbook'
 import { RandomWorkButton } from '@/components/RandomWorkButton'
 import { RSSBanner } from '@/components/RSSBanner'
 import { WorksInfiniteArchive } from '@/components/WorksInfiniteArchive'
@@ -172,19 +172,58 @@ export default async function WorksArchive({
   }
 
   return (
-    <main className="archive site-shell">
-      <header className="archive__header">
-        <h1>Portfolio de creaciones</h1>
-        <p>
-          Mi pequeño álbum de creaciones, recuerdos y muchas horas entre ovillos. Cada puntada tiene
-          su historia ♡
-        </p>
-        <p className="archive__meta">
-          {works.totalDocs ?? works.docs.length}{' '}
-          {(works.totalDocs ?? works.docs.length) === 1 ? 'creación' : 'creaciones'}
-          {search ? ` para «${search}»` : ''}
-          {category ? ` · Categoría: ${category.title}` : ''}
-        </p>
+    <main className="archive portfolio-page site-shell">
+      <header className="archive__header archive-hero portfolio-hero">
+        <div className="archive-hero__copy">
+          <h1>Portfolio de creaciones</h1>
+          <ScrapbookNote className="archive__note">
+            <p className="post-it-note__caption">guardado con cariño</p>
+            <p className="post-it-note__text">
+              Mi pequeño álbum de creaciones, recuerdos y muchas horas entre ovillos. Cada puntada
+              tiene su historia ♡
+            </p>
+            <p className="archive__meta">
+              {works.totalDocs ?? works.docs.length}{' '}
+              {(works.totalDocs ?? works.docs.length) === 1 ? 'creación' : 'creaciones'}
+              {search ? ` para «${search}»` : ''}
+              {category ? ` · Categoría: ${category.title}` : ''}
+            </p>
+            <DecorativeSticker
+              className="archive-hero__flower"
+              src="/images/crochet-flower-pink.webp"
+              width={480}
+              height={343}
+            />
+          </ScrapbookNote>
+        </div>
+        <div className="archive-hero__art portfolio-hero__art" aria-hidden="true">
+          <DecorativeSticker
+            className="portfolio-hero__plant"
+            src="/images/hanging-plant.webp"
+            width={573}
+            height={991}
+            priority
+          />
+          <DecorativeSticker
+            className="portfolio-hero__cat"
+            src="/images/tabby-cat.webp"
+            width={567}
+            height={307}
+            priority
+          />
+          <DecorativeSticker
+            className="portfolio-hero__cup"
+            src="/images/craft-cup.webp"
+            width={381}
+            height={441}
+          />
+          <DecorativeSticker
+            className="portfolio-hero__yarn"
+            src="/images/category-materials.webp"
+            width={512}
+            height={512}
+          />
+        </div>
       </header>
       <div className="archive__filters">
         <WorkArchiveFilters
@@ -194,7 +233,17 @@ export default async function WorksArchive({
           search={search}
         />
         <RandomWorkButton />
-        <FlowerSprig className="archive__flowers" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="archive__flowers"
+          src="/images/flower-doodle.svg"
+          alt=""
+          aria-hidden="true"
+          width={120}
+          height={120}
+          loading="lazy"
+          decoding="async"
+        />
       </div>
       <WorksInfiniteArchive
         key={`${category?.slug ?? 'all'}:${search}:${page}`}

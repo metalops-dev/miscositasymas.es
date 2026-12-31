@@ -108,7 +108,7 @@ test('infinite scrolling carries the search query and category', async () => {
       cache: 'no-store',
     }),
   )
-  expect(await screen.findByText(/No he encontrado ninguna cosita/)).toBeTruthy()
+  expect(await screen.findByText(/Parece que este ovillo se nos ha escapado/)).toBeTruthy()
 })
 
 test('category links retain what the visitor has typed before submitting', () => {

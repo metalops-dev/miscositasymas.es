@@ -2,7 +2,9 @@
 
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
+import { archiveCopy, YarnBall } from '@/components/ArchiveFeedback'
 import { PatternEntry, type PatternWork } from '@/components/PatternEntry'
+import { DecorativeSticker, StitchedBoard } from '@/components/scrapbook'
 
 export function PatternsInfiniteArchive({
   initialDocs,
@@ -71,18 +73,28 @@ export function PatternsInfiniteArchive({
   return (
     <>
       {docs.length ? (
-        <div className={`work-grid${docs.length < 4 ? ' work-grid--few' : ''}`}>
-          {docs.map((work) => (
-            <PatternEntry key={work.id} work={work} />
-          ))}
+        <div className="archive-results patterns-results">
+          <StitchedBoard
+            tone="cream"
+            className={`work-grid archive-gallery${nextPage === null && !loading && !error ? ' archive-gallery--settled' : ''}`}
+          >
+            {docs.map((work) => (
+              <PatternEntry key={work.id} work={work} />
+            ))}
+          </StitchedBoard>
+          {nextPage === null && !loading && !error && docs.length <= 2 && (
+            <DecorativeSticker
+              className="archive-results__yarn patterns-results__yarn"
+              src="/images/category-materials.webp"
+              width={512}
+              height={512}
+            />
+          )}
         </div>
       ) : (
         <div className="archive__empty">
-          <p>
-            {search || category || patternOnly
-              ? 'No hay patrones que coincidan con tu búsqueda.'
-              : 'Todavía no hay patrones disponibles.'}
-          </p>
+          <YarnBall />
+          <p>{archiveCopy.empty}</p>
           {search || category || patternOnly ? (
             <p>Prueba con otros filtros o explora todas las creaciones.</p>
           ) : null}
@@ -95,14 +107,32 @@ export function PatternsInfiniteArchive({
         </div>
       )}
       <div ref={sentinel} className="archive-loader" aria-live="polite">
-        {loading && <span>Enhebrando más patrones…</span>}
-        {error && <p>No se pudieron cargar más patrones.</p>}
-        {!loading && nextPage !== null && (
+        {loading && (
+          <span className="archive-loader__status">
+            <YarnBall spinning />
+            {archiveCopy.loading}
+          </span>
+        )}
+        {error && (
+          <div className="archive-loader__error">
+            <YarnBall />
+            <p>{archiveCopy.error}</p>
+            <button type="button" onClick={() => void loadNext()}>
+              Reintentar
+            </button>
+          </div>
+        )}
+        {!loading && !error && nextPage !== null && (
           <button type="button" onClick={() => void loadNext()}>
-            {error ? 'Reintentar' : 'Ver más patrones'}
+            Ver más patrones
           </button>
         )}
-        {nextPage === null && docs.length > 0 && <span>Has llegado al final del ovillo ♡</span>}
+        {!loading && !error && nextPage === null && docs.length > 0 && (
+          <span className="archive-loader__end">
+            <YarnBall />
+            {archiveCopy.end}
+          </span>
+        )}
       </div>
     </>
   )

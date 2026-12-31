@@ -33,10 +33,14 @@ test('homepage shows recent works followed by the personal introduction', async 
   expect(doc.querySelector('#home-about-title')?.textContent).toBe('¡Hola! Soy Emar')
   expect(doc.querySelector('.home-about a')?.getAttribute('href')).toBe('/sobre-mi')
   expect(doc.querySelector('.home-about img')?.getAttribute('src')).toBe(
-    '/images/emar-crochet.webp',
+    '/images/emar-crochet-banner.webp',
   )
   expect(doc.querySelectorAll('.home-album article')).toHaveLength(3)
+  expect(doc.querySelectorAll('.home-album__lead')).toHaveLength(1)
+  expect(doc.querySelector('.home-album__lead h2')?.textContent).toBe('Creación 1')
   expect(doc.querySelector('.home-album article h2')?.textContent).toBe('Creación 1')
+  expect(doc.querySelectorAll('.home-album .polaroid-card--featured')).toHaveLength(1)
+  expect(doc.querySelectorAll('.home-album .polaroid-card--compact')).toHaveLength(2)
   expect(doc.querySelector('.home-categories')).toBeNull()
 })
 
@@ -60,6 +64,16 @@ test('filtered portfolio retains its title, category navigation and card heading
     doc.querySelector('nav[aria-label="Filtrar creaciones"] a[aria-current="page"]')?.textContent,
   ).toBe('Crochet')
   expect(doc.querySelector('.work-grid article h2')?.textContent).toBe('Creación 1')
+  expect(doc.querySelector('.archive-hero .archive-hero__copy h1')?.textContent).toBe(
+    'Portfolio de creaciones',
+  )
+  expect(doc.querySelector('.archive-hero .archive-hero__art')).toBeTruthy()
+  expect(doc.querySelector('.archive-hero .decorative-sticker')).toBeTruthy()
+  expect(doc.querySelector('.archive-results .portfolio-gallery')).toBeTruthy()
+  expect(doc.querySelector('.portfolio-gallery .polaroid-card--standard')).toBeTruthy()
+  expect(doc.querySelector('.portfolio-gallery .work-card__action')?.textContent).toBe(
+    'Ver creación →',
+  )
 })
 
 test('homepage expresses the playful brand in search and social previews and visible copy', async () => {

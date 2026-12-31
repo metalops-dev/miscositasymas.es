@@ -4,6 +4,9 @@ import { useRef, useState } from 'react'
 import { ZoomIn } from 'lucide-react'
 import type { Media as MediaType } from '@/payload-types'
 import { Media } from '@/components/Media'
+import { WashiTape, type TapeVariant } from '@/components/scrapbook'
+
+const TAPES: TapeVariant[] = ['gingham', 'polka', 'grid']
 
 export function PhotoAlbum({ images }: { images: MediaType[] }) {
   const [expanded, setExpanded] = useState(false)
@@ -19,25 +22,28 @@ export function PhotoAlbum({ images }: { images: MediaType[] }) {
     <section className="work-album" aria-label="Fotos de esta creación">
       <div className="work-gallery">
         {visible.map((image, index) => (
-          <button
-            className="work-gallery__button"
-            key={`${image.id}-${index}`}
-            type="button"
-            aria-label={`Ampliar foto ${index + 1} de ${images.length}: ${image.alt || 'Foto de la creación'}`}
-            onClick={() => {
-              setSelected(index)
-              dialog.current?.showModal()
-            }}
-          >
-            <Media
-              resource={image}
-              imgClassName="work-gallery__image"
-              size="(min-width: 768px) 13rem, 50vw"
-            />
-            <span className="work-gallery__zoom" aria-hidden="true">
-              <ZoomIn size={16} />
-            </span>
-          </button>
+          <div className="work-gallery__item" key={`${image.id}-${index}`}>
+            <WashiTape variant={TAPES[index % TAPES.length]} className="work-gallery__tape" />
+            <button
+              className="work-gallery__button"
+              type="button"
+              aria-label={`Ampliar foto ${index + 1} de ${images.length}: ${image.alt || 'Foto de la creación'}`}
+              onClick={() => {
+                setSelected(index)
+                dialog.current?.showModal()
+              }}
+            >
+              <Media
+                resource={image}
+                className="work-gallery__media"
+                imgClassName="work-gallery__image"
+                size="(min-width: 768px) 13rem, 50vw"
+              />
+              <span className="work-gallery__zoom" aria-hidden="true">
+                <ZoomIn size={16} />
+              </span>
+            </button>
+          </div>
         ))}
       </div>
       {!expanded && images.length > 4 && (

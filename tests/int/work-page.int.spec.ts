@@ -8,7 +8,6 @@ vi.mock('next/headers', () => ({ draftMode: () => draftMode() }))
 vi.mock('@/components/LivePreviewListener', () => ({
   LivePreviewListener: () => React.createElement('span', null, 'Vista previa'),
 }))
-vi.mock('next/font/google', () => ({ Nunito: () => ({ className: 'nunito' }) }))
 vi.mock('payload', () => ({ getPayload: async () => ({ find }) }))
 vi.mock('@payload-config', () => ({ default: {} }))
 vi.mock('@/components/Media', () => ({
@@ -105,6 +104,25 @@ test('renders a work without a cover or gallery', async () => {
   find.mockResolvedValue({ docs: [{ title: 'Otra creación', content: {} }] })
   render(await WorkPage({ slug: 'otra-creacion' }))
   expect(screen.getByRole('heading', { name: 'Otra creación' })).toBeTruthy()
+  expect(screen.queryByText('Patrón gratuito')).toBeNull()
+})
+
+test('renders clickable tags and the end marker without a pattern panel', async () => {
+  find.mockResolvedValue({
+    docs: [
+      {
+        id: 7,
+        title: 'Con etiquetas',
+        slug: 'con-etiquetas',
+        content: {},
+        tags: [{ id: 1, title: 'Osos' }],
+      },
+    ],
+  })
+  render(await WorkPage({ slug: 'con-etiquetas' }))
+  expect(screen.queryByRole('heading', { name: 'Patrón gratuito' })).toBeNull()
+  expect(screen.getByRole('link', { name: '#Osos' }).getAttribute('href')).toBe('/portfolio?q=Osos')
+  expect(screen.getByText(/Has llegado al final del ovillo/)).toBeTruthy()
 })
 
 test('uses draft work metadata in preview mode', async () => {

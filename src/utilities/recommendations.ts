@@ -1,19 +1,10 @@
-export const recommendationCategories = [
-  'Materiales',
-  'Herramientas',
-  'Libros',
-  'Accesorios',
-] as const
-
-export type RecommendationCategory = (typeof recommendationCategories)[number]
-
 export type RecommendationSort = 'recommended' | 'name-asc' | 'name-desc'
 
 export type Recommendation = {
   id: string
   title: string
   description: string
-  category: RecommendationCategory
+  category: string
   url: string
 }
 
@@ -126,7 +117,7 @@ const normalize = (value: string) =>
 export function filterRecommendations<T extends Recommendation>(
   items: T[],
   query: string,
-  category: RecommendationCategory | 'all',
+  category: string | 'all',
   sort: RecommendationSort,
 ): T[] {
   const term = normalize(query)
@@ -147,4 +138,36 @@ export function recommendationUrl(url: string, affiliateTag?: string) {
   const tagged = new URL(url)
   tagged.searchParams.set('tag', affiliateTag)
   return tagged.toString()
+}
+
+const AMAZON_HOST = /^(?:www\.|smile\.)?amazon\.[a-z.]+$/i
+const AMAZON_PRODUCT_PATH = /\/(?:dp|gp\/product|gp\/aw\/d)\/[^/]+/i
+
+export function isAmazonSearchUrl(url: string) {
+  try {
+    const parsed = new URL(url)
+    return (
+      AMAZON_HOST.test(parsed.hostname) &&
+      (parsed.pathname.startsWith('/s') ||
+        parsed.searchParams.has('k') ||
+        parsed.searchParams.has('field-keywords'))
+    )
+  } catch {
+    return false
+  }
+}
+
+export function recommendationCta(url: string) {
+  try {
+    const parsed = new URL(url)
+    if (AMAZON_HOST.test(parsed.hostname)) {
+      if (!isAmazonSearchUrl(url) && AMAZON_PRODUCT_PATH.test(parsed.pathname)) {
+        return 'Ver en Amazon'
+      }
+      return 'Ver opciones en Amazon'
+    }
+    return `Ver en ${parsed.hostname.replace(/^www\./i, '')}`
+  } catch {
+    return 'Ver recomendación'
+  }
 }
