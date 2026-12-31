@@ -4,7 +4,7 @@ import { getPayload } from 'payload'
 
 import { RecommendationsCatalog } from '@/components/RecommendationsCatalog'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
-import { recommendationUrl, type RecommendationCategory } from '@/utilities/recommendations'
+import { recommendationUrl } from '@/utilities/recommendations'
 
 const title = 'Recomendaciones para crochet y amigurumi'
 const description =
@@ -26,17 +26,15 @@ export const metadata: Metadata = {
 export default async function RecommendationsPage() {
   const affiliateTag = process.env.AMAZON_TAG
   const payload = await getPayload({ config: configPromise })
-  const products = await payload.find({
-    collection: 'products',
-    depth: 1,
-    limit: 0,
-    sort: 'title',
-  })
+  const [products, categories] = await Promise.all([
+    payload.find({ collection: 'products', depth: 1, limit: 0, sort: 'title' }),
+    payload.find({ collection: 'product-categories', depth: 0, limit: 0, sort: 'title' }),
+  ])
   const items = products.docs.map((product) => ({
     id: String(product.id),
     title: product.title,
     description: product.description,
-    category: product.category as RecommendationCategory,
+    category: typeof product.category === 'object' ? product.category.title : '',
     image: product.image,
     url: recommendationUrl(
       `https://www.amazon.es/dp/${encodeURIComponent(product.asin)}`,
@@ -61,7 +59,11 @@ export default async function RecommendationsPage() {
         </p>
       </header>
 
-      <RecommendationsCatalog items={items} affiliate={Boolean(affiliateTag)} />
+      <RecommendationsCatalog
+        items={items}
+        categories={categories.docs.map((category) => category.title)}
+        affiliate={Boolean(affiliateTag)}
+      />
     </main>
   )
 }

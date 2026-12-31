@@ -21,6 +21,9 @@ const nextConfig: NextConfig = {
   },
   images: {
     minimumCacheTTL: 86400,
+    // Next defaults to attachment, which turns "open image in new tab" into a download.
+    // shortcut: inline also serves uploaded SVGs inline; restrict media mimeTypes if uploads open up beyond staff.
+    contentDispositionType: 'inline',
     localPatterns: [
       {
         pathname: '/api/media/file/**',

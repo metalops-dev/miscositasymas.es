@@ -1,19 +1,10 @@
-export const recommendationCategories = [
-  'Materiales',
-  'Herramientas',
-  'Libros',
-  'Accesorios',
-] as const
-
-export type RecommendationCategory = (typeof recommendationCategories)[number]
-
 export type RecommendationSort = 'recommended' | 'name-asc' | 'name-desc'
 
 export type Recommendation = {
   id: string
   title: string
   description: string
-  category: RecommendationCategory
+  category: string
   url: string
 }
 
@@ -126,7 +117,7 @@ const normalize = (value: string) =>
 export function filterRecommendations<T extends Recommendation>(
   items: T[],
   query: string,
-  category: RecommendationCategory | 'all',
+  category: string | 'all',
   sort: RecommendationSort,
 ): T[] {
   const term = normalize(query)
