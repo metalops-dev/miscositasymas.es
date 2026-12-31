@@ -43,6 +43,32 @@ export const isAdminHostRequest = ({
 export const isPublicApiPath = (pathname: string): boolean =>
   PUBLIC_API_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`))
 
+export const getAdminRedirectUrl = ({
+  hostname,
+  pathname,
+  search = '',
+  adminHost = process.env.ADMIN_HOST,
+  isProduction = process.env.NODE_ENV === 'production',
+}: {
+  hostname: string | null | undefined
+  pathname: string
+  search?: string
+  adminHost?: string
+  isProduction?: boolean
+}): string | null => {
+  const host = normalizeHostname(hostname)
+
+  if (!isProduction || LOCAL_HOSTNAMES.has(host)) return null
+  if (!isAdminPath(pathname)) return null
+  if (isAdminHostRequest({ hostname: host, adminHost })) return null
+
+  const normalizedAdminHost = normalizeHostname(adminHost)
+  if (!normalizedAdminHost) return null
+
+  const targetPath = pathname === '/admin' ? '/admin/' : pathname
+  return `https://${normalizedAdminHost}${targetPath}${search}`
+}
+
 export const shouldBlockAdminRequest = ({
   hostname,
   pathname,
