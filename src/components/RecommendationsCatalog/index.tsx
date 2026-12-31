@@ -46,7 +46,12 @@ export function RecommendationsCatalog({
       <div className="recommendations-catalog__heading">
         <div>
           <h2 id="recomendaciones-listado">Explora las recomendaciones</h2>
-          <p>
+          <p className="recommendations-catalog__intro">
+            Materiales, herramientas y libros que me acompañan cuando toca sentarse con calma a
+            tejer. Una lista sencilla para encontrar lo que necesitas sin perderte entre mil
+            opciones.
+          </p>
+          <p className="recommendations-catalog__count">
             {filtered.length} {filtered.length === 1 ? 'recomendación' : 'recomendaciones'}
           </p>
         </div>

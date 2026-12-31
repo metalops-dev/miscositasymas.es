@@ -53,11 +53,6 @@ export default async function RecommendationsPage() {
         <div>
           <p className="recommendations-hero__note">Mis pequeños imprescindibles</p>
           <h1>Cositas que uso y recomiendo</h1>
-          <p className="recommendations-hero__intro">
-            Materiales, herramientas y libros que me acompañan cuando toca sentarse con calma a
-            tejer. Una lista sencilla para encontrar lo que necesitas sin perderte entre mil
-            opciones.
-          </p>
         </div>
         <PostItNote className="recommendations-hero__aside">
           <p className="post-it-note__caption">con calma y sin prisa</p>

@@ -8,7 +8,6 @@ vi.mock('next/headers', () => ({ draftMode: () => draftMode() }))
 vi.mock('@/components/LivePreviewListener', () => ({
   LivePreviewListener: () => React.createElement('span', null, 'Vista previa'),
 }))
-vi.mock('next/font/google', () => ({ Nunito: () => ({ className: 'nunito' }) }))
 vi.mock('payload', () => ({ getPayload: async () => ({ find }) }))
 vi.mock('@payload-config', () => ({ default: {} }))
 vi.mock('@/components/Media', () => ({

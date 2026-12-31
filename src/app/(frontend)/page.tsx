@@ -5,6 +5,7 @@ import { canonicalURL, siteConfig } from '@/utilities/siteConfig'
 import { JsonLd } from '@/components/JsonLd'
 import { websiteSchema } from '@/utilities/structuredData'
 
+import { PostItNote } from '@/components/PostItNote'
 import { WorkCard } from '@/components/WorkCard'
 import { FlowerSprig } from '@/components/FlowerSprig'
 import configPromise from '@payload-config'
@@ -49,7 +50,10 @@ export default async function HomePage() {
             Mis Cositas y Más <span aria-hidden="true">✿</span>
           </p>
           <h1 id="home-title">Un rinconcito de sueños entre ovillos.</h1>
-          <p>{siteConfig.description}</p>
+          <PostItNote className="home-album__aside">
+            <p className="post-it-note__caption">pasa y ponte cómoda</p>
+            <p className="post-it-note__text">{siteConfig.description}</p>
+          </PostItNote>
           <Link className="button-link" href="/portfolio">
             Explorar las creaciones
           </Link>
@@ -81,23 +85,27 @@ export default async function HomePage() {
       </section>
 
       <section className="site-shell home-about" aria-labelledby="home-about-title">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/emar-crochet.webp"
-          alt="Ilustración de Emar con un conejo de ganchillo y ovillos de lana"
-          width="900"
-          height="900"
-        />
-        <div>
+        <figure className="home-about__portrait">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/emar-crochet.webp"
+            alt="Ilustración de Emar con un conejo de ganchillo y ovillos de lana"
+            width="900"
+            height="900"
+          />
+          <figcaption>esta soy yo</figcaption>
+        </figure>
+        <div className="home-about__copy">
           <h2 id="home-about-title">¡Hola! Soy Emar</h2>
           <p>
             En Mis Cositas y Más comparto mis creaciones de amigurumi, crochet y otras manualidades,
             para inspirarte en tus propios proyectos.
           </p>
-          <Link className="text-link" href="/sobre-mi">
-            Conoce más sobre mí
+          <Link className="text-link home-about__link" href="/sobre-mi">
+            Conoce más sobre mí <span aria-hidden="true">→</span>
           </Link>
         </div>
+        <FlowerSprig className="home-about__flowers" />
       </section>
     </main>
   )

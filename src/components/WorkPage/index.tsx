@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import type { Work } from '@/payload-types'
 import Link from 'next/link'
-import { Nunito } from 'next/font/google'
 import React, { cache } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { instagramPostUrl } from '@/utilities/instagramPostUrl'
@@ -22,8 +21,6 @@ import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { WorkCard } from '@/components/WorkCard'
 import { PatternLinks, safePatternLinks } from '@/components/PatternLinks'
 import { PhotoAlbum } from './PhotoAlbum'
-
-const nunito = Nunito({ subsets: ['latin'], display: 'swap' })
 
 export async function WorkPage({ slug }: { slug: string }) {
   const { isEnabled: draft } = await draftMode()
@@ -80,7 +77,7 @@ export async function WorkPage({ slug }: { slug: string }) {
         </Link>
         <header className={`work-page__header${heroImage ? ' work-page__header--with-image' : ''}`}>
           <div className="work-page__intro">
-            <h1 className={nunito.className}>{work.title}</h1>
+            <h1>{work.title}</h1>
             <div className="work-page__meta">
               {(categories.length > 0 || work.publishedAt) && (
                 <div className="work-page__details">
@@ -132,7 +129,7 @@ export async function WorkPage({ slug }: { slug: string }) {
         <div className="work-story">
           <div className="work-story__paper">
             <RichText
-              className={`work-page__content ${nunito.className}`}
+              className="work-page__content"
               data={work.content}
               enableGutter={false}
               invertInDarkMode={false}
