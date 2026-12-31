@@ -85,16 +85,16 @@ export default async function HomePage() {
       </section>
 
       <section className="site-shell home-about" aria-labelledby="home-about-title">
-        <figure className="home-about__portrait">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/emar-crochet.webp"
-            alt="Ilustración de Emar con un conejo de ganchillo y ovillos de lana"
-            width="900"
-            height="900"
-          />
-          <figcaption>esta soy yo</figcaption>
-        </figure>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="home-about__banner"
+          src="/images/emar-crochet-banner.webp"
+          alt="Ilustración de Emar tejiendo un amigurumi entre ovillos, junto a dos gatos dormidos"
+          width="2172"
+          height="724"
+          loading="lazy"
+          decoding="async"
+        />
         <div className="home-about__copy">
           <h2 id="home-about-title">¡Hola! Soy Emar</h2>
           <p>
@@ -105,7 +105,6 @@ export default async function HomePage() {
             Conoce más sobre mí <span aria-hidden="true">→</span>
           </Link>
         </div>
-        <FlowerSprig className="home-about__flowers" />
       </section>
     </main>
   )

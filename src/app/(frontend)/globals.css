@@ -608,33 +608,23 @@ button:focus-visible {
 
 .home-about {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(8rem, 13.5rem) minmax(0, 34rem);
-  align-items: center;
-  gap: clamp(1.75rem, 4vw, 3.25rem);
-  margin-top: 1.5rem;
-  padding: clamp(1.5rem, 4vw, 3rem);
-  border: 1px dashed var(--line);
-  border-radius: 1.5rem .6rem 1.5rem .6rem;
-  background: var(--butter);
-  box-shadow: 5px 6px 0 var(--peach);
+  margin: 1.5rem auto 5rem;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: var(--paper);
+  box-shadow: 0 12px 28px oklch(27% .048 348 / .14);
 }
-.home-about__portrait { position: relative; margin: 0; padding: .6rem .6rem 1rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--paper); box-shadow: 3px 5px 14px oklch(27% .048 348 / .14); transform: rotate(-2deg); }
-.home-about__portrait::before { content: ''; position: absolute; top: -.65rem; left: 28%; width: 3.5rem; height: 1rem; background: color-mix(in oklch, var(--lilac) 85%, transparent); transform: rotate(-4deg); }
-.home-about__portrait img { display: block; width: 100%; height: auto; border-radius: .7rem; }
-.home-about__portrait figcaption { margin-top: .7rem; color: var(--thread); font-family: cursive; font-size: 1.15rem; text-align: center; }
-.home-about__copy h2 { margin: 0 0 .75rem; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.1; letter-spacing: -.03em; }
-.home-about__copy p { margin: 0 0 1.25rem; color: var(--muted-ink); font-size: 1.12rem; line-height: 1.6; }
+.home-about__banner { display: block; width: 100%; height: auto; }
+.home-about__copy { display: grid; justify-items: start; gap: .7rem; padding: 1.75rem 1.5rem; }
+.home-about__copy h2 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.4rem); line-height: 1.08; letter-spacing: -.035em; }
+.home-about__copy p { margin: 0; color: var(--muted-ink); font-size: 1.05rem; line-height: 1.6; }
 .home-about__link { display: inline-flex; align-items: center; gap: .4rem; color: var(--berry); font-weight: 700; }
 .home-about__link span { transition: transform 140ms ease-out; }
 .home-about__link:hover span { transform: translateX(3px); }
-.home-about__flowers { position: absolute; right: 1.25rem; bottom: .75rem; width: clamp(5rem, 9vw, 8rem); color: var(--thread); pointer-events: none; }
-@media (max-width: 64rem) {
-  .home-about__flowers { display: none; }
-}
-@media (max-width: 30rem) {
-  .home-about { grid-template-columns: 1fr; justify-items: start; }
-  .home-about__portrait { max-width: 11rem; }
+@media (min-width: 60rem) {
+  .home-about__copy { position: absolute; top: 38%; left: 48%; width: min(38%, 26rem); transform: translate(-50%, -50%); justify-items: center; gap: .6rem; padding: 0; text-align: center; }
+  .home-about__copy h2 { font-size: clamp(1.9rem, 2.6vw, 2.6rem); }
+  .home-about__copy p { font-size: 1rem; line-height: 1.55; }
 }
 
 .category-list,

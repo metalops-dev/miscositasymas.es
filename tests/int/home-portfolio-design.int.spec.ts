@@ -33,7 +33,7 @@ test('homepage shows recent works followed by the personal introduction', async 
   expect(doc.querySelector('#home-about-title')?.textContent).toBe('¡Hola! Soy Emar')
   expect(doc.querySelector('.home-about a')?.getAttribute('href')).toBe('/sobre-mi')
   expect(doc.querySelector('.home-about img')?.getAttribute('src')).toBe(
-    '/images/emar-crochet.webp',
+    '/images/emar-crochet-banner.webp',
   )
   expect(doc.querySelectorAll('.home-album article')).toHaveLength(3)
   expect(doc.querySelector('.home-album article h2')?.textContent).toBe('Creación 1')
