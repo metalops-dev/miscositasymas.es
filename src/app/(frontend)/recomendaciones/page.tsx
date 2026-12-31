@@ -58,9 +58,40 @@ export default async function RecommendationsPage() {
             opciones.
           </p>
         </div>
-        <p className="recommendations-hero__aside">
-          Tómate tu tiempo, compara y elige lo que mejor encaje con la labor que tienes entre manos.
-        </p>
+        <aside className="recommendations-hero__aside">
+          <p className="recommendations-hero__aside-note">con calma y sin prisa</p>
+          <p>
+            Tómate tu tiempo, compara y elige lo que mejor encaje con la labor que tienes entre
+            manos.
+          </p>
+          <svg
+            className="recommendations-hero__aside-hearts"
+            viewBox="0 0 110 76"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M2 68C16 64 28 58 39 48"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeDasharray="3 5"
+            />
+            <path
+              d="M50 84C20 62 10 46 10 32C10 18 22 10 34 10C42 10 47 14 50 21C53 14 58 10 66 10C78 10 90 18 90 32C90 46 80 62 50 84Z"
+              transform="translate(38 14) rotate(-8 50 50) scale(0.42)"
+              fill="var(--paper)"
+              stroke="currentColor"
+              strokeWidth="4"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M50 84C20 62 10 46 10 32C10 18 22 10 34 10C42 10 47 14 50 21C53 14 58 10 66 10C78 10 90 18 90 32C90 46 80 62 50 84Z"
+              transform="translate(82 42) rotate(8 50 50) scale(0.2)"
+              fill="var(--berry)"
+            />
+          </svg>
+        </aside>
       </header>
 
       <RecommendationsCatalog
