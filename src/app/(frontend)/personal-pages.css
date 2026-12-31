@@ -1,126 +1,200 @@
 .personal-page {
-  padding-block: clamp(3rem, 7vw, 6rem) clamp(4rem, 8vw, 7rem);
+  padding-block: clamp(1.25rem, 2.4vw, 2rem) clamp(2.5rem, 5vw, 4.5rem);
 }
 
-.personal-page__heading {
-  position: relative;
-  margin-bottom: clamp(2.5rem, 5vw, 4rem);
-}
 .personal-page__heading h1 {
-  max-width: 12ch;
-  margin: 1rem 0 0;
-  font-size: clamp(2.75rem, 5vw, 4.5rem);
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.055em;
+  max-width: 14ch;
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.875rem, 1.25rem + 2vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 .personal-page__heading h1 span {
   color: var(--berry);
 }
-.personal-page__note,
-.personal-page__signoff {
-  color: var(--thread);
-  font-family: cursive;
-  font-size: clamp(1rem, 1.6vw, 1.25rem);
+
+.personal-page .archive-hero__art {
+  position: relative;
+  aspect-ratio: 3 / 2;
 }
-.personal-page__note {
-  margin: 1.5rem 0 0;
+.personal-page .archive-hero__art > img {
+  position: absolute;
+  bottom: 0;
+  display: block;
+  height: auto;
+}
+.about-hero__plant {
+  left: 0;
+  width: 24%;
+  transform: rotate(-3deg);
+  filter: drop-shadow(0 6px 10px rgb(122 62 66 / 0.14));
+}
+.about-hero__shelf {
+  right: 0;
+  width: 38%;
+  transform: rotate(1deg);
+  filter: drop-shadow(0 6px 10px rgb(122 62 66 / 0.14));
+}
+.about-hero__cat {
+  z-index: 2;
+  left: 10%;
+  width: 40%;
   transform: rotate(-2deg);
-  transform-origin: left;
+  filter: drop-shadow(0 4px 8px rgb(122 62 66 / 0.16));
 }
+.contact-hero__envelope {
+  left: 8%;
+  width: 40%;
+  transform: rotate(4deg);
+  filter: drop-shadow(0 6px 10px rgb(122 62 66 / 0.14));
+}
+.contact-hero__flower {
+  right: 0;
+  width: 46%;
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 4px 8px rgb(122 62 66 / 0.16));
+}
+
 .personal-page__signoff {
-  margin: 2rem 0 0;
-  text-align: right;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin: clamp(2rem, 4vw, 2.75rem) auto 0;
+  color: var(--berry);
+  font-family: var(--font-hand);
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  line-height: 1.3;
+  text-align: center;
+}
+.personal-page__signoff::before,
+.personal-page__signoff::after {
+  content: '';
+  flex: 1 1 2rem;
+  min-width: 0;
+  max-width: 12rem;
+  border-top: 2px dashed color-mix(in srgb, var(--thread) 28%, transparent);
+}
+.personal-page__signoff > span {
+  min-width: 0;
+  white-space: nowrap;
+}
+.personal-page__signoff-flower {
+  flex: none;
+  width: 2.1rem;
+  height: auto;
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+.personal-page__signoff-flower--flip {
+  transform: scaleX(-1) rotate(-8deg);
 }
 
 .personal-card {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  align-items: center;
-  gap: clamp(2rem, 6vw, 6rem);
-  padding: clamp(2rem, 5vw, 5rem);
-  border: 1px solid var(--line);
-  border-radius: 1.5rem;
-  background: var(--butter);
-  box-shadow: 5px 6px 0 var(--peach);
+  display: block;
+  padding: clamp(1.25rem, 4vw, 1.5rem);
+  border-radius: var(--scrapbook-radius-panel);
+  background:
+    linear-gradient(rgb(255 250 247 / 0.84), rgb(255 250 247 / 0.84)),
+    var(--scrapbook-texture-paper-repeat) repeat;
+  box-shadow: var(--scrapbook-shadow-panel);
 }
 .personal-card::before {
   content: '';
   position: absolute;
-  inset: 0.65rem;
-  border: 1px dashed var(--line);
-  border-radius: 1rem;
+  inset: var(--scrapbook-stitch-inset);
+  border: var(--scrapbook-stitch-border);
+  border-radius: calc(var(--scrapbook-radius-panel) - 6px);
   pointer-events: none;
 }
 .personal-card__label {
-  margin: 0 0 1rem;
+  margin: 0 0 0.85rem;
   color: var(--thread);
+  font-family: var(--font-heading);
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 .personal-card h2 {
   margin: 0 0 1rem;
-  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 800;
   line-height: 1.1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 .about-card__story > p:not(.personal-card__label),
 .contact-card__content > p:not(.personal-card__label):not(.contact-card__handle) {
   max-width: 34rem;
-  margin: 0 0 1.75rem;
+  margin: 0 0 1.5rem;
   color: var(--muted-ink);
-  font-size: 1.1rem;
-  line-height: 1.75;
+  font-size: 1.05rem;
+  line-height: 1.7;
 }
 .personal-card__tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 .personal-card__tags span {
-  padding: 0.4rem 0.8rem;
-  border: 1px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.9rem;
+  border: 1px dashed var(--thread);
   border-radius: 999px;
   background: var(--paper);
-  color: var(--muted-ink);
+  color: var(--ink);
+  font-family: var(--font-heading);
   font-size: 0.8rem;
-}
-.personal-card__flowers {
-  position: absolute;
-  right: 1rem;
-  bottom: 0.6rem;
-  width: clamp(5rem, 10vw, 9rem);
-  color: var(--thread);
-  pointer-events: none;
+  font-weight: 700;
 }
 .personal-card .button-link {
-  gap: 0.75rem;
-}
-.personal-card .social-links {
-  margin-top: 1.25rem;
+  margin-top: 0;
+  gap: 0.65rem;
 }
 .personal-card .button-link:focus-visible {
   outline: 3px solid var(--berry);
   outline-offset: 4px;
 }
+.personal-card .social-links {
+  margin-top: 1.25rem;
+}
 
+/* Sobre mí */
+.about-card {
+  padding-bottom: clamp(3.5rem, 7vw, 5.5rem);
+}
+.about-card__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.75rem, 4vw, 2rem);
+}
 .about-card__portrait {
-  width: min(100%, 23rem);
+  position: relative;
+  width: min(100%, 17.5rem);
   margin-inline: auto;
-  padding: 0.75rem 0.75rem 1.25rem;
-  border: 1px solid var(--line);
-  border-radius: 1.25rem;
-  background: var(--paper);
-  box-shadow: 0 4px 16px oklch(27% 0.048 348 / 0.1);
+  padding: 0.85rem 0.85rem 0;
+  border: 1px solid rgb(226 198 178 / 0.7);
+  border-radius: 0.5rem;
+  background: var(--scrapbook-frame);
+  box-shadow: var(--scrapbook-shadow-card);
+  transform: rotate(-1.6deg);
+}
+.about-card__tape {
+  top: -0.7rem;
+  left: 50%;
+  width: 36%;
+  height: 1.2rem;
+  transform: translateX(-50%) rotate(-3deg);
 }
 .about-card__photo {
   overflow: hidden;
-  border-radius: 0.5rem;
+  border-radius: 0.35rem;
   background: var(--peach);
 }
 .about-card__photo img {
@@ -128,63 +202,400 @@
   width: 100%;
   height: auto;
 }
-.about-card__portrait p {
-  margin: 1rem 0 0;
+.about-card__caption {
+  margin: 0;
+  padding: 0.8rem 0.5rem 1rem;
+  color: var(--berry);
+  font-family: var(--font-hand);
+  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+  line-height: 1.25;
   text-align: center;
-  color: var(--thread);
-  font-family: cursive;
-  font-size: 1.2rem;
+}
+.about-card__cat {
+  position: absolute;
+  z-index: 2;
+  left: -1rem;
+  bottom: -1.25rem;
+  width: clamp(5rem, 7.5vw, 6.75rem);
+  height: auto;
+  transform: rotate(-4deg);
+  filter: drop-shadow(0 6px 10px rgb(122 62 66 / 0.18));
+  pointer-events: none;
+}
+.about-card__story {
+  min-width: 0;
 }
 
-.contact-card__letter {
+.about-find {
+  position: relative;
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  isolation: isolate;
+}
+.about-find::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 0.6rem;
+  background:
+    linear-gradient(rgb(255 246 243 / 0.86), rgb(255 246 243 / 0.86)),
+    var(--scrapbook-texture-linen-repeat) repeat;
+  clip-path: polygon(
+    0.6% 1.4%,
+    2.5% 0.4%,
+    5% 1.1%,
+    8% 0.3%,
+    11% 0.9%,
+    15% 0.2%,
+    19% 0.9%,
+    24% 0.3%,
+    29% 1%,
+    34% 0.2%,
+    40% 0.9%,
+    46% 0.3%,
+    52% 1%,
+    58% 0.2%,
+    64% 0.9%,
+    70% 0.3%,
+    76% 1%,
+    82% 0.2%,
+    88% 0.9%,
+    93% 0.3%,
+    97% 1%,
+    99.4% 1.5%,
+    99.7% 6%,
+    99.1% 11%,
+    99.7% 17%,
+    99.2% 24%,
+    99.7% 31%,
+    99.1% 39%,
+    99.7% 47%,
+    99.2% 55%,
+    99.7% 63%,
+    99.1% 71%,
+    99.7% 79%,
+    99.2% 87%,
+    99.6% 94%,
+    99.4% 98.5%,
+    97% 99.4%,
+    93% 98.7%,
+    88% 99.5%,
+    82% 98.8%,
+    76% 99.5%,
+    70% 98.7%,
+    64% 99.5%,
+    58% 98.8%,
+    52% 99.5%,
+    46% 98.7%,
+    40% 99.5%,
+    34% 98.8%,
+    29% 99.5%,
+    24% 98.7%,
+    19% 99.5%,
+    15% 98.8%,
+    11% 99.5%,
+    8% 98.7%,
+    5% 99.4%,
+    2.5% 98.7%,
+    0.6% 99%,
+    0.3% 94%,
+    0.8% 87%,
+    0.2% 79%,
+    0.8% 71%,
+    0.2% 63%,
+    0.8% 55%,
+    0.2% 47%,
+    0.8% 39%,
+    0.2% 31%,
+    0.8% 24%,
+    0.2% 17%,
+    0.8% 11%,
+    0.3% 6%
+  );
+  filter: drop-shadow(0 3px 6px rgb(122 62 66 / 0.18));
+  pointer-events: none;
+}
+.about-find .about-find__title {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding-inline: 0.15rem;
+  background: linear-gradient(
+    transparent 62%,
+    color-mix(in srgb, var(--rose) 75%, transparent) 62%
+  );
+  color: var(--berry);
+  font-family: var(--font-hand);
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+.about-find__list {
   display: grid;
-  place-content: center;
   gap: 0.5rem;
-  width: min(100%, 22rem);
-  aspect-ratio: 1.25;
-  margin: auto;
-  border: 1px solid var(--line);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.about-find__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 0.85rem 0.55rem 0.85rem 0.55rem;
+  color: inherit;
+  text-decoration: none;
+}
+a.about-find__row:hover {
+  background: color-mix(in srgb, var(--rose) 35%, transparent);
+}
+a.about-find__row:focus-visible {
+  outline: 3px solid var(--berry);
+  outline-offset: 2px;
+}
+.about-find__icon {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  place-items: center;
+  border: 1px dashed var(--thread);
+  border-radius: 50%;
   background: var(--paper);
-  box-shadow: 3px 4px 0 oklch(49% 0.13 350 / 0.15);
-  color: var(--thread);
-  text-align: center;
-  transform: rotate(-4deg);
+  color: var(--berry);
 }
-.contact-card__letter span:first-child {
-  font-size: 4rem;
-  line-height: 1;
+.about-find__copy {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
 }
-.contact-card__letter span:last-child {
-  font-family: cursive;
-  font-size: 1.2rem;
+.about-find__copy strong {
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.about-find__copy > span {
+  color: var(--muted-ink);
+  font-size: 0.92rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.about-card__flower {
+  position: absolute;
+  z-index: 2;
+  right: -0.6rem;
+  bottom: -0.85rem;
+  width: clamp(4rem, 6vw, 5.25rem);
+  height: auto;
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 4px 8px rgb(122 62 66 / 0.16));
+  pointer-events: none;
+}
+.about-card__yarn {
+  position: absolute;
+  z-index: 2;
+  left: clamp(-1.5rem, -1.8vw, -0.5rem);
+  bottom: -1rem;
+  width: clamp(3.25rem, 5vw, 4.5rem);
+  height: auto;
+  transform: rotate(-6deg);
+  filter: drop-shadow(0 4px 8px rgb(122 62 66 / 0.16));
+  pointer-events: none;
+}
+
+/* Contacto */
+.contact-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem;
+  padding-bottom: clamp(2.75rem, 4.5vw, 3.5rem);
+  background:
+    linear-gradient(rgb(246 214 220 / 0.62), rgb(246 214 220 / 0.62)),
+    var(--scrapbook-texture-pink-repeat) repeat;
+}
+.contact-card__art {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  place-items: center;
+  padding-block: 0.75rem;
+}
+.contact-card__doily {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(100%, 15.5rem);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 6px dotted color-mix(in srgb, var(--paper) 65%, var(--line));
+  border-radius: 50%;
+  background: var(--paper) var(--scrapbook-texture-paper) repeat;
+  box-shadow: var(--scrapbook-shadow-soft);
+  pointer-events: none;
+}
+.contact-card__illustration {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: min(100%, 13.75rem);
+  height: auto;
+  object-fit: contain;
+  transform: rotate(-2deg);
+  filter: drop-shadow(0 8px 12px rgb(122 62 66 / 0.16));
+}
+.contact-card__content {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+.contact-card__content .button-link {
+  margin-top: 0.25rem;
+  gap: 0.7rem;
 }
 .contact-card__handle {
   margin: 1rem 0 0;
-  color: var(--muted-ink);
-  font-size: 0.9rem;
+  color: var(--thread);
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+}
+.contact-card__thread {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.75rem;
+  width: clamp(3.5rem, 6vw, 5.25rem);
+  height: auto;
+  transform: rotate(-4deg);
+  opacity: 0.9;
+  pointer-events: none;
 }
 
-@media (max-width: 48rem) {
+.contact-garland {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 4.5vw, 3.75rem);
+  max-width: 40rem;
+  margin: clamp(1.75rem, 3.5vw, 2.75rem) auto 0;
+  padding-block: 0.5rem;
+}
+.contact-garland::before {
+  content: '';
+  position: absolute;
+  top: 58%;
+  right: 4%;
+  left: 4%;
+  border-top: 2px dashed var(--thread);
+  opacity: 0.55;
+  transform: rotate(-1deg);
+  pointer-events: none;
+}
+.contact-garland__flower {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: clamp(3.25rem, 6vw, 5.25rem);
+  height: auto;
+  filter: drop-shadow(0 4px 8px rgb(122 62 66 / 0.16));
+}
+.contact-garland__flower--left {
+  transform: rotate(-8deg);
+}
+.contact-garland__flower--middle {
+  width: clamp(3.75rem, 7vw, 6rem);
+  transform: translateY(4px) rotate(3deg);
+}
+.contact-garland__flower--right {
+  transform: rotate(-4deg) scaleX(-1);
+}
+
+@media (min-width: 48rem) {
   .personal-card {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
+    padding: clamp(2rem, 3.5vw, 3rem);
+  }
+  .about-card {
+    padding-bottom: clamp(4rem, 7vw, 5.5rem);
+  }
+  .about-card::after {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    top: clamp(1.5rem, 2.5vw, 2rem);
+    bottom: clamp(1.5rem, 2.5vw, 2rem);
+    left: clamp(-1.15rem, -1.2vw, -0.65rem);
+    width: clamp(2.5rem, 3.6vw, 3.25rem);
+    background: url('/images/spiral-ring.svg') left top / 100% 64px repeat-y;
+    pointer-events: none;
+  }
+  .about-card__grid {
+    grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+    gap: clamp(2rem, 3vw, 3rem);
   }
   .about-card__portrait {
-    width: min(75%, 20rem);
+    width: min(100%, 26rem);
   }
-  .contact-card__letter {
-    width: min(75%, 19rem);
+  .about-find {
+    padding: clamp(1.5rem, 2.5vw, 2rem);
   }
-  .personal-card__flowers {
-    width: 5rem;
+  .about-find__row {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 11rem) minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+    padding: 0.7rem 0.75rem;
+  }
+  .about-find__copy {
+    display: contents;
+  }
+  .about-find__list li + li {
+    border-top: 1px dashed color-mix(in srgb, var(--thread) 18%, transparent);
+  }
+  .contact-card {
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    gap: clamp(2rem, 3vw, 3rem);
+    padding-bottom: clamp(2.75rem, 4.5vw, 3.5rem);
+  }
+  .contact-card__doily {
+    width: min(112%, 22rem);
+  }
+  .contact-card__illustration {
+    width: min(100%, clamp(13.75rem, 22vw, 18.5rem));
   }
 }
+
 @media (max-width: 30rem) {
-  .personal-card {
-    padding: 2rem 1.5rem 3.5rem;
+  .personal-page__signoff {
+    gap: 0.5rem;
   }
-  .about-card__portrait,
-  .contact-card__letter {
-    width: min(90%, 18rem);
+  .personal-page__signoff::before,
+  .personal-page__signoff::after {
+    display: none;
+  }
+  .about-card__portrait {
+    width: min(100%, 16rem);
+  }
+  .about-card__cat {
+    left: -0.5rem;
+  }
+  .about-card__flower {
+    width: 3.5rem;
+  }
+  .about-card__yarn {
+    left: -0.5rem;
+    width: 3rem;
+  }
+  .personal-page__signoff-flower {
+    width: 1.5rem;
+  }
+  .contact-garland__flower {
+    width: 2.75rem;
+  }
+  .contact-garland__flower--middle {
+    width: 3.25rem;
   }
 }

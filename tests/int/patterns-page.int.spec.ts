@@ -50,10 +50,10 @@ test('queries published works with pattern links and renders paginated cards', a
     }),
   )
   expect(html).toContain('href="/oso"')
-  expect(html).toContain('href="https://example.com/patron"')
-  expect(html).toContain('Ver patrón ↗')
+  expect(html).toContain('Ver patrón')
   expect(html).toContain('Patrón gratuito')
   expect(html).toContain('Por Autora')
+  expect(html).not.toContain('href="https://example.com/patron"')
   expect(html).toContain('manos al ovillo')
   expect(html).toContain('¿Qué tejemos hoy?')
   expect(html).toContain('Busca tu próximo proyecto...')
@@ -62,6 +62,14 @@ test('queries published works with pattern links and renders paginated cards', a
   expect(html).not.toContain('javascript:')
   const doc = new DOMParser().parseFromString(html, 'text/html')
   expect(doc.querySelector('a a')).toBeNull()
+  expect(doc.querySelector('.archive-hero .archive-hero__copy h1')?.textContent).toBe(
+    'Patrones gratis',
+  )
+  expect(doc.querySelector('.archive-hero .archive-hero__art')).toBeTruthy()
+  expect(doc.querySelector('.archive-results .archive-gallery')).toBeTruthy()
+  expect(doc.querySelector('.polaroid-card--pattern')).toBeTruthy()
+  expect(doc.querySelector('.patterns-card__action')?.getAttribute('href')).toBe('/oso')
+  expect(doc.querySelector('.patterns-card__source')?.textContent).toBe('Por Autora')
   expect(html).toContain('href="/patrones-gratis"')
   expect(html).toContain('href="/patrones-gratis?pagina=3"')
   expect(
@@ -70,7 +78,7 @@ test('queries published works with pattern links and renders paginated cards', a
   ).toBe('/patrones-gratis/?pagina=2')
 })
 
-test('offers a work link when a tagged creation has no external pattern URL', async () => {
+test('links every card to the publication with Ver patrón even without external pattern URLs', async () => {
   find
     .mockResolvedValueOnce({ docs: [] })
     .mockResolvedValueOnce({ docs: [{ id: 44 }] })
@@ -80,8 +88,11 @@ test('offers a work link when a tagged creation has no external pattern URL', as
       hasNextPage: false,
     })
   const html = renderToStaticMarkup(await PatternsPage({ searchParams: Promise.resolve({}) }))
+  const doc = new DOMParser().parseFromString(html, 'text/html')
   expect(html).toContain('href="/conejo"')
-  expect(html).toContain('Ver creación')
+  expect(doc.querySelector('.patterns-card__action')?.getAttribute('href')).toBe('/conejo')
+  expect(html).toContain('Ver patrón')
+  expect(html).not.toContain('Ver creación')
   expect(html).not.toContain('Patrón gratuito')
   expect(html).not.toContain('Ver patrón en')
 })

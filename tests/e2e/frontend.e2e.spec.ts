@@ -16,6 +16,13 @@ test('keeps navigation and the portfolio usable on narrow screens', async ({ pag
     await page.setViewportSize({ width, height: 740 })
     await page.goto('http://localhost:3000/portfolio/')
 
+    await expect(page.locator('.site-nav')).toBeHidden()
+    const toggle = page.getByRole('button', { name: 'Abrir menú' })
+    await toggle.click()
+    await expect(page.getByRole('button', { name: 'Cerrar menú' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    )
     const header = page.locator('.site-header')
     const headerBox = await header.boundingBox()
     expect(headerBox).not.toBeNull()
@@ -49,6 +56,17 @@ test('redirects the old archive URL to the portfolio and preserves filters', asy
       exact: true,
     }),
   ).toHaveAttribute('href', '/portfolio/')
+})
+
+test('places the featured homepage card beside the other creations', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('http://localhost:3000/')
+  const cards = page.locator('.home-album__gallery .polaroid-card')
+  if ((await cards.count()) < 3) return
+  const [lead, second, third] = await Promise.all([0, 1, 2].map((i) => cards.nth(i).boundingBox()))
+  expect(lead!.x).toBeLessThan(second!.x)
+  expect(Math.abs(second!.x - third!.x)).toBeLessThan(25)
+  expect(second!.y).toBeLessThan(third!.y)
 })
 
 test('keeps the homepage layout independent of viewport height', async ({ page }) => {

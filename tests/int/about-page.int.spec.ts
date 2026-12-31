@@ -17,3 +17,14 @@ test('about page offers the social profiles inside the card', () => {
     'X',
   ])
 })
+
+test('about page lists three real section links and one descriptive row', () => {
+  const doc = new DOMParser().parseFromString(renderToStaticMarkup(AboutPage()), 'text/html')
+  const links = [...doc.querySelectorAll('.about-find a')]
+  expect(links.map((link) => link.getAttribute('href'))).toEqual([
+    '/portfolio',
+    '/patrones-gratis',
+    '/recomendaciones',
+  ])
+  expect(doc.querySelector('.about-find')?.textContent).toContain('Y mucha inspiración')
+})

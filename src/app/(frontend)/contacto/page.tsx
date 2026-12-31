@@ -1,5 +1,5 @@
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
-import { FlowerSprig } from '@/components/FlowerSprig'
+import { DecorativeSticker, ScrapbookNote } from '@/components/scrapbook'
 import '../personal-pages.css'
 
 export const metadata = {
@@ -16,20 +16,49 @@ export const metadata = {
 export default function ContactPage() {
   return (
     <main className="personal-page site-shell">
-      <div className="personal-page__heading">
-        <p className="eyebrow">Contacto</p>
-        <h1>
-          Hablemos pronto<span aria-hidden="true">.</span>
-        </h1>
-        <p className="personal-page__note">
-          Una notita para ti <span aria-hidden="true">✳</span>
-        </p>
-      </div>
+      <header className="archive__header archive-hero personal-page__heading personal-page__heading--contact">
+        <div className="archive-hero__copy">
+          <h1>
+            Hablemos pronto<span aria-hidden="true">.</span>
+          </h1>
+          <ScrapbookNote className="archive__note">
+            <p className="post-it-note__caption">
+              Una notita para ti <span aria-hidden="true">✳</span>
+            </p>
+          </ScrapbookNote>
+        </div>
+        <div
+          className="archive-hero__art personal-page__scene contact-hero__scene"
+          aria-hidden="true"
+        >
+          <DecorativeSticker
+            className="contact-hero__envelope"
+            src="/images/contact-envelope.webp"
+            width={512}
+            height={512}
+            priority
+          />
+          <DecorativeSticker
+            className="contact-hero__flower"
+            src="/images/crochet-flower-pink.webp"
+            width={480}
+            height={343}
+          />
+        </div>
+      </header>
 
       <section className="personal-card contact-card" aria-labelledby="contact-title">
-        <div className="contact-card__letter" aria-hidden="true">
-          <span>♡</span>
-          <span>para ti</span>
+        <div className="contact-card__art" aria-hidden="true">
+          <span className="contact-card__doily" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="contact-card__illustration"
+            src="/images/contact-envelope.webp"
+            alt=""
+            width={512}
+            height={512}
+            decoding="async"
+          />
         </div>
         <div className="contact-card__content">
           <p className="personal-card__label">Sigamos en contacto</p>
@@ -40,10 +69,39 @@ export default function ContactPage() {
           </a>
           <p className="contact-card__handle">@miscositasymas</p>
         </div>
-        <FlowerSprig className="personal-card__flowers" />
+        <DecorativeSticker
+          className="contact-card__thread"
+          src="/images/thread-heart.svg"
+          width={300}
+          height={100}
+        />
       </section>
+
+      <div className="contact-garland" aria-hidden="true">
+        <DecorativeSticker
+          className="contact-garland__flower contact-garland__flower--left"
+          src="/images/crochet-flower-pink.webp"
+          width={480}
+          height={343}
+        />
+        <DecorativeSticker
+          className="contact-garland__flower contact-garland__flower--middle"
+          src="/images/crochet-flower-pink.webp"
+          width={480}
+          height={343}
+        />
+        <DecorativeSticker
+          className="contact-garland__flower contact-garland__flower--right"
+          src="/images/crochet-flower-pink.webp"
+          width={480}
+          height={343}
+        />
+      </div>
+
       <p className="personal-page__signoff">
-        Nos encontramos por allí <span aria-hidden="true">♡</span>
+        <span>
+          Nos encontramos por allí <span aria-hidden="true">♡</span>
+        </span>
       </p>
     </main>
   )

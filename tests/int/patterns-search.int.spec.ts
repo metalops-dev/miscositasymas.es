@@ -59,7 +59,7 @@ test('combines the published pattern eligibility with name and category filters'
     }),
   )
   expect(html).toContain('work-grid')
-  expect(html).toContain('Ver patrón ↗')
+  expect(html).toContain('Ver patrón')
   expect(html).toContain('/patrones-gratis?categoria=crochet&amp;q=Oso&amp;pagina=3')
   expect(html).toContain('action="/patrones-gratis"')
   expect(await generateMetadata({ searchParams: Promise.resolve({ q: 'oso' }) })).toMatchObject({
@@ -116,7 +116,7 @@ test('infinite loading carries filters and renders links to patterns', async () 
       { cache: 'no-store' },
     ),
   )
-  expect(await screen.findByRole('link', { name: 'Ver patrón ↗' })).toBeTruthy()
+  expect(await screen.findByRole('link', { name: 'Ver patrón' })).toBeTruthy()
 })
 
 test('API forwards the availability filter to the pattern query', async () => {

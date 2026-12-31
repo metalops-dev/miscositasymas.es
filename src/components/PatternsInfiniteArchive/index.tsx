@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { archiveCopy, YarnBall } from '@/components/ArchiveFeedback'
 import { PatternEntry, type PatternWork } from '@/components/PatternEntry'
+import { DecorativeSticker, StitchedBoard } from '@/components/scrapbook'
 
 export function PatternsInfiniteArchive({
   initialDocs,
@@ -72,10 +73,23 @@ export function PatternsInfiniteArchive({
   return (
     <>
       {docs.length ? (
-        <div className={`work-grid${docs.length < 4 ? ' work-grid--few' : ''}`}>
-          {docs.map((work) => (
-            <PatternEntry key={work.id} work={work} />
-          ))}
+        <div className="archive-results patterns-results">
+          <StitchedBoard
+            tone="cream"
+            className={`work-grid archive-gallery${nextPage === null && !loading && !error ? ' archive-gallery--settled' : ''}`}
+          >
+            {docs.map((work) => (
+              <PatternEntry key={work.id} work={work} />
+            ))}
+          </StitchedBoard>
+          {nextPage === null && !loading && !error && docs.length <= 2 && (
+            <DecorativeSticker
+              className="archive-results__yarn patterns-results__yarn"
+              src="/images/category-materials.webp"
+              width={512}
+              height={512}
+            />
+          )}
         </div>
       ) : (
         <div className="archive__empty">

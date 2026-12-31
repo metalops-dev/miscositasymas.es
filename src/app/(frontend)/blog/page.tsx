@@ -2,7 +2,6 @@ import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { FlowerSprig } from '@/components/FlowerSprig'
 import { Media } from '@/components/Media'
 import { RSSBanner } from '@/components/RSSBanner'
 import configPromise from '@payload-config'
@@ -88,7 +87,15 @@ export default async function BlogPage({
             Ideas, procesos y pequeñas historias de Mis Cositas y Más.
           </p>
         </div>
-        <FlowerSprig className="blog-page__flowers" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="blog-page__flowers"
+          src="/images/flower-doodle.svg"
+          alt=""
+          aria-hidden="true"
+          width={120}
+          height={120}
+        />
       </header>
 
       {posts.docs.length > 0 ? (
@@ -128,19 +135,30 @@ export default async function BlogPage({
         </div>
       ) : (
         <div className="blog-empty">
-          <h2>El cuaderno está esperando sus primeras historias</h2>
-          <p>
-            Aún no hay entradas publicadas. Mientras tanto, puedes pasear por las creaciones o
-            descubrir algún patrón.
-          </p>
-          <div className="blog-empty__actions">
-            <Link className="button-link" href="/portfolio">
-              Explorar el portfolio
-            </Link>
-            <Link className="text-link" href="/patrones-gratis">
-              Ver patrones gratis →
-            </Link>
+          <div className="blog-empty__copy">
+            <h2>El cuaderno está esperando sus primeras historias</h2>
+            <p>
+              Aún no hay entradas publicadas. Mientras tanto, puedes pasear por las creaciones o
+              descubrir algún patrón.
+            </p>
+            <div className="blog-empty__actions">
+              <Link className="button-link" href="/portfolio">
+                Explorar el portfolio
+              </Link>
+              <Link className="text-link" href="/patrones-gratis">
+                Ver patrones gratis →
+              </Link>
+            </div>
           </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="blog-empty__illustration"
+            src="/images/blog-empty-notebook.webp"
+            alt=""
+            width={512}
+            height={512}
+            decoding="async"
+          />
         </div>
       )}
       {posts.totalPages > 1 && (

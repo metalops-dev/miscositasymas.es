@@ -1,21 +1,14 @@
 'use client'
 
 import { useDeferredValue, useMemo, useState } from 'react'
-import { ExternalLink, Search } from 'lucide-react'
+import { Search } from 'lucide-react'
 
-import { Media } from '@/components/Media'
-import type { Product } from '@/payload-types'
+import { RecommendationCard, type RecommendationCardItem } from '@/components/RecommendationCard'
+import { DecorativeSticker } from '@/components/scrapbook'
 import { categoryIcon } from '@/utilities/categoryIcons'
-import {
-  filterRecommendations,
-  type Recommendation,
-  type RecommendationSort,
-} from '@/utilities/recommendations'
+import { filterRecommendations, type RecommendationSort } from '@/utilities/recommendations'
 
-export type RecommendationCatalogItem = Recommendation & {
-  image?: Product['image']
-  icon?: string | null
-}
+export type RecommendationCatalogItem = RecommendationCardItem
 
 const PAGE_SIZE = 6
 
@@ -39,169 +32,159 @@ export function RecommendationsCatalog({
     [items, deferredQuery, category, sort],
   )
   const visibleItems = filtered.slice(0, visible)
+  const hasFilters = query.trim().length > 0 || category !== 'all'
   const resetPagination = () => setVisible(PAGE_SIZE)
+  const resetFilters = () => {
+    setQuery('')
+    setCategory('all')
+    resetPagination()
+  }
 
   return (
     <section className="recommendations-catalog" aria-labelledby="recomendaciones-listado">
-      <div className="recommendations-catalog__heading">
-        <div>
-          <h2 id="recomendaciones-listado">Explora las recomendaciones</h2>
-          <p className="recommendations-catalog__intro">
-            Materiales, herramientas y libros que me acompañan cuando toca sentarse con calma a
-            tejer. Una lista sencilla para encontrar lo que necesitas sin perderte entre mil
-            opciones.
-          </p>
-          <p className="recommendations-catalog__count">
-            {filtered.length} {filtered.length === 1 ? 'recomendación' : 'recomendaciones'}
-          </p>
+      <h2 id="recomendaciones-listado" className="sr-only">
+        Explora las recomendaciones
+      </h2>
+
+      <div className="recommendations-filters stitched-board stitched-board--pink">
+        <div className="recommendations-filters__top">
+          <p className="recommendations-filters__title">¿Qué estás buscando?</p>
+          <form className="recommendations-searchbar" onSubmit={(event) => event.preventDefault()}>
+            <label className="recommendations-search">
+              <span className="sr-only">Buscar recomendaciones</span>
+              <Search size={18} aria-hidden="true" />
+              <input
+                type="search"
+                value={query}
+                onChange={(event) => {
+                  setQuery(event.target.value)
+                  resetPagination()
+                }}
+                placeholder="Buscar una recomendación..."
+              />
+            </label>
+            <button type="submit" className="recommendations-searchbar__submit">
+              Buscar
+            </button>
+          </form>
         </div>
-        <p className="recommendations-catalog__note">Hechas para disfrutar del proceso ♡</p>
-      </div>
 
-      <div className="recommendations-toolbar">
-        <label className="recommendations-search">
-          <span className="sr-only">Buscar recomendaciones</span>
-          <Search size={18} aria-hidden="true" />
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => {
-              setQuery(event.target.value)
-              resetPagination()
-            }}
-            placeholder="Buscar por nombre o tema"
-          />
-        </label>
-
-        <label className="recommendations-sort">
-          <span>Ordenar</span>
-          <select
-            value={sort}
-            onChange={(event) => {
-              setSort(event.target.value as RecommendationSort)
-              resetPagination()
-            }}
-          >
-            <option value="recommended">Selección curada</option>
-            <option value="name-asc">Nombre: A a Z</option>
-            <option value="name-desc">Nombre: Z a A</option>
-          </select>
-        </label>
-      </div>
-
-      <fieldset className="recommendations-categories">
-        <legend className="sr-only">Filtrar por categoría</legend>
-        <button
-          type="button"
-          className="recommendations-chip"
-          aria-pressed={category === 'all'}
-          onClick={() => {
-            setCategory('all')
-            resetPagination()
-          }}
-        >
-          Todas
-        </button>
-        {categories.map((item) => {
-          const Icon = categoryIcon(item.icon)
-          return (
+        <div className="recommendations-toolbar">
+          <fieldset className="recommendations-categories">
+            <legend className="sr-only">Filtrar por categoría</legend>
             <button
               type="button"
               className="recommendations-chip"
-              aria-pressed={category === item.title}
-              key={item.title}
+              aria-pressed={category === 'all'}
               onClick={() => {
-                setCategory(item.title)
+                setCategory('all')
                 resetPagination()
               }}
             >
-              <Icon size={14} aria-hidden="true" />
-              {item.title}
+              Todas
             </button>
-          )
-        })}
-      </fieldset>
+            {categories.map((item) => {
+              const Icon = categoryIcon(item.icon)
+              return (
+                <button
+                  type="button"
+                  className="recommendations-chip"
+                  aria-pressed={category === item.title}
+                  key={item.title}
+                  onClick={() => {
+                    setCategory(item.title)
+                    resetPagination()
+                  }}
+                >
+                  <Icon size={14} aria-hidden="true" />
+                  {item.title}
+                </button>
+              )
+            })}
+          </fieldset>
 
-      {visibleItems.length > 0 ? (
-        <div className="recommendations-grid">
-          {visibleItems.map((item) => {
-            const Icon = categoryIcon(item.icon)
-            const image = typeof item.image === 'object' ? item.image : null
-            return (
-              <article className="recommendations-card" key={item.id}>
-                <div className="recommendations-card__art">
-                  {image ? (
-                    <Media
-                      resource={image}
-                      className="recommendations-card__art-media"
-                      imgClassName="recommendations-card__photo"
-                      size="(min-width: 64rem) 25vw, (min-width: 48rem) 50vw, 100vw"
-                    />
-                  ) : (
-                    <Icon size={34} strokeWidth={1.5} aria-hidden="true" />
-                  )}
-                  <span className="recommendations-card__art-label">{item.category}</span>
-                </div>
-                <div className="recommendations-card__body">
-                  <p className="recommendations-card__category">{item.category}</p>
-                  <h3>{item.title}</h3>
-                  <p className="recommendations-card__description">{item.description}</p>
-                  <a
-                    className="recommendations-card__link"
-                    href={item.url}
-                    target="_blank"
-                    rel={
-                      affiliate ? 'sponsored nofollow noopener noreferrer' : 'noopener noreferrer'
-                    }
-                  >
-                    Ver opciones en Amazon
-                    <ExternalLink size={16} aria-hidden="true" />
-                  </a>
-                </div>
-              </article>
-            )
-          })}
+          <label className="recommendations-sort">
+            <span>Ordenar</span>
+            <select
+              value={sort}
+              onChange={(event) => {
+                setSort(event.target.value as RecommendationSort)
+                resetPagination()
+              }}
+            >
+              <option value="recommended">Selección curada</option>
+              <option value="name-asc">Nombre: A a Z</option>
+              <option value="name-desc">Nombre: Z a A</option>
+            </select>
+          </label>
         </div>
-      ) : (
-        <output className="recommendations-empty">
-          {items.length === 0 ? (
-            <>
-              <p>Aún no hay recomendaciones publicadas.</p>
-              <p>Vuelve pronto para descubrir nuevas cositas.</p>
-            </>
-          ) : (
-            <>
-              <p>No he encontrado nada con esa búsqueda.</p>
-              <button
-                type="button"
-                onClick={() => {
-                  setQuery('')
-                  setCategory('all')
-                  resetPagination()
-                }}
-              >
-                Limpiar filtros
-              </button>
-            </>
-          )}
-        </output>
-      )}
 
-      {visible < filtered.length && (
-        <button
-          type="button"
-          className="recommendations-more"
-          onClick={() => setVisible((current) => current + PAGE_SIZE)}
-        >
-          Ver más recomendaciones
-        </button>
-      )}
+        <div className="recommendations-meta">
+          <p className="recommendations-catalog__count">
+            {filtered.length} {filtered.length === 1 ? 'recomendación' : 'recomendaciones'}
+          </p>
+          {hasFilters && (
+            <button type="button" className="recommendations-clear" onClick={resetFilters}>
+              Limpiar filtros
+            </button>
+          )}
+        </div>
+      </div>
 
       <p className="recommendations-catalog__disclosure">
         {affiliate
           ? 'Como afiliada de Amazon, puedo recibir una pequeña comisión por las compras que cumplan los requisitos, sin coste adicional para ti.'
           : 'Estos enlaces llevan a búsquedas externas de Amazon. Los precios y la disponibilidad pueden cambiar.'}
       </p>
+
+      <div className="recommendations-notebook stitched-board stitched-board--cream">
+        {visibleItems.length > 0 ? (
+          <div className="recommendations-grid">
+            {visibleItems.map((item) => (
+              <RecommendationCard key={item.id} item={item} affiliate={affiliate} />
+            ))}
+          </div>
+        ) : (
+          <output className="recommendations-empty">
+            <DecorativeSticker
+              className="recommendations-empty__art"
+              src="/images/category-materials.webp"
+              width={512}
+              height={512}
+            />
+            {items.length === 0 ? (
+              <>
+                <p>Aún no hay recomendaciones publicadas.</p>
+                <p>Vuelve pronto para descubrir nuevas cositas.</p>
+              </>
+            ) : (
+              <>
+                <p>No he encontrado nada con esa búsqueda.</p>
+                <p>Prueba con otra palabra o categoría.</p>
+                <button type="button" onClick={resetFilters}>
+                  Limpiar filtros
+                </button>
+              </>
+            )}
+          </output>
+        )}
+
+        {visible < filtered.length && (
+          <button
+            type="button"
+            className="recommendations-more"
+            onClick={() => setVisible((current) => current + PAGE_SIZE)}
+          >
+            Ver más recomendaciones
+          </button>
+        )}
+
+        {filtered.length > 0 && (
+          <p className="recommendations-endnote">
+            Más recomendaciones próximamente <span aria-hidden="true">♡</span>
+          </p>
+        )}
+      </div>
     </section>
   )
 }

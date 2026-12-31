@@ -45,6 +45,7 @@ export function WorkArchiveFilters({
           </label>
           <div className="archive__search-controls">
             {category && <input type="hidden" name="categoria" value={category.slug} />}
+            {patternOnly && <input type="hidden" name="patron" value="1" />}
             <input
               id="work-search"
               type="search"
