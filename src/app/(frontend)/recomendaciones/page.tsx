@@ -30,17 +30,21 @@ export default async function RecommendationsPage() {
     payload.find({ collection: 'products', depth: 1, limit: 0, sort: 'title' }),
     payload.find({ collection: 'product-categories', depth: 0, limit: 0, sort: 'title' }),
   ])
-  const items = products.docs.map((product) => ({
-    id: String(product.id),
-    title: product.title,
-    description: product.description,
-    category: typeof product.category === 'object' ? product.category.title : '',
-    image: product.image,
-    url: recommendationUrl(
-      `https://www.amazon.es/dp/${encodeURIComponent(product.asin)}`,
-      affiliateTag,
-    ),
-  }))
+  const items = products.docs.map((product) => {
+    const category = typeof product.category === 'object' ? product.category : null
+    return {
+      id: String(product.id),
+      title: product.title,
+      description: product.description,
+      category: category?.title ?? '',
+      icon: category?.icon ?? null,
+      image: product.image,
+      url: recommendationUrl(
+        `https://www.amazon.es/dp/${encodeURIComponent(product.asin)}`,
+        affiliateTag,
+      ),
+    }
+  })
 
   return (
     <main className="site-shell recommendations-page">
@@ -61,7 +65,7 @@ export default async function RecommendationsPage() {
 
       <RecommendationsCatalog
         items={items}
-        categories={categories.docs.map((category) => category.title)}
+        categories={categories.docs.map(({ title, icon }) => ({ title, icon }))}
         affiliate={Boolean(affiliateTag)}
       />
     </main>

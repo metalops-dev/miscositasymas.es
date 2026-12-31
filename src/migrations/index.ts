@@ -9,6 +9,7 @@ import * as migration_20261223_061504_work_pattern_links from './20261223_061504
 import * as migration_20261223_105652_work_instagram_url from './20261223_105652_work_instagram_url'
 import * as migration_20261229_053515_add_products from './20261229_053515_add_products'
 import * as migration_20261231_041223_product_categories from './20261231_041223_product_categories'
+import * as migration_20261231_042817_product_category_icons from './20261231_042817_product_category_icons'
 
 export const migrations = [
   {
@@ -65,5 +66,10 @@ export const migrations = [
     up: migration_20261231_041223_product_categories.up,
     down: migration_20261231_041223_product_categories.down,
     name: '20261231_041223_product_categories',
+  },
+  {
+    up: migration_20261231_042817_product_category_icons.up,
+    down: migration_20261231_042817_product_category_icons.down,
+    name: '20261231_042817_product_category_icons',
   },
 ]

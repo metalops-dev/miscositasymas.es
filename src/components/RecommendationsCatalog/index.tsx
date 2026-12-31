@@ -1,33 +1,21 @@
 'use client'
 
 import { useDeferredValue, useMemo, useState } from 'react'
-import { BookOpen, ExternalLink, Package, Scissors, Search, ShoppingBag } from 'lucide-react'
+import { ExternalLink, Search } from 'lucide-react'
 
 import { Media } from '@/components/Media'
 import type { Product } from '@/payload-types'
+import { categoryIcon } from '@/utilities/categoryIcons'
 import {
   filterRecommendations,
   type Recommendation,
   type RecommendationSort,
 } from '@/utilities/recommendations'
 
-export type RecommendationCatalogItem = Recommendation & { image?: Product['image'] }
-
-const categoryIcons: Record<string, typeof Package> = {
-  materiales: Package,
-  herramientas: Scissors,
-  libros: BookOpen,
-  accesorios: ShoppingBag,
+export type RecommendationCatalogItem = Recommendation & {
+  image?: Product['image']
+  icon?: string | null
 }
-
-const iconFor = (category: string) =>
-  categoryIcons[
-    category
-      .normalize('NFD')
-      .replace(/\p{Diacritic}/gu, '')
-      .toLowerCase()
-      .trim()
-  ] ?? Package
 
 const PAGE_SIZE = 6
 
@@ -37,7 +25,7 @@ export function RecommendationsCatalog({
   affiliate,
 }: {
   items: RecommendationCatalogItem[]
-  categories: string[]
+  categories: { title: string; icon?: string | null }[]
   affiliate: boolean
 }) {
   const [query, setQuery] = useState('')
@@ -109,26 +97,30 @@ export function RecommendationsCatalog({
         >
           Todas
         </button>
-        {categories.map((item) => (
-          <button
-            type="button"
-            className="recommendations-chip"
-            aria-pressed={category === item}
-            key={item}
-            onClick={() => {
-              setCategory(item)
-              resetPagination()
-            }}
-          >
-            {item}
-          </button>
-        ))}
+        {categories.map((item) => {
+          const Icon = categoryIcon(item.icon)
+          return (
+            <button
+              type="button"
+              className="recommendations-chip"
+              aria-pressed={category === item.title}
+              key={item.title}
+              onClick={() => {
+                setCategory(item.title)
+                resetPagination()
+              }}
+            >
+              <Icon size={14} aria-hidden="true" />
+              {item.title}
+            </button>
+          )
+        })}
       </fieldset>
 
       {visibleItems.length > 0 ? (
         <div className="recommendations-grid">
           {visibleItems.map((item) => {
-            const Icon = iconFor(item.category)
+            const Icon = categoryIcon(item.icon)
             const image = typeof item.image === 'object' ? item.image : null
             return (
               <article className="recommendations-card" key={item.id}>

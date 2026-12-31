@@ -838,6 +838,28 @@ export interface ProductCategory {
   id: number;
   title: string;
   /**
+   * Se muestra en el filtro y en las recomendaciones sin imagen.
+   */
+  icon:
+    | 'package'
+    | 'scissors'
+    | 'book-open'
+    | 'shopping-bag'
+    | 'palette'
+    | 'ruler'
+    | 'wrench'
+    | 'pen-tool'
+    | 'sparkles'
+    | 'heart'
+    | 'gift'
+    | 'layers'
+    | 'boxes'
+    | 'hammer'
+    | 'lightbulb'
+    | 'graduation-cap'
+    | 'truck'
+    | 'tag';
+  /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
   generateSlug?: boolean | null;
@@ -1470,6 +1492,7 @@ export interface ProductsSelect<T extends boolean = true> {
  */
 export interface ProductCategoriesSelect<T extends boolean = true> {
   title?: T;
+  icon?: T;
   generateSlug?: T;
   slug?: T;
   updatedAt?: T;
