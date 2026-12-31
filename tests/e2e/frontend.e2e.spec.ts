@@ -1,4 +1,5 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
+import { cleanupTestWork, seedTestWork } from '../helpers/seedWork'
 
 test('can load the homepage', async ({ page }) => {
   const response = await page.goto('http://localhost:3000')
@@ -12,6 +13,15 @@ test('can load the homepage', async ({ page }) => {
 })
 
 test('keeps navigation and the portfolio usable on narrow screens', async ({ page }) => {
+  const work = await seedTestWork()
+  try {
+    await assertNarrowScreens(page)
+  } finally {
+    await cleanupTestWork(work)
+  }
+})
+
+async function assertNarrowScreens(page: Page) {
   for (const width of [320, 375, 481]) {
     await page.setViewportSize({ width, height: 740 })
     await page.goto('http://localhost:3000/portfolio/')
@@ -45,7 +55,7 @@ test('keeps navigation and the portfolio usable on narrow screens', async ({ pag
       expect(button!.height).toBeLessThan(80)
     }
   }
-})
+}
 
 test('redirects the old archive URL to the portfolio and preserves filters', async ({ page }) => {
   await page.goto('http://localhost:3000/obras?categoria=tejido')
