@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import {
+  getAdminRedirectUrl,
   isAdminHostRequest,
   normalizeHostname,
   shouldBlockAdminRequest,
@@ -15,6 +16,11 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL('/admin/', request.url), 308)
   }
 
+  const redirectUrl = getAdminRedirectUrl({ hostname, pathname, search: request.nextUrl.search })
+  if (redirectUrl) {
+    return NextResponse.redirect(redirectUrl, 308)
+  }
+
   if (shouldBlockAdminRequest({ hostname, pathname })) {
     return new NextResponse('Not Found', { status: 404 })
   }
@@ -23,5 +29,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/', '/admin/:path*', '/api/:path*'],
+  matcher: ['/', '/admin', '/admin/:path*', '/api/:path*'],
 }
