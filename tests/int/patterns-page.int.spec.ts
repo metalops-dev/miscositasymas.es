@@ -89,7 +89,7 @@ test('offers a work link when a tagged creation has no external pattern URL', as
 test('shows an empty state and rejects invalid or out of range pages', async () => {
   find.mockResolvedValue({ docs: [], totalPages: 0, hasNextPage: false })
   expect(renderToStaticMarkup(await PatternsPage({ searchParams: Promise.resolve({}) }))).toContain(
-    'Todavía no hay patrones disponibles',
+    'Parece que este ovillo se nos ha escapado',
   )
   await expect(PatternsPage({ searchParams: Promise.resolve({ pagina: '0' }) })).rejects.toThrow(
     'not found',

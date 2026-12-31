@@ -118,12 +118,14 @@ test('stops automatic loading after an error and allows a manual retry', async (
     }),
   )
 
-  await screen.findByText('No se pudieron cargar más creaciones.')
+  await screen.findByText('Se nos ha enredado el hilo. ¿Volvemos a intentarlo?')
   expect(fetchMock).toHaveBeenCalledTimes(1)
   await act(async () => {
     fireEvent.click(screen.getByRole('button', { name: 'Reintentar' }))
   })
-  await waitFor(() => expect(screen.getByText(/No hay creaciones en el portfolio/)).toBeTruthy())
+  await waitFor(() =>
+    expect(screen.getByText(/Parece que este ovillo se nos ha escapado/)).toBeTruthy(),
+  )
   expect(fetchMock).toHaveBeenCalledTimes(2)
 })
 
@@ -175,8 +177,8 @@ test('retries a cached 404 without treating it as an exhausted archive', async (
     }),
   )
   fireEvent.click(screen.getByRole('button', { name: 'Ver más creaciones' }))
-  await screen.findByText('No se pudieron cargar más creaciones.')
-  expect(screen.queryByText(/No hay creaciones/)).toBeNull()
+  await screen.findByText('Se nos ha enredado el hilo. ¿Volvemos a intentarlo?')
+  expect(screen.queryByText(/Parece que este ovillo se nos ha escapado/)).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: 'Reintentar' }))
   await screen.findByText('Nueva')
   expect(fetchMock).toHaveBeenNthCalledWith(1, '/api/works-archive?page=2&categoria=crochet', {

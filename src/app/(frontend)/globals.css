@@ -348,9 +348,9 @@ button:focus-visible {
   align-items: start;
   gap: 1rem;
   padding: clamp(1.25rem, 3vw, 2.5rem);
-  border: 1px solid var(--line);
+  border: 2px dashed color-mix(in oklch, var(--thread) 34%, transparent);
   border-radius: 2rem .8rem 2rem .8rem;
-  background: repeating-linear-gradient(to bottom, transparent 0 2.4rem, color-mix(in oklch, var(--thread) 10%, transparent) 2.4rem 2.45rem), var(--peach);
+  background: var(--butter) url('/images/linen-cream-repeat.webp') repeat;
   box-shadow: 6px 7px 0 color-mix(in oklch, var(--thread) 15%, transparent);
 }
 
@@ -366,20 +366,21 @@ button:focus-visible {
 .home-album__gallery .work-card:first-child picture { position: absolute; inset: 0; display: block; }
 .home-album__gallery .work-card:nth-child(2) { transform: rotate(3deg); }
 .home-album__gallery .work-card:nth-child(3) { transform: rotate(-2deg); }
-.home-album__gallery .work-card:nth-child(2)::before { background: color-mix(in oklch, var(--lilac) 85%, transparent); transform: rotate(6deg); }
-.home-album__gallery .work-card:nth-child(3)::before { background: color-mix(in oklch, var(--paper) 75%, transparent); transform: rotate(-8deg); }
 .home-album__gallery .work-card::before {
   content: '';
   position: absolute;
   z-index: 3;
-  top: -.45rem;
-  left: 35%;
-  width: 30%;
-  height: 1rem;
-  background: color-mix(in oklch, var(--butter) 80%, transparent);
+  top: -.5rem;
+  left: 34%;
+  width: 32%;
+  height: 1.15rem;
+  background: url('/images/washi-polka.webp') center / 100% 100% no-repeat;
   transform: rotate(-4deg);
   pointer-events: none;
 }
+.home-album__gallery .work-card:first-child::before { background-image: url('/images/washi-gingham.webp'); transform: rotate(-6deg); }
+.home-album__gallery .work-card:nth-child(2)::before { background-image: url('/images/washi-grid.webp'); transform: rotate(5deg); }
+.home-album__gallery .work-card:nth-child(3)::before { background-image: url('/images/washi-polka.webp'); transform: rotate(-8deg); }
 .home-album__gallery .work-card .work-card__image { border-radius: .35rem; box-shadow: none; }
 .home-album__gallery .work-card__body { padding: .65rem .25rem .9rem; }
 .home-album__gallery .work-card:first-child .work-card__body h2 { font-size: clamp(1.1rem, 2vw, 1.7rem); }
@@ -467,6 +468,10 @@ button:focus-visible {
   border-radius: .5rem 2rem .5rem 2rem;
   background: repeating-linear-gradient(to bottom, var(--paper) 0 2.4rem, color-mix(in oklch, var(--line) 28%, var(--paper)) 2.4rem 2.45rem);
   box-shadow: 4px 5px 0 color-mix(in oklch, var(--thread) 12%, transparent);
+}
+.archive .work-grid.archive-gallery {
+  border: 2px dashed color-mix(in oklch, var(--thread) 30%, transparent);
+  background: var(--paper) url('/images/paper-cream-repeat.webp') repeat;
 }
 .home-works__flowers {
   position: absolute;
@@ -566,10 +571,10 @@ button:focus-visible {
 .polaroid-card:focus-within .work-card__action,
 .polaroid-card:hover .patterns-card__action,
 .polaroid-card:focus-within .patterns-card__action { text-decoration: underline; }
-.polaroid-card::before { content: ''; position: absolute; z-index: 3; top: -.45rem; left: 35%; width: 30%; height: 1rem; background: repeating-linear-gradient(115deg, rgb(255 255 255 / .32) 0 .3rem, transparent .3rem .65rem), color-mix(in oklch, var(--butter) 92%, transparent); transform: rotate(-4deg); pointer-events: none; }
-.polaroid-card:nth-child(4n + 2)::before { background: repeating-linear-gradient(115deg, rgb(255 255 255 / .32) 0 .3rem, transparent .3rem .65rem), color-mix(in oklch, var(--lilac) 92%, transparent); transform: rotate(6deg); }
-.polaroid-card:nth-child(4n + 3)::before { background: repeating-linear-gradient(115deg, rgb(255 255 255 / .32) 0 .3rem, transparent .3rem .65rem), color-mix(in oklch, var(--peach) 92%, transparent); transform: rotate(-7deg); }
-.polaroid-card:nth-child(4n)::before { background: repeating-linear-gradient(115deg, rgb(255 255 255 / .32) 0 .3rem, transparent .3rem .65rem), color-mix(in oklch, var(--thread) 28%, var(--paper)); transform: rotate(8deg); }
+.polaroid-card::before { content: ''; position: absolute; z-index: 3; top: -.5rem; left: 34%; width: 32%; height: 1.15rem; background: url('/images/washi-gingham.webp') center / 100% 100% no-repeat; transform: rotate(-4deg); pointer-events: none; }
+.polaroid-card:nth-child(4n + 2)::before { background-image: url('/images/washi-polka.webp'); transform: rotate(6deg); }
+.polaroid-card:nth-child(4n + 3)::before { background-image: url('/images/washi-grid.webp'); transform: rotate(-7deg); }
+.polaroid-card:nth-child(4n)::before { background-image: url('/images/washi-gingham.webp'); transform: rotate(8deg); }
 .polaroid-card .work-card { display: flex; flex: 1; flex-direction: column; }
 .polaroid-card .work-card__image { border-radius: .35rem; }
 .polaroid-card .work-card__body { padding: .65rem .25rem .9rem; }
@@ -650,9 +655,9 @@ button:focus-visible {
   margin-bottom: 1.75rem;
   padding: clamp(.9rem, 2vw, 1.35rem) clamp(1rem, 2.4vw, 1.6rem);
   padding-right: clamp(5rem, 8vw, 7rem);
-  border: 2px dashed var(--line);
+  border: 2px dashed color-mix(in oklch, var(--thread) 32%, transparent);
   border-radius: 2rem .8rem 2rem .8rem;
-  background: repeating-linear-gradient(to bottom, transparent 0 2.4rem, color-mix(in oklch, var(--thread) 10%, transparent) 2.4rem 2.45rem), var(--peach);
+  background: var(--peach) url('/images/paper-pink-repeat.webp') repeat;
 }
 .archive__filter-label { grid-area: label; margin: 0; font-size: clamp(1.05rem, 1.7vw, 1.2rem); font-weight: 700; }
 .archive__filters > search { grid-area: search; }
@@ -730,9 +735,16 @@ button:focus-visible {
 @media (min-width: 48rem) { .post-page__related .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .random-work-button { display: block; margin: 1rem auto 0; border: 2px solid var(--ink); border-radius: 1.2rem .4rem 1.2rem .4rem; background: var(--butter); padding: .7rem 1rem; color: var(--ink); font: inherit; font-weight: 700; box-shadow: 3px 3px 0 var(--berry); cursor: pointer; transition: transform 160ms ease-out, box-shadow 160ms ease-out; }
 .random-work-button:disabled { cursor: wait; opacity: .7; }
-.yarn-loader { display: inline-flex; align-items: center; gap: .35rem; }
-.yarn-loader span { display: inline-block; animation: yarn-wiggle 900ms ease-in-out infinite; }
-@keyframes yarn-wiggle { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg) translateY(-2px); } }
+.yarn-ball { display: block; width: 5rem; max-width: 100%; height: auto; }
+.yarn-ball--spinning { animation: yarn-sway 1.4s ease-in-out infinite; }
+@keyframes yarn-sway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg) translateY(-2px); } }
+.archive-loader__status { display: inline-flex; align-items: center; gap: .6rem; color: var(--thread); font-family: cursive; font-size: 1.05rem; }
+.archive-loader__status .yarn-ball { width: 3.6rem; }
+.archive-loader__error { display: grid; justify-items: center; gap: .5rem; max-width: 28rem; }
+.archive-loader__error .yarn-ball { width: 4rem; }
+.archive-loader__error p { margin: 0; }
+.archive-loader__end { display: grid; justify-items: center; gap: .35rem; color: var(--thread); font-family: cursive; font-size: 1.05rem; }
+.archive-loader__end .yarn-ball { width: 5.5rem; }
 .pagination { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 3rem; font-size: .9rem; }
 .pagination a { color: inherit; font-weight: 700; }
 .archive-loader { display: grid; min-height: 7rem; place-items: center; margin-top: 3rem; color: var(--muted-ink); font-size: .9rem; text-align: center; }
@@ -805,11 +817,11 @@ button:focus-visible {
 .recommendations-hero { display: grid; align-items: end; gap: 1.5rem 3rem; padding-block: clamp(3rem, 6vw, 5rem) clamp(2rem, 4vw, 3rem); }
 .recommendations-hero__note { margin: 0 0 1rem; color: var(--thread); font-family: cursive; font-size: clamp(1.15rem, 2vw, 1.5rem); transform: rotate(-2deg); transform-origin: left; }
 .recommendations-hero h1 { max-width: 12ch; margin: 0 0 1.25rem; font-size: clamp(2.75rem, 5vw, 4.5rem); font-weight: 700; letter-spacing: -.055em; line-height: 1.02; text-wrap: balance; }
-.post-it-note { position: relative; margin: 0; padding: 1.5rem 1.35rem 4rem; border-radius: .3rem; background: linear-gradient(180deg, color-mix(in oklch, var(--butter) 80%, white) 0%, var(--butter) 55%); color: var(--muted-ink); box-shadow: 2px 5px 12px oklch(27% .048 348 / .16), 0 1px 0 color-mix(in oklch, var(--line) 60%, transparent); line-height: 1.55; transform: rotate(-1.5deg); }
-.post-it-note::before { content: ''; position: absolute; top: -.65rem; left: 2rem; width: 4rem; height: 1.15rem; background: color-mix(in oklch, var(--lilac) 85%, transparent); transform: rotate(-4deg); }
+.post-it-note { position: relative; margin: 0; padding: 1.5rem 1.35rem 4rem; border-radius: .35rem .5rem .4rem .45rem; background: var(--paper) url('/images/paper-cream.webp') repeat; color: var(--muted-ink); box-shadow: 2px 5px 12px oklch(27% .048 348 / .16), 0 1px 0 color-mix(in oklch, var(--line) 60%, transparent); line-height: 1.55; transform: rotate(-1.5deg); }
+.post-it-note::before { content: ''; position: absolute; top: -.65rem; left: 2rem; width: 4.6rem; height: 1.15rem; background: url('/images/washi-gingham.webp') center / 100% 100% no-repeat; transform: rotate(-4deg); }
 .post-it-note__caption { margin: 0 0 .35rem; color: var(--thread); font-family: cursive; font-size: 1.2rem; line-height: 1.2; transform: rotate(-2deg); transform-origin: left; }
 .post-it-note__text { margin: 0; font-family: cursive; font-size: 1.12rem; line-height: 1.45; }
-.post-it-note__doodle { position: absolute; right: .3rem; bottom: -.3rem; width: 5.25rem; height: auto; color: var(--thread); }
+.post-it-note__doodle { position: absolute; right: .4rem; bottom: .4rem; width: min(52%, 7.5rem); height: auto; }
 .recommendations-catalog { position: relative; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: .5rem 2rem .5rem 2rem; background: repeating-linear-gradient(to bottom, transparent 0 2.4rem, color-mix(in oklch, var(--thread) 8%, transparent) 2.4rem 2.45rem), var(--peach); box-shadow: 4px 5px 0 color-mix(in oklch, var(--thread) 15%, transparent); }
 .recommendations-catalog__heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1rem; }
 .recommendations-catalog__heading h2 { margin: 0; font-size: clamp(1.75rem, 3.5vw, 2.6rem); font-weight: 700; letter-spacing: -.045em; }
@@ -947,9 +959,10 @@ button:focus-visible {
 }
 
 .work-grid--few { grid-template-columns: repeat(auto-fit, minmax(13.5rem, 17rem)); justify-content: center; }
-.archive__empty { padding: clamp(1.25rem, 3vw, 2rem); border: 1px dashed var(--line); border-radius: 1.5rem .6rem 1.5rem .6rem; background: var(--paper); }
+.archive__empty { padding: clamp(1.25rem, 3vw, 2rem); border: 2px dashed color-mix(in oklch, var(--thread) 28%, transparent); border-radius: 1.5rem .6rem 1.5rem .6rem; background: var(--paper) url('/images/paper-cream.webp') repeat; }
+.archive__empty .yarn-ball { width: 4.5rem; margin-bottom: .6rem; }
 .archive__empty p { margin: 0 0 .5rem; max-width: 40rem; line-height: 1.55; }
-.archive__empty p:first-child { font-size: 1.1rem; font-weight: 700; }
+.archive__empty p:first-of-type { font-size: 1.1rem; font-weight: 700; }
 .archive__empty-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.1rem; margin-top: .9rem; }
 .archive__empty-actions a { color: var(--berry); font-weight: 700; text-underline-offset: .2rem; }
 .archive__crosslink { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .75rem; margin-top: 1.75rem; color: var(--muted-ink); font-size: .95rem; }
@@ -958,6 +971,7 @@ button:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation: none !important; }
+  .yarn-ball--spinning { animation: none; }
   .polaroid-card, .polaroid-card:hover, .polaroid-card:focus-within { transform: none; }
   .polaroid-card:hover .work-card__photo, .polaroid-card:focus-within .work-card__photo { transform: none; }
 }
