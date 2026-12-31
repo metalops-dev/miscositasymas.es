@@ -309,15 +309,34 @@ button:focus-visible {
   text-underline-offset: .3rem;
 }
 
-.home-album {
-  display: grid;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-  align-items: center;
-  gap: clamp(2rem, 5vw, 5rem);
-  padding-block: clamp(3rem, 6vw, 5rem) 5rem;
+/* Scrapbook design tokens */
+:root {
+  --scrapbook-texture-paper: url('/images/paper-cream.webp');
+  --scrapbook-texture-paper-repeat: url('/images/paper-cream-repeat.webp');
+  --scrapbook-texture-pink-repeat: url('/images/paper-pink-repeat.webp');
+  --scrapbook-texture-linen-repeat: url('/images/linen-cream-repeat.webp');
+  --scrapbook-stitch-color: color-mix(in oklch, var(--thread) 34%, transparent);
+  --scrapbook-stitch-border: 2px dashed var(--scrapbook-stitch-color);
+  --scrapbook-stitch-inset: .75rem;
+  --scrapbook-shadow-soft: 0 2px 4px oklch(27% .048 348 / .12), 0 10px 18px oklch(27% .048 348 / .14);
+  --scrapbook-shadow-panel: 6px 7px 0 color-mix(in oklch, var(--thread) 15%, transparent), 0 16px 28px oklch(27% .048 348 / .1);
+  --scrapbook-shadow-card: 0 1px 2px oklch(27% .048 348 / .08), 0 7px 16px oklch(27% .048 348 / .13);
+  --scrapbook-radius-note: .35rem .5rem .4rem .45rem;
+  --scrapbook-radius-panel: 2rem .8rem 2rem .8rem;
+  --scrapbook-tape-width: 4.6rem;
+  --scrapbook-tape-height: 1.15rem;
+  --scrapbook-flower-width: clamp(2.9rem, 6.5vw, 6.4rem);
 }
 
-.home-album__intro { max-width: 35rem; }
+.home-album {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(1.75rem, 4vw, 3.75rem);
+  padding-block: clamp(2rem, 4vw, 3.5rem) 4rem;
+}
+
+.home-album__intro { max-width: 36rem; }
 
 .home-album__note {
   margin: 0 0 1rem;
@@ -331,62 +350,67 @@ button:focus-visible {
 
 .home-album__intro h1 {
   max-width: 10ch;
-  margin: 0 0 1.25rem;
-  font-size: clamp(3.2rem, 6vw, 4.5rem);
+  margin: 0 0 1.15rem;
+  font-size: clamp(3.2rem, 6.5vw, 5.2rem);
   font-weight: 700;
   letter-spacing: -.055em;
   line-height: 1.02;
   text-wrap: balance;
 }
 
-.home-album__aside { max-width: 26rem; }
+.home-album__aside { max-width: 29rem; }
 
 .home-album__gallery {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   align-items: start;
-  gap: 1rem;
-  padding: clamp(1.25rem, 3vw, 2.5rem);
-  border: 2px dashed color-mix(in oklch, var(--thread) 34%, transparent);
-  border-radius: 2rem .8rem 2rem .8rem;
-  background: var(--butter) url('/images/linen-cream-repeat.webp') repeat;
-  box-shadow: 6px 7px 0 color-mix(in oklch, var(--thread) 15%, transparent);
+  gap: 1.1rem;
+  padding: clamp(1.5rem, 3.2vw, 2.7rem);
+  border-radius: var(--scrapbook-radius-panel);
+  background: var(--butter) var(--scrapbook-texture-linen-repeat) repeat;
+  box-shadow: var(--scrapbook-shadow-panel);
 }
-
-.home-album__gallery .work-card {
-  position: relative;
-  padding: .55rem .55rem 0;
-  background: var(--paper);
-  box-shadow: 2px 4px 12px oklch(27% .048 348 / .15);
-}
-.home-album__gallery .work-card:first-child { display: flex; grid-row: span 2; align-self: stretch; transform: rotate(-3deg); }
-.home-album__gallery .work-card:first-child a { display: flex; flex: 1; flex-direction: column; }
-.home-album__gallery .work-card:first-child .work-card__image { flex: 1; min-height: 0; aspect-ratio: auto; }
-.home-album__gallery .work-card:first-child picture { position: absolute; inset: 0; display: block; }
-.home-album__gallery .work-card:nth-child(2) { transform: rotate(3deg); }
-.home-album__gallery .work-card:nth-child(3) { transform: rotate(-2deg); }
-.home-album__gallery .work-card::before {
+.home-album__gallery::after {
   content: '';
   position: absolute;
-  z-index: 3;
-  top: -.5rem;
-  left: 34%;
-  width: 32%;
-  height: 1.15rem;
-  background: url('/images/washi-polka.webp') center / 100% 100% no-repeat;
-  transform: rotate(-4deg);
+  inset: var(--scrapbook-stitch-inset);
+  z-index: 0;
+  border: var(--scrapbook-stitch-border);
+  border-radius: 1.55rem .55rem 1.55rem .55rem;
   pointer-events: none;
 }
-.home-album__gallery .work-card:first-child::before { background-image: url('/images/washi-gingham.webp'); transform: rotate(-6deg); }
-.home-album__gallery .work-card:nth-child(2)::before { background-image: url('/images/washi-grid.webp'); transform: rotate(5deg); }
-.home-album__gallery .work-card:nth-child(3)::before { background-image: url('/images/washi-polka.webp'); transform: rotate(-8deg); }
-.home-album__gallery .work-card .work-card__image { border-radius: .35rem; box-shadow: none; }
+.home-album__gallery > :not(.home-album__crochet-flower) { position: relative; z-index: 1; }
+.home-album__crochet-flower {
+  position: absolute;
+  z-index: 2;
+  top: -1.9rem;
+  right: -.9rem;
+  width: var(--scrapbook-flower-width);
+  height: auto;
+  transform: rotate(8deg);
+  filter: drop-shadow(2px 6px 8px oklch(27% .048 348 / .22));
+  pointer-events: none;
+}
+.home-album__gallery .polaroid-card:first-child {
+  display: flex;
+  flex-direction: column;
+  grid-row: span 2;
+  align-self: stretch;
+}
+.home-album__gallery .polaroid-card:first-child .work-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.home-album__gallery .polaroid-card:first-child .work-card__link { display: flex; flex: 1; flex-direction: column; }
+.home-album__gallery .polaroid-card:first-child .work-card__image { flex: 1; min-height: 0; aspect-ratio: auto; }
+.home-album__gallery .polaroid-card:first-child picture { position: absolute; inset: 0; display: block; }
+.home-album__gallery .work-card__image { border-radius: .35rem; box-shadow: none; }
 .home-album__gallery .work-card__body { padding: .65rem .25rem .9rem; }
-.home-album__gallery .work-card:first-child .work-card__body h2 { font-size: clamp(1.1rem, 2vw, 1.7rem); }
+.home-album__gallery .polaroid-card:first-child .work-card__body h2 { font-size: clamp(1.1rem, 2vw, 1.7rem); }
 
 .home-album__flowers {
-  position: static;
   grid-column: 1 / -1;
   justify-self: center;
   width: min(100%, 15rem);
@@ -394,7 +418,7 @@ button:focus-visible {
   text-align: center;
   pointer-events: none;
 }
-.home-flower-sprig { display: block; width: min(100%, 12rem); height: auto; margin: auto; }
+.home-flower-sprig { display: block; width: min(100%, 8rem); height: auto; margin: auto; }
 .home-album__flowers span { display: block; font-family: cursive; font-size: clamp(.9rem, 1.4vw, 1.2rem); transform: rotate(-4deg); }
 
 .eyebrow {
@@ -470,8 +494,8 @@ button:focus-visible {
   box-shadow: 4px 5px 0 color-mix(in oklch, var(--thread) 12%, transparent);
 }
 .archive .work-grid.archive-gallery {
-  border: 2px dashed color-mix(in oklch, var(--thread) 30%, transparent);
-  background: var(--paper) url('/images/paper-cream-repeat.webp') repeat;
+  border: var(--scrapbook-stitch-border);
+  background: var(--paper) var(--scrapbook-texture-paper-repeat) repeat;
 }
 .home-works__flowers {
   position: absolute;
@@ -558,11 +582,7 @@ button:focus-visible {
 .polaroid-card:nth-child(4n + 2) .work-card__image { background: var(--mint); }
 .polaroid-card:nth-child(4n + 3) .work-card__image { background: var(--peach); }
 .polaroid-card:nth-child(4n) .work-card__image { background: var(--butter); }
-.polaroid-card { --tilt-scale: 1; position: relative; display: flex; flex-direction: column; padding: .55rem .55rem 0; border-radius: .2rem; border: 1px solid oklch(88% .025 60 / .7); background: var(--paper); box-shadow: 0 1px 2px oklch(27% .048 348 / .08), 0 7px 16px oklch(27% .048 348 / .13); transform: rotate(calc(var(--tilt, -1.5deg) * var(--tilt-scale))); transition: transform 220ms ease-out, box-shadow 220ms ease-out; }
-.polaroid-card:nth-child(4n + 1) { --tilt: -1.6deg; }
-.polaroid-card:nth-child(4n + 2) { --tilt: 1.2deg; }
-.polaroid-card:nth-child(4n + 3) { --tilt: -1deg; }
-.polaroid-card:nth-child(4n) { --tilt: 1.5deg; }
+.polaroid-card { --tilt: -1.5deg; --tilt-scale: 1; position: relative; display: flex; flex-direction: column; padding: .55rem .55rem 0; border-radius: .2rem; border: 1px solid oklch(88% .025 60 / .7); background: var(--paper) var(--scrapbook-texture-paper) repeat; box-shadow: var(--scrapbook-shadow-card); transform: rotate(calc(var(--tilt) * var(--tilt-scale))); transition: transform 220ms ease-out, box-shadow 220ms ease-out; }
 .polaroid-card:hover,
 .polaroid-card:focus-within { z-index: 2; box-shadow: 0 2px 4px oklch(27% .048 348 / .1), 0 14px 26px oklch(27% .048 348 / .18); transform: rotate(0deg) translateY(-4px); }
 .polaroid-card:hover .work-card__photo,
@@ -572,9 +592,8 @@ button:focus-visible {
 .polaroid-card:hover .patterns-card__action,
 .polaroid-card:focus-within .patterns-card__action { text-decoration: underline; }
 .polaroid-card::before { content: ''; position: absolute; z-index: 3; top: -.5rem; left: 34%; width: 32%; height: 1.15rem; background: url('/images/washi-gingham.webp') center / 100% 100% no-repeat; transform: rotate(-4deg); pointer-events: none; }
-.polaroid-card:nth-child(4n + 2)::before { background-image: url('/images/washi-polka.webp'); transform: rotate(6deg); }
-.polaroid-card:nth-child(4n + 3)::before { background-image: url('/images/washi-grid.webp'); transform: rotate(-7deg); }
-.polaroid-card:nth-child(4n)::before { background-image: url('/images/washi-gingham.webp'); transform: rotate(8deg); }
+.polaroid-card[data-tape='polka']::before { background-image: url('/images/washi-polka.webp'); transform: rotate(6deg); }
+.polaroid-card[data-tape='grid']::before { background-image: url('/images/washi-grid.webp'); transform: rotate(-7deg); }
 .polaroid-card .work-card { display: flex; flex: 1; flex-direction: column; }
 .polaroid-card .work-card__image { border-radius: .35rem; }
 .polaroid-card .work-card__body { padding: .65rem .25rem .9rem; }
@@ -622,10 +641,12 @@ button:focus-visible {
 .home-about__banner { display: block; width: 100%; height: auto; }
 .home-about__copy { display: grid; justify-items: start; gap: .7rem; padding: 1.75rem 1.5rem; }
 .home-about__copy h2 { margin: 0; font-family: cursive; font-size: clamp(2.1rem, 4.4vw, 2.6rem); font-weight: 400; line-height: 1.1; letter-spacing: normal; }
-.home-about__copy p { margin: 0; color: var(--muted-ink); font-family: cursive; font-size: 1.12rem; line-height: 1.5; }
-.home-about__link { display: inline-flex; align-items: center; gap: .4rem; color: var(--berry); font-family: cursive; font-size: 1.15rem; font-weight: 700; }
-.home-about__link span { font-family: system-ui, sans-serif; transition: transform 140ms ease-out; }
-.home-about__link:hover span { transform: translateX(3px); }
+.home-about__copy p { margin: 0; color: var(--muted-ink); font-size: 1.05rem; line-height: 1.55; }
+.home-about__link { display: inline-flex; align-items: center; gap: .45rem; margin-top: .35rem; padding: .55rem 1.25rem; border: 2px solid var(--berry); border-radius: 999px; background: color-mix(in oklch, var(--paper) 86%, transparent); color: var(--berry); font-weight: 700; text-decoration: none; }
+.home-about__link span { transition: transform 140ms ease-out; }
+.home-about__link:hover, .home-about__link:focus-visible { background: var(--berry); color: white; }
+.home-about__link:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.home-about__link:hover span, .home-about__link:focus-visible span { transform: translateX(3px); }
 @media (min-width: 60rem) {
   .home-about__copy { position: absolute; top: 38%; left: 48%; width: min(38%, 26rem); transform: translate(-50%, -50%); justify-items: center; gap: .5rem; padding: 0; text-align: center; }
   .home-about__copy h2 { font-size: clamp(2.3rem, 3.2vw, 2.9rem); }
@@ -657,7 +678,7 @@ button:focus-visible {
   padding-right: clamp(5rem, 8vw, 7rem);
   border: 2px dashed color-mix(in oklch, var(--thread) 32%, transparent);
   border-radius: 2rem .8rem 2rem .8rem;
-  background: var(--peach) url('/images/paper-pink-repeat.webp') repeat;
+  background: var(--peach) var(--scrapbook-texture-pink-repeat) repeat;
 }
 .archive__filter-label { grid-area: label; margin: 0; font-size: clamp(1.05rem, 1.7vw, 1.2rem); font-weight: 700; }
 .archive__filters > search { grid-area: search; }
@@ -735,16 +756,16 @@ button:focus-visible {
 @media (min-width: 48rem) { .post-page__related .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .random-work-button { display: block; margin: 1rem auto 0; border: 2px solid var(--ink); border-radius: 1.2rem .4rem 1.2rem .4rem; background: var(--butter); padding: .7rem 1rem; color: var(--ink); font: inherit; font-weight: 700; box-shadow: 3px 3px 0 var(--berry); cursor: pointer; transition: transform 160ms ease-out, box-shadow 160ms ease-out; }
 .random-work-button:disabled { cursor: wait; opacity: .7; }
-.yarn-ball { display: block; width: 5rem; max-width: 100%; height: auto; }
+.yarn-ball { display: block; width: 3rem; max-width: 100%; height: auto; }
 .yarn-ball--spinning { animation: yarn-sway 1.4s ease-in-out infinite; }
 @keyframes yarn-sway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg) translateY(-2px); } }
 .archive-loader__status { display: inline-flex; align-items: center; gap: .6rem; color: var(--thread); font-family: cursive; font-size: 1.05rem; }
-.archive-loader__status .yarn-ball { width: 3.6rem; }
+.archive-loader__status .yarn-ball { width: 2.75rem; }
 .archive-loader__error { display: grid; justify-items: center; gap: .5rem; max-width: 28rem; }
-.archive-loader__error .yarn-ball { width: 4rem; }
+.archive-loader__error .yarn-ball { width: 3rem; }
 .archive-loader__error p { margin: 0; }
 .archive-loader__end { display: grid; justify-items: center; gap: .35rem; color: var(--thread); font-family: cursive; font-size: 1.05rem; }
-.archive-loader__end .yarn-ball { width: 5.5rem; }
+.archive-loader__end .yarn-ball { width: 3.75rem; }
 .pagination { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 3rem; font-size: .9rem; }
 .pagination a { color: inherit; font-weight: 700; }
 .archive-loader { display: grid; min-height: 7rem; place-items: center; margin-top: 3rem; color: var(--muted-ink); font-size: .9rem; text-align: center; }
@@ -817,11 +838,20 @@ button:focus-visible {
 .recommendations-hero { display: grid; align-items: end; gap: 1.5rem 3rem; padding-block: clamp(3rem, 6vw, 5rem) clamp(2rem, 4vw, 3rem); }
 .recommendations-hero__note { margin: 0 0 1rem; color: var(--thread); font-family: cursive; font-size: clamp(1.15rem, 2vw, 1.5rem); transform: rotate(-2deg); transform-origin: left; }
 .recommendations-hero h1 { max-width: 12ch; margin: 0 0 1.25rem; font-size: clamp(2.75rem, 5vw, 4.5rem); font-weight: 700; letter-spacing: -.055em; line-height: 1.02; text-wrap: balance; }
-.post-it-note { position: relative; margin: 0; padding: 1.5rem 1.35rem 4rem; border-radius: .35rem .5rem .4rem .45rem; background: var(--paper) url('/images/paper-cream.webp') repeat; color: var(--muted-ink); box-shadow: 2px 5px 12px oklch(27% .048 348 / .16), 0 1px 0 color-mix(in oklch, var(--line) 60%, transparent); line-height: 1.55; transform: rotate(-1.5deg); }
-.post-it-note::before { content: ''; position: absolute; top: -.65rem; left: 2rem; width: 4.6rem; height: 1.15rem; background: url('/images/washi-gingham.webp') center / 100% 100% no-repeat; transform: rotate(-4deg); }
-.post-it-note__caption { margin: 0 0 .35rem; color: var(--thread); font-family: cursive; font-size: 1.2rem; line-height: 1.2; transform: rotate(-2deg); transform-origin: left; }
-.post-it-note__text { margin: 0; font-family: cursive; font-size: 1.12rem; line-height: 1.45; }
-.post-it-note__doodle { position: absolute; right: .4rem; bottom: .4rem; width: min(52%, 7.5rem); height: auto; }
+.post-it-note { position: relative; margin: 0; padding: 1.9rem 1.65rem 4.2rem; color: var(--muted-ink); line-height: 1.55; transform: rotate(-1.3deg); isolation: isolate; }
+.post-it-note__paper {
+  position: absolute;
+  inset: .5rem 0;
+  z-index: -1;
+  border-radius: var(--scrapbook-radius-note);
+  background: var(--paper) var(--scrapbook-texture-paper) repeat;
+  box-shadow: var(--scrapbook-shadow-soft);
+  clip-path: polygon(.6% 1.2%, 3% .4%, 9% 1.1%, 15% .3%, 23% 1%, 31% .2%, 40% .9%, 49% .1%, 58% .8%, 67% .2%, 76% .9%, 84% .3%, 93% 1%, 98.5% .4%, 99.7% 1.4%, 99.2% 8%, 99.8% 16%, 99.1% 25%, 99.9% 34%, 99.3% 43%, 99.8% 52%, 99.2% 61%, 99.9% 70%, 99.3% 79%, 99.8% 88%, 99.1% 96%, 99.5% 99%, 96% 99.6%, 88% 99.1%, 80% 99.8%, 71% 99.2%, 62% 99.9%, 53% 99.1%, 44% 99.8%, 35% 99.2%, 26% 99.9%, 17% 99.1%, 9% 99.8%, 3% 99.2%, .8% 99.5%, .4% 96%, 1.1% 88%, .3% 79%, .9% 70%, .2% 61%, 1% 52%, .3% 43%, .9% 34%, .2% 25%, 1% 16%, .3% 8%);
+}
+.post-it-note::before { content: ''; position: absolute; z-index: 2; top: -.8rem; left: 50%; width: 5.2rem; height: 1.3rem; background: url('/images/washi-gingham.webp') center / 100% 100% no-repeat; transform: translateX(-50%) rotate(-3deg); }
+.post-it-note__caption { margin: 0 0 .5rem; color: var(--thread); font-family: cursive; font-size: 1.25rem; line-height: 1.2; transform: rotate(-2deg); transform-origin: left; }
+.post-it-note__text { margin: 0; font-family: cursive; font-size: 1.12rem; line-height: 1.5; }
+.post-it-note__doodle { position: absolute; right: .7rem; bottom: .6rem; width: min(46%, 7.5rem); height: auto; pointer-events: none; }
 .recommendations-catalog { position: relative; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: .5rem 2rem .5rem 2rem; background: repeating-linear-gradient(to bottom, transparent 0 2.4rem, color-mix(in oklch, var(--thread) 8%, transparent) 2.4rem 2.45rem), var(--peach); box-shadow: 4px 5px 0 color-mix(in oklch, var(--thread) 15%, transparent); }
 .recommendations-catalog__heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1rem; }
 .recommendations-catalog__heading h2 { margin: 0; font-size: clamp(1.75rem, 3.5vw, 2.6rem); font-weight: 700; letter-spacing: -.045em; }
@@ -944,8 +974,8 @@ button:focus-visible {
   .archive__header { padding-block: 2rem 1.5rem; }
   .archive__flowers { display: none; }
   .home-album__gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .home-album__gallery .work-card:first-child { grid-column: 1 / -1; grid-row: auto; }
-  .home-album__gallery .work-card:first-child .work-card__image { flex: none; aspect-ratio: 1; }
+  .home-album__gallery .polaroid-card:first-child { grid-column: 1 / -1; grid-row: auto; }
+  .home-album__gallery .polaroid-card:first-child .work-card__image { flex: none; aspect-ratio: 1; }
   .home-album__flowers { width: 100%; }
   .home-flower-sprig { width: 7rem; }
   .work-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }

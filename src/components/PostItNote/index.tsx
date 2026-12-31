@@ -8,6 +8,7 @@ type PostItNoteProps = {
 export function PostItNote({ children, className }: PostItNoteProps) {
   return (
     <aside className={`post-it-note${className ? ` ${className}` : ''}`}>
+      <span className="post-it-note__paper" aria-hidden="true" />
       {children}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img

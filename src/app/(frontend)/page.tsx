@@ -5,9 +5,8 @@ import { canonicalURL, siteConfig } from '@/utilities/siteConfig'
 import { JsonLd } from '@/components/JsonLd'
 import { websiteSchema } from '@/utilities/structuredData'
 
+import { CreationCard } from '@/components/CreationCard'
 import { PostItNote } from '@/components/PostItNote'
-import { WorkCard } from '@/components/WorkCard'
-import { FlowerSprig } from '@/components/FlowerSprig'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 
@@ -61,15 +60,31 @@ export default async function HomePage() {
 
         {works.docs.length > 0 ? (
           <div className="home-album__gallery" aria-label="Creaciones recientes">
-            {works.docs.slice(0, 3).map((work, index) => (
-              <WorkCard
-                key={work.id}
-                work={work}
-                {...(index === 0 ? { size: '(min-width: 481px) 66vw, 100vw' } : {})}
-              />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className="home-album__crochet-flower"
+              src="/images/crochet-flower-pink.webp"
+              alt=""
+              aria-hidden="true"
+              width={480}
+              height={343}
+              loading="lazy"
+              decoding="async"
+            />
+            {works.docs.slice(0, 3).map((work) => (
+              <CreationCard key={work.id} work={work} variant="default" />
             ))}
             <div className="home-album__flowers" aria-hidden="true">
-              <FlowerSprig className="home-flower-sprig" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                className="home-flower-sprig"
+                src="/images/flower-doodle.svg"
+                alt=""
+                width={120}
+                height={120}
+                loading="lazy"
+                decoding="async"
+              />
               <span>hecho puntada a puntada</span>
             </div>
           </div>

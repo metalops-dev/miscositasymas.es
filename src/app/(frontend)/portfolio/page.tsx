@@ -2,7 +2,6 @@ import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { FlowerSprig } from '@/components/FlowerSprig'
 import { PostItNote } from '@/components/PostItNote'
 import { RandomWorkButton } from '@/components/RandomWorkButton'
 import { RSSBanner } from '@/components/RSSBanner'
@@ -198,7 +197,17 @@ export default async function WorksArchive({
           search={search}
         />
         <RandomWorkButton />
-        <FlowerSprig className="archive__flowers" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="archive__flowers"
+          src="/images/flower-doodle.svg"
+          alt=""
+          aria-hidden="true"
+          width={120}
+          height={120}
+          loading="lazy"
+          decoding="async"
+        />
       </div>
       <WorksInfiniteArchive
         key={`${category?.slug ?? 'all'}:${search}:${page}`}
