@@ -3,9 +3,14 @@ import { slugField } from 'payload'
 
 import { anyone } from '../access/anyone'
 import { authenticated } from '../access/authenticated'
+import { revalidateCollection } from '../hooks/revalidateCollection'
 
 export const Tags: CollectionConfig = {
   slug: 'tags',
+  hooks: {
+    afterChange: [revalidateCollection('tags')],
+    afterDelete: [revalidateCollection('tags')],
+  },
   labels: { singular: 'Etiqueta', plural: 'Etiquetas' },
   access: {
     create: authenticated,

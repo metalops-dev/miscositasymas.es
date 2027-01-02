@@ -15,6 +15,7 @@ import {
 } from '@/utilities/workArchiveSearch'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
+import { cachedQuery } from '@/utilities/dataCache'
 
 export const dynamic = 'force-dynamic'
 
@@ -94,6 +95,67 @@ export async function generateMetadata({
 
 const PAGE_SIZE = 12
 
+const getPortfolioCategories = cachedQuery(
+  async () => {
+    const payload = await getPayload({ config: configPromise })
+    return payload.find({
+      collection: 'categories',
+      depth: 0,
+      limit: 100,
+      sort: 'title',
+      select: { title: true, slug: true, showInPortfolioFilter: true },
+    })
+  },
+  ['portfolio-categories'],
+  { tags: ['categories'], revalidate: 300 },
+)
+
+const getPortfolioWorks = cachedQuery(
+  async (categoryId: number | null, search: string, page: number) => {
+    const payload = await getPayload({ config: configPromise })
+    const select = {
+      title: true,
+      slug: true,
+      heroImage: true,
+      publishedAt: true,
+      categories: true,
+      tags: true,
+    } as const
+    let works = await payload.find({
+      collection: 'works',
+      depth: 1,
+      limit: PAGE_SIZE,
+      page,
+      sort: '-publishedAt,-id',
+      select,
+      where: workArchiveWhere(categoryId ?? undefined, search),
+    })
+    if (search && works.totalDocs === 0) {
+      const candidates = await payload.find({
+        collection: 'works',
+        depth: 1,
+        limit: 500,
+        page: 1,
+        sort: '-publishedAt,-id',
+        select,
+        where: workArchiveWhere(categoryId ?? undefined, ''),
+      })
+      const matched = candidates.docs.filter((work) => workMatchesSearch(work, search))
+      const start = (page - 1) * PAGE_SIZE
+      works = {
+        ...works,
+        docs: matched.slice(start, start + PAGE_SIZE),
+        totalDocs: matched.length,
+        totalPages: Math.max(1, Math.ceil(matched.length / PAGE_SIZE)),
+        hasNextPage: start + PAGE_SIZE < matched.length,
+      }
+    }
+    return works
+  },
+  ['portfolio-works'],
+  { tags: ['works'], revalidate: 300 },
+)
+
 export default async function WorksArchive({
   searchParams,
 }: {
@@ -104,13 +166,7 @@ export default async function WorksArchive({
   const page = parsePage(pagina)
   if (page === null) notFound()
   const payload = await getPayload({ config: configPromise })
-  const categories = await payload.find({
-    collection: 'categories',
-    depth: 0,
-    limit: 100,
-    sort: 'title',
-    select: { title: true, slug: true, showInPortfolioFilter: true },
-  })
+  const categories = await getPortfolioCategories()
   const visibleCategories = categories.docs.filter((item) => item.showInPortfolioFilter !== false)
   let category = categoria ? categories.docs.find((item) => item.slug === categoria) : undefined
   if (categoria && !category) {
@@ -123,43 +179,7 @@ export default async function WorksArchive({
     })
     category = result.docs[0]
   }
-  const select = {
-    title: true,
-    slug: true,
-    heroImage: true,
-    publishedAt: true,
-    categories: true,
-    tags: true,
-  } as const
-  let works = await payload.find({
-    collection: 'works',
-    depth: 1,
-    limit: PAGE_SIZE,
-    page,
-    sort: '-publishedAt,-id',
-    select,
-    where: workArchiveWhere(category?.id, search),
-  })
-  if (search && works.totalDocs === 0) {
-    const candidates = await payload.find({
-      collection: 'works',
-      depth: 1,
-      limit: 500,
-      page: 1,
-      sort: '-publishedAt,-id',
-      select,
-      where: workArchiveWhere(category?.id, ''),
-    })
-    const matched = candidates.docs.filter((work) => workMatchesSearch(work, search))
-    const start = (page - 1) * PAGE_SIZE
-    works = {
-      ...works,
-      docs: matched.slice(start, start + PAGE_SIZE),
-      totalDocs: matched.length,
-      totalPages: Math.max(1, Math.ceil(matched.length / PAGE_SIZE)),
-      hasNextPage: start + PAGE_SIZE < matched.length,
-    }
-  }
+  let works = await getPortfolioWorks(category?.id ?? null, search, page)
   if (page > 1 && page > works.totalPages) notFound()
 
   const archiveHref = (categorySlug?: string, target = 1, queryText = search) => {

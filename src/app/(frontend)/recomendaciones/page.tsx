@@ -1,6 +1,7 @@
 import configPromise from '@payload-config'
 import type { Metadata } from 'next'
 import { getPayload } from 'payload'
+import { cachedQuery } from '@/utilities/dataCache'
 
 import { DecorativeSticker, ScrapbookNote } from '@/components/scrapbook'
 import { RecommendationsCatalog } from '@/components/RecommendationsCatalog'
@@ -27,30 +28,40 @@ export const metadata: Metadata = {
   }),
 }
 
+const getRecommendationData = cachedQuery(
+  async () => {
+    const payload = await getPayload({ config: configPromise })
+    const [products, categories] = await Promise.all([
+      payload.find({ collection: 'products', depth: 1, limit: 0, sort: 'title' }),
+      payload.find({ collection: 'product-categories', depth: 0, limit: 0, sort: 'title' }),
+    ])
+    const imageIds = products.docs.flatMap(({ image }) => {
+      if (typeof image === 'number') return [image]
+      return image?.id ? [image.id] : []
+    })
+    const creationImageIDs: number[] = []
+    if (imageIds.length > 0) {
+      const works = await payload.find({
+        collection: 'works',
+        depth: 0,
+        limit: 0,
+        where: { heroImage: { in: imageIds } },
+        select: { heroImage: true },
+      })
+      for (const work of works.docs) {
+        if (typeof work.heroImage === 'number') creationImageIDs.push(work.heroImage)
+      }
+    }
+    return { products, categories, creationImageIDs }
+  },
+  ['recommendations'],
+  { tags: ['products', 'product-categories', 'works'], revalidate: 300 },
+)
+
 export default async function RecommendationsPage() {
   const affiliateTag = process.env.AMAZON_TAG
-  const payload = await getPayload({ config: configPromise })
-  const [products, categories] = await Promise.all([
-    payload.find({ collection: 'products', depth: 1, limit: 0, sort: 'title' }),
-    payload.find({ collection: 'product-categories', depth: 0, limit: 0, sort: 'title' }),
-  ])
-  const imageIds = products.docs.flatMap(({ image }) => {
-    if (typeof image === 'number') return [image]
-    return image?.id ? [image.id] : []
-  })
-  const creationImages = new Set<number>()
-  if (imageIds.length > 0) {
-    const works = await payload.find({
-      collection: 'works',
-      depth: 0,
-      limit: 0,
-      where: { heroImage: { in: imageIds } },
-      select: { heroImage: true },
-    })
-    for (const work of works.docs) {
-      if (typeof work.heroImage === 'number') creationImages.add(work.heroImage)
-    }
-  }
+  const { products, categories, creationImageIDs } = await getRecommendationData()
+  const creationImages = new Set(creationImageIDs)
   const items = products.docs.map((product) => {
     const category = typeof product.category === 'object' ? product.category : null
     return {

@@ -30,7 +30,6 @@ export default async function SearchPage({ searchParams }: Args) {
       categories: true,
       meta: true,
     },
-    pagination: false,
     ...(query
       ? {
           where: {

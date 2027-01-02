@@ -13,6 +13,7 @@ import {
 } from '@/components/scrapbook'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
+import { cachedQuery } from '@/utilities/dataCache'
 
 export const metadata: Metadata = {
   title: { absolute: siteConfig.homeTitle },
@@ -33,16 +34,24 @@ export const metadata: Metadata = {
 
 export const dynamic = 'force-dynamic'
 
+const getHomeWorks = cachedQuery(
+  async () => {
+    const payload = await getPayload({ config: configPromise })
+    return payload.find({
+      collection: 'works',
+      depth: 1,
+      limit: 3,
+      sort: '-publishedAt,-id',
+      select: { title: true, slug: true, heroImage: true, publishedAt: true, categories: true },
+      where: { _status: { equals: 'published' } },
+    })
+  },
+  ['home-works'],
+  { tags: ['works'], revalidate: 300 },
+)
+
 export default async function HomePage() {
-  const payload = await getPayload({ config: configPromise })
-  const works = await payload.find({
-    collection: 'works',
-    depth: 1,
-    limit: 3,
-    sort: '-publishedAt,-id',
-    select: { title: true, slug: true, heroImage: true, publishedAt: true, categories: true },
-    where: { _status: { equals: 'published' } },
-  })
+  const works = await getHomeWorks()
 
   return (
     <main>

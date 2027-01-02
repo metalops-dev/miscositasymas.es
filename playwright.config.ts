@@ -39,6 +39,7 @@ export default defineConfig({
   ],
   webServer: {
     command: process.env.CI ? 'node .next/standalone/server.js' : 'pnpm dev',
+    env: { DISABLE_DATA_CACHE: '1' },
     reuseExistingServer: !process.env.CI,
     url: 'http://localhost:3000',
   },

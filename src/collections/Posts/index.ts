@@ -238,7 +238,7 @@ export const Posts: CollectionConfig<'posts'> = {
   versions: {
     drafts: {
       autosave: {
-        interval: 100, // We set this interval for optimal live preview
+        interval: 500, // 100ms autosave wrote ~10x more version rows per edit
       },
       schedulePublish: true,
     },

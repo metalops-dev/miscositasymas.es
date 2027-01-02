@@ -30,3 +30,16 @@ Start with `.agents/skills/payload/SKILL.md` for a quick reference, then see `.a
 - A heading must never shrink or gain lines as the viewport grows: font size and line count stay non-decreasing from 390px to 1920px. If a mobile `@media` override renders larger than the base `clamp()` minimum (e.g. `.archive__header h1` at 480px vs 768px), raise the base minimum instead of lowering the phone size.
 - Layout `@media` collapse breakpoints must match the row's real minimum width. The current header switches to its compact menu toggle below `64rem`; keep that breakpoint aligned with the nav width so no intermediate viewport breaks.
 - Before shipping a change to a hero, heading, grid or header, check the browser at 390 / 768 / 1024 / 1440 / 1920: no horizontal overflow, no heading that gains lines or shrinks as the viewport widens, and the primary CTA still above the fold at 1920x1080.
+
+## Performance and memory
+
+Measured context: production has ~361 works, 511 media and a shared VPS with ~40 containers; do not add per-request whole-table reads.
+
+- Builds run in CI against a throwaway Postgres. Never add `revalidate`/static prerender to DB-backed routes; keep content pages `force-dynamic` and cache the data with `cachedQuery` (`src/utilities/dataCache.ts`, `unstable_cache` + tags, 300 s).
+- Wrap expensive Payload reads in `cachedQuery` with a `works`/`posts`/`categories`/`tags`/`products` tag. New collections feeding cached reads need a `revalidateCollection` hook with the same tag.
+- Bound every query; do not use `limit: 0` on growing collections (361 works). `pagination: false` makes Payload ignore `limit` — never use it on list or RSS queries.
+- Media: keep only the `thumbnail` and `og` Payload image sizes.
+- Keep draft autosave at 500 ms.
+- E2E creates content at runtime: `DISABLE_DATA_CACHE=1` is set in CI and the Playwright web server. Unit tests mock `next/cache` in `vitest.setup.ts`.
+- The runtime image is standalone (`node .next/standalone/server.js`) but still copies full `node_modules` for `payload migrate`; do not trim it without a separate migrate target.
+- Re-check metrics when changing queries/caching: Telegraf container memory in Grafana, `pg_stat_database.xact_commit` per render.
