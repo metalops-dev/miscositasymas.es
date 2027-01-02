@@ -2,10 +2,15 @@ import type { CollectionConfig } from 'payload'
 
 import { anyone } from '../access/anyone'
 import { authenticated } from '../access/authenticated'
+import { revalidateCollection } from '../hooks/revalidateCollection'
 import { slugField } from 'payload'
 
 export const Categories: CollectionConfig = {
   slug: 'categories',
+  hooks: {
+    afterChange: [revalidateCollection('categories')],
+    afterDelete: [revalidateCollection('categories')],
+  },
   labels: { singular: 'Categoría', plural: 'Categorías' },
   access: {
     create: authenticated,

@@ -6,8 +6,32 @@ import { Media } from '@/components/Media'
 import { RSSBanner } from '@/components/RSSBanner'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
+import { cachedQuery } from '@/utilities/dataCache'
 
 export const dynamic = 'force-dynamic'
+
+const getBlogPosts = cachedQuery(
+  async (page: number) => {
+    const payload = await getPayload({ config: configPromise })
+    return payload.find({
+      collection: 'posts',
+      depth: 1,
+      limit: 30,
+      page,
+      sort: '-publishedAt,-id',
+      where: { _status: { equals: 'published' } },
+      select: {
+        title: true,
+        slug: true,
+        publishedAt: true,
+        heroImage: true,
+        meta: { description: true },
+      },
+    })
+  },
+  ['blog-posts'],
+  { tags: ['posts'], revalidate: 300 },
+)
 
 const metadata = {
   title: 'Blog de crochet y manualidades',
@@ -59,22 +83,7 @@ export default async function BlogPage({
   const page = pageParam === undefined ? 1 : Number(pageParam)
   if (!Number.isSafeInteger(page)) notFound()
 
-  const payload = await getPayload({ config: configPromise })
-  const posts = await payload.find({
-    collection: 'posts',
-    depth: 1,
-    limit: 30,
-    page,
-    sort: '-publishedAt,-id',
-    where: { _status: { equals: 'published' } },
-    select: {
-      title: true,
-      slug: true,
-      publishedAt: true,
-      heroImage: true,
-      meta: { description: true },
-    },
-  })
+  const posts = await getBlogPosts(page)
 
   if (page > 1 && page > posts.totalPages) notFound()
 

@@ -3,10 +3,15 @@ import { slugField } from 'payload'
 
 import { anyone } from '../access/anyone'
 import { authenticated } from '../access/authenticated'
+import { revalidateCollection } from '../hooks/revalidateCollection'
 import { categoryIconOptions } from '@/utilities/categoryIcons'
 
 export const ProductCategories: CollectionConfig = {
   slug: 'product-categories',
+  hooks: {
+    afterChange: [revalidateCollection('product-categories')],
+    afterDelete: [revalidateCollection('product-categories')],
+  },
   labels: { singular: 'Categoría de producto', plural: 'Categorías de producto' },
   access: {
     create: authenticated,

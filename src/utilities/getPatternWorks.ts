@@ -1,9 +1,10 @@
 import { getPayload } from 'payload'
 import type { Where } from 'payload'
 import configPromise from '@payload-config'
+import { cachedQuery } from '@/utilities/dataCache'
 import { workMatchesSearch } from '@/utilities/workArchiveSearch'
 
-export async function getPatternWorks(
+async function getPatternWorksUncached(
   page: number,
   categorySlug = '',
   search = '',
@@ -80,3 +81,8 @@ export async function getPatternWorks(
     hasNextPage: start + 12 < matched.length,
   }
 }
+
+export const getPatternWorks = cachedQuery(getPatternWorksUncached, ['pattern-works'], {
+  tags: ['works', 'categories', 'tags'],
+  revalidate: 300,
+})
