@@ -1,45 +1,45 @@
 {
-	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
-	"extends": [
-		"config:recommended",
-		":dependencyDashboard",
-		":semanticCommits",
-		":enableVulnerabilityAlerts"
-	],
-	"timezone": "Europe/Madrid",
-	"packageRules": [
-		{
-			"matchManagers": ["npm"],
-			"matchUpdateTypes": ["minor", "patch"],
-			"groupName": "Node packages (non-major)",
-			"groupSlug": "node-packages"
-		},
-		{
-			"matchManagers": ["dockerfile"],
-			"matchUpdateTypes": ["minor", "patch"],
-			"groupName": "Docker images (non-major)",
-			"groupSlug": "docker-images"
-		},
-		{
-			"matchManagers": ["github-actions"],
-			"matchUpdateTypes": ["minor", "patch"],
-			"groupName": "GitHub Actions (non-major)",
-			"groupSlug": "github-actions"
-		},
-		{
-			"matchManagers": ["asdf"],
-			"matchUpdateTypes": ["minor", "patch"],
-			"groupName": "Tool versions (non-major)",
-			"groupSlug": "tool-versions"
-		}
-	],
-	"labels": ["dependencies"],
-	"prHourlyLimit": 2,
-	"prConcurrentLimit": 10,
-	"rangeStrategy": "pin",
-	"minimumReleaseAge": "3 days",
-	"vulnerabilityAlerts": {
-		"labels": ["security"],
-		"automerge": false
-	}
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard",
+    ":semanticCommits",
+    ":enableVulnerabilityAlerts"
+  ],
+  "timezone": "Europe/Madrid",
+  "packageRules": [
+    {
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "Node packages (non-major)",
+      "groupSlug": "node-packages"
+    },
+    {
+      "matchManagers": ["dockerfile"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "Docker images (non-major)",
+      "groupSlug": "docker-images"
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "GitHub Actions (non-major)",
+      "groupSlug": "github-actions"
+    },
+    {
+      "matchManagers": ["asdf"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "Tool versions (non-major)",
+      "groupSlug": "tool-versions"
+    }
+  ],
+  "labels": ["dependencies"],
+  "prHourlyLimit": 2,
+  "prConcurrentLimit": 10,
+  "rangeStrategy": "pin",
+  "minimumReleaseAge": "3 days",
+  "vulnerabilityAlerts": {
+    "labels": ["security"],
+    "automerge": false
+  }
 }
